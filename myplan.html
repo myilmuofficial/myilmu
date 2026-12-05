@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyPlan | MyILMU.b</title>
+<style>
+:root{--gold:#d4af37;--gold2:#b8912a;--tx:#eef1f7;--mut:#9aa6bd;--bd:rgba(212,175,55,.22);color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+background:radial-gradient(900px 500px at 85% -10%,rgba(212,175,55,.12),transparent 60%),linear-gradient(165deg,#070b14,#0e1628 55%,#17122b) fixed}
+.w{max-width:760px;margin:auto;padding:0 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:760px;margin:auto;padding:16px 18px}
+.top a{color:var(--gold);text-decoration:none;font-size:.9rem}
+h1{font:400 clamp(1.8rem,7vw,2.6rem)/1.15 Georgia,serif;margin:6px 0 8px}h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--mut);margin:0 0 22px}
+details{background:rgba(255,255,255,.04);border:1px solid var(--bd);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{cursor:pointer;padding:16px;font:400 1.08rem Georgia,serif;list-style:none;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;color:#1a1405;background:linear-gradient(180deg,var(--gold),var(--gold2));min-width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 .8rem system-ui}
+summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:1.3rem}
+details[open] summary::after{content:"−"}
+.b{padding:0 16px 16px;color:#d6dbe8}.b ul{padding-left:18px;margin:6px 0}.b li{margin:4px 0}
+.box{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:12px;background:rgba(0,0,0,.22)}
+label{display:block;font-size:.82rem;color:var(--mut);margin:10px 0 4px}
+input{width:100%;padding:11px;border-radius:10px;border:1px solid var(--bd);background:rgba(255,255,255,.06);color:var(--tx);font:inherit}
+.r{display:flex;gap:8px}.r>*{flex:1}
+.btn{display:block;width:100%;margin-top:12px;padding:13px;border:0;border-radius:10px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1a1405;font:600 .92rem system-ui;letter-spacing:.04em;cursor:pointer}
+.btn.g{background:transparent;border:1px solid var(--gold);color:var(--gold)}
+.out{margin-top:12px;padding:12px;border-left:3px solid var(--gold);background:rgba(212,175,55,.08);border-radius:6px}
+.out b{color:var(--gold)}
+.q{margin:12px 0 4px;font-weight:600}
+.note{color:var(--mut);font-size:.8rem;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="top"><a href="index.html">← Laman utama</a><a href="ebook.html">Ebook Interaktif →</a></div>
+<main class="w">
+<h1>My<em>Plan</em></h1>
+<p class="lead">Lapan ilmu asas untuk membina bisnes yang kukuh. Tekan setiap tajuk untuk membuka.</p>
+
+<details open><summary><i>1</i>Cara Kira Kos</summary><div class="b">
+<ul><li><b>Kos berubah:</b> bahan, pembungkusan, upah bagi setiap unit.</li><li><b>Kos tetap:</b> sewa, langganan, pos pukal, iklan bulanan.</li><li><b>Kos seunit</b> = kos berubah + (kos tetap ÷ unit dijual).</li><li><b>Harga jual</b> = kos seunit ÷ (1 − margin sasaran).</li></ul>
+<div class="box"><div class="r"><div><label for="k1">Bahan seunit (RM)</label><input id="k1" type="number" inputmode="decimal" value="8"></div><div><label for="k2">Bungkus seunit (RM)</label><input id="k2" type="number" inputmode="decimal" value="2"></div></div>
+<div class="r"><div><label for="k3">Kos tetap sebulan (RM)</label><input id="k3" type="number" inputmode="decimal" value="300"></div><div><label for="k4">Unit dijual sebulan</label><input id="k4" type="number" inputmode="decimal" value="100"></div></div>
+<label for="k5">Margin sasaran (%)</label><input id="k5" type="number" inputmode="decimal" value="40">
+<div class="out" id="ko"></div></div></div></details>
+
+<details><summary><i>2</i>Cara Pemasaran</summary><div class="b"><ul>
+<li>Kenal <b>siapa pelanggan</b> anda: umur, masalah, di mana mereka berada.</li>
+<li>Satu kandungan, <b>satu mesej</b>, satu ajakan bertindak yang jelas.</li>
+<li>Campuran kandungan: banyak yang membantu (tip, cerita, bukti), sedikit yang menjual terus.</li>
+<li>Ukur tiga perkara: jumlah klik, mesej masuk, pesanan. Ulang yang berkesan, hentikan yang tidak.</li>
+<li>Pelanggan lama ialah pasaran termurah. Hubungi mereka semula.</li></ul>
+<div class="note">Cuba alat kapsyen automatik dalam Ebook Interaktif, Bab 3.</div></div></details>
+
+<details><summary><i>3</i>Mindset</summary><div class="b"><ul>
+<li>Kegagalan ialah <b>data</b>, bukan keputusan akhir. Tanya: apa yang boleh saya ubah?</li>
+<li>Disiplin mengalahkan motivasi. Tetapkan satu tindakan kecil setiap hari.</li>
+<li>Jangan bandingkan permulaan anda dengan pertengahan perjalanan orang lain.</li>
+<li>Bertindak sebagai <b>pemilik</b>: fikir tentang sistem, bukan hanya kerja harian.</li>
+<li>Terus belajar. Satu kemahiran baharu setiap bulan sudah cukup.</li></ul></div></details>
+
+<details><summary><i>4</i>Personaliti Peniaga</summary><div class="b">
+<div id="qz"></div><div class="note">Ini panduan ringan untuk mengenali gaya kerja anda, bukan ujian psikologi.</div></div></details>
+
+<details><summary><i>5</i>Cara Hasilkan Produk Berguna</summary><div class="b"><ul>
+<li>Mulakan dengan <b>masalah</b>, bukan idea. Tanya 10 orang apa yang menyusahkan mereka.</li>
+<li>Buat versi paling ringkas dahulu, cukup untuk menyelesaikan satu masalah.</li>
+<li><b>Jual sebelum buat banyak:</b> terima tempahan awal untuk menguji minat.</li>
+<li>Kumpul maklum balas, baiki, kemudian baru tambah ciri.</li>
+<li>Produk yang baik menjimatkan masa, wang atau kerisauan pelanggan.</li></ul></div></details>
+
+<details><summary><i>6</i>Peluang</summary><div class="b"><ul>
+<li>Perhatikan masalah yang <b>berulang</b> di sekeliling anda.</li>
+<li>Pasaran kecil (niche) lebih mudah dikuasai daripada pasaran besar.</li>
+<li>Musim dan perayaan: rancang kandungan dan stok lebih awal.</li>
+<li>Produk digital (ebook, templat, alat) memerlukan modal rendah dan boleh dijual berulang kali.</li>
+<li>Ada pesaing biasanya bermakna ada pasaran. Cari apa yang boleh anda lakukan dengan lebih baik atau berbeza.</li></ul></div></details>
+
+<details><summary><i>7</i>Cara Guna Duit untuk Bisnes</summary><div class="b"><ul>
+<li>Asingkan akaun bisnes dan peribadi. Bayar diri sendiri dengan gaji tetap.</li>
+<li>Rekod setiap masuk dan keluar, walaupun kecil.</li>
+<li>Sediakan dana kecemasan bisnes, contohnya kos tetap untuk beberapa bulan.</li>
+<li>Laburkan wang pada perkara yang menambah jualan: stok yang laku, iklan yang terbukti, alat yang menjimatkan masa.</li>
+<li>Elak guna modal bisnes untuk perbelanjaan peribadi.</li></ul>
+<div class="note">Contoh pembahagian untung: sebahagian untuk sambung stok, sebahagian pemasaran, sebahagian simpanan, dan gaji sendiri. Sesuaikan dengan keadaan anda. Ini panduan am, bukan nasihat kewangan.</div></div></details>
+
+<details><summary><i>8</i>Plan Jangka Panjang</summary><div class="b"><ul>
+<li>Tetapkan matlamat 1 tahun dan 3 tahun, kemudian pecahkan kepada sasaran bulanan.</li>
+<li>Pilih beberapa angka utama: jualan, untung, pelanggan berulang.</li>
+<li>Semak kemajuan setiap bulan. Ubah plan jika perlu, tetapi jangan ubah matlamat setiap minggu.</li></ul>
+<div class="box"><div class="r"><div><label for="p1">Untung bulanan kini (RM)</label><input id="p1" type="number" inputmode="decimal" value="500"></div><div><label for="p2">Sasaran untung (RM)</label><input id="p2" type="number" inputmode="decimal" value="3000"></div></div>
+<label for="p3">Pertumbuhan sebulan (%)</label><input id="p3" type="number" inputmode="decimal" value="10">
+<div class="out" id="po"></div></div></div></details>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const rm=n=>'RM'+(Math.round(n*100)/100).toLocaleString('ms-MY',{maximumFractionDigits:2});
+function kos(){
+ const b=+$('k1').value||0,p=+$('k2').value||0,t=+$('k3').value||0,u=+$('k4').value||0,m=+$('k5').value||0;
+ const o=$('ko');
+ if(u<=0||m>=100||m<0){o.textContent='Sila semak unit dan margin.';return}
+ const k=b+p+t/u,h=k/(1-m/100);
+ o.innerHTML='Kos seunit: <b>'+rm(k)+'</b><br>Harga jual cadangan: <b>'+rm(h)+'</b><br>Untung seunit: <b>'+rm(h-k)+'</b><br>Untung sebulan: <b>'+rm((h-k)*u)+'</b>';
+}
+['k1','k2','k3','k4','k5'].forEach(i=>$(i).oninput=kos);kos();
+function plan(){
+ const a=+$('p1').value||0,t=+$('p2').value||0,g=+$('p3').value||0,o=$('po');
+ if(a<=0||t<=a){o.textContent=t<=a&&a>0?'Anda sudah mencapai sasaran ini. Tetapkan sasaran lebih tinggi.':'Masukkan untung kini lebih daripada 0.';return}
+ if(g<=0){o.textContent='Masukkan pertumbuhan lebih daripada 0%.';return}
+ const m=Math.ceil(Math.log(t/a)/Math.log(1+g/100));
+ o.innerHTML='Anda sampai sasaran dalam kira-kira <b>'+m+' bulan</b> ('+(m/12).toFixed(1)+' tahun).<br>Selepas 12 bulan: <b>'+rm(a*Math.pow(1+g/100,12))+'</b> sebulan.<div class="note">Ini unjuran mudah. Hasil sebenar bergantung pada keadaan pasaran dan usaha anda.</div>';
+}
+['p1','p2','p3'].forEach(i=>$(i).oninput=plan);plan();
+// quiz
+const Q=[["Hujung minggu yang anda suka","Cuba idea atau buat sesuatu yang baharu","Berjumpa dan berbual dengan ramai orang","Menyusun jadual dan rekod"],
+["Bila jualan perlahan, anda","Cipta produk atau idea baharu","Hubungi pelanggan terus","Semak angka untuk cari puncanya"],
+["Anda paling bangga apabila","Ciptaan anda dipuji","Dapat pelanggan baharu","Kewangan bisnes teratur"],
+["Kelemahan anda yang paling ketara","Banyak idea, susah disiapkan","Kurang minat urusan nombor","Terlalu lama merancang"]];
+const R=[["Pencipta","Anda kuat pada idea dan produk. Pasangkan dengan jadual mingguan yang ringkas supaya idea benar-benar siap dan dijual."],
+["Penjual","Anda kuat berhubung dengan orang. Tambah kebiasaan merekod angka jualan dan kos setiap minggu."],
+["Pengurus","Anda kuat pada susunan dan nombor. Beranikan diri bertindak lebih awal dan jangan tunggu pelan sempurna."]];
+const A=[];
+function qz(){
+ const d=$('qz');d.textContent='';
+ if(A.length>=Q.length){
+  const c=[0,0,0];A.forEach(x=>c[x]++);const i=c.indexOf(Math.max(...c));
+  const o=document.createElement('div');o.className='out';o.innerHTML='Gaya anda: <b>'+R[i][0]+'</b><br>'+R[i][1];d.append(o);
+  const b=document.createElement('button');b.className='btn g';b.textContent='Cuba semula';b.onclick=()=>{A.length=0;qz()};d.append(b);return}
+ const q=Q[A.length];const h=document.createElement('div');h.className='q';h.textContent=(A.length+1)+'/'+Q.length+'. '+q[0];d.append(h);
+ for(let i=1;i<=3;i++){const b=document.createElement('button');b.className='btn g';b.textContent=q[i];b.onclick=()=>{A.push(i-1);qz()};d.append(b)}
+}
+qz();
+</script>
+</body>
+</html>
