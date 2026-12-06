@@ -2,6 +2,18 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
+<script>
+/* ===== TETAPAN HARGA & PROMOSI: ubah nombor/teks di sini sahaja ===== */
+window.MYILMU={
+harga:29,
+promo:false,
+hargaPromo:19,
+tamat:'2026-12-31',
+tajuk:'Promosi istimewa!',
+tng:'160652284023'
+};
+/* promo:true = hidupkan promosi. tamat = tarikh akhir (TTTT-BB-HH), kosongkan '' jika tiada tarikh. */
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="MyIlmu"><meta name="theme-color" content="#147a4b">
 <meta name="description" content="MyIlmu ialah ruang pembelajaran bisnes dengan nota, kalkulator kos, simulasi dan latihan praktikal.">
@@ -103,7 +115,7 @@ body.focus-mode .utility-dock:hover{opacity:1}
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Buka akses penuh</h2><div class="gtabs"><button type="button" id="gt1" class="on">1. Bayar</button><button type="button" id="gt2">2. Masuk dengan kod</button></div>
-<div id="gv1"><p>Bayar sekali sahaja (<b id="gpr"></b>), guna selamanya.</p><div class="nt"><b>TNG eWallet:</b> <span id="gac">160652284023</span> <button type="button" id="gcp" class="gs">Salin</button></div><ol class="gst"><li>Bayar ke nombor TNG eWallet di atas.</li><li>Tekan butang di bawah dan hantar resit melalui WhatsApp.</li><li>Tunggu kod daripada kami, kemudian tekan <b>"Saya dah ada kod"</b>.</li></ol><a id="gwa" class="ga" href="#" target="_blank" rel="noopener">Hantar resit di WhatsApp</a><button type="button" id="gnx" class="g2">Saya dah ada kod →</button></div>
+<div id="gv1"><p>Bayar sekali sahaja (<b id="gpr"></b>), guna selamanya.</p><div id="gpm" class="nt" hidden></div><div class="nt"><b>TNG eWallet:</b> <span id="gac">160652284023</span> <button type="button" id="gcp" class="gs">Salin</button></div><ol class="gst"><li>Bayar ke nombor TNG eWallet di atas.</li><li>Tekan butang di bawah dan hantar resit melalui WhatsApp.</li><li>Tunggu kod daripada kami, kemudian tekan <b>"Saya dah ada kod"</b>.</li></ol><a id="gwa" class="ga" href="#" target="_blank" rel="noopener">Hantar resit di WhatsApp</a><button type="button" id="gnx" class="g2">Saya dah ada kod →</button></div>
 <div id="gv2" hidden><p>Masukkan nombor telefon yang anda beri semasa bayar, bersama kod yang kami hantar.</p><label class="gl">Nombor telefon<input id="gph" type="tel" inputmode="tel" placeholder="cth: 0123456789"></label><label class="gl">Kod akses<input id="gcd" placeholder="MI-XXXXXXXX" autocapitalize="characters"></label><div id="gerr" class="ge" hidden></div><button id="gbn">Buka akses</button><button type="button" id="gbk" class="g2">← Belum bayar? Lihat cara bayar</button></div>
 <button type="button" id="gpv" class="g2">Cuba percuma dahulu</button><p class="gsm">Tak boleh masuk? Buka laman ini terus dalam Chrome (bukan dari dalam WhatsApp atau aplikasi lain).</p><p class="gsm">Dilarang menjual semula atau mengedarkan. Soalan: <b>010-774 7246</b></p></div></div>
 <div id="sr" hidden><div class="gb sr"><input id="si" type="search" placeholder="Cari alat atau halaman..." aria-label="Cari"><div id="sl" style="margin-top:10px"></div></div></div>
@@ -1214,16 +1226,16 @@ lb.onclick=()=>setLang(lb.dataset.l==='en'?'ms':'en');lb.dataset.l='ms';lb.textC
 try{if(localStorage.getItem('myilmu-lang')==='en')setLang('en')}catch(e){}
 
 function mk(p){p=String(p).replace(/\D/g,'');if(p.startsWith('60'))p='0'+p.slice(2);const s=p+'|'+SECRET;let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return{p:p,c:'MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)}}
-const SECRET='MyIlmu-Rahsia-2026',PRICE='RM29',gt=document.getElementById('gate'),G=i=>document.getElementById(i);
+const SECRET='MyIlmu-Rahsia-2026',C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:'',tng:'160652284023'},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat),PRICE='RM'+(ON?C.hargaPromo:C.harga),gt=document.getElementById('gate'),G=i=>document.getElementById(i);
 const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-G('gpr').textContent=PRICE;
+G('gpr').innerHTML=ON?'<s style="opacity:.6">RM'+C.harga+'</s> <span style="color:var(--brand)">'+PRICE+'</span>':PRICE;G('gac').textContent=C.tng;if(ON){const m=G('gpm');m.hidden=false;const t=C.tamat?C.tamat.split('-').reverse().join('/'):'';m.textContent='🔥 '+(C.tajuk||'Promosi')+(t?' Tamat '+t:'')}
 function paid(){if(window.__ok)return true;const x=LS('myilmu-akses');if(!x)return false;const p=x.split('|');return mk(p[0]).c===p[1]}
 function openG(){gt.hidden=false;document.body.classList.add('gated')}
 function closeG(){gt.hidden=true;document.body.classList.remove('gated')}
 window.lockGate=()=>{if(paid())return false;if(LS('myilmu-prev')){openG();return true}return false};
 function pvBtn(){if(paid()||!LS('myilmu-prev')||document.getElementById('pvb'))return;const b=document.createElement('button');b.id='pvb';b.className='theme-toggle pvb';b.textContent='🔓 Buka akses penuh';b.onclick=openG;const n=document.querySelector('.site-nav');n&&n.appendChild(b)}
 if(paid())closeG();else{openG();pvBtn()}route();
-G('gcp').onclick=async()=>{try{await navigator.clipboard.writeText('160652284023');G('gcp').textContent='Disalin ✓'}catch(e){G('gcp').textContent='Tak dapat salin'}};
+G('gcp').onclick=async()=>{try{await navigator.clipboard.writeText(C.tng);G('gcp').textContent='Disalin ✓'}catch(e){G('gcp').textContent='Tak dapat salin'}};
 const vw=n=>{G('gv1').hidden=n!==1;G('gv2').hidden=n!==2;G('gt1').classList.toggle('on',n===1);G('gt2').classList.toggle('on',n===2)};G('gt1').onclick=G('gbk').onclick=()=>vw(1);G('gt2').onclick=G('gnx').onclick=()=>vw(2);
 G('gwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hai MyIlmu, saya dah bayar '+PRICE+' ke TNG eWallet. Resit dilampirkan. Mohon kod akses, nombor telefon saya ialah: (taip nombor anda di sini).');
 G('gpv').onclick=()=>{LS('myilmu-prev','1');closeG();pvBtn();location.hash='#utama'};
