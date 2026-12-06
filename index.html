@@ -3,121 +3,1274 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MyILMU.b | Ebook Ilmu Bisnes untuk Peniaga</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="MyIlmu"><meta name="theme-color" content="#147a4b">
+<meta name="description" content="MyIlmu ialah ruang pembelajaran bisnes dengan nota, kalkulator kos, simulasi dan latihan praktikal.">
+<meta property="og:type" content="website"><meta property="og:title" content="MyIlmu | Pusat Pembelajaran Bisnes"><meta property="og:description" content="Nota, kalkulator, simulasi dan latihan praktikal untuk peniaga."><meta name="twitter:card" content="summary">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MyIlmu">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.json">
+<title>MyIlmu | Pusat Pembelajaran Bisnes</title>
 <style>
-:root{--bg:#fafaf7;--card:#fff;--tx:#17201b;--mut:#5f6b64;--pri:#0f7a4a;--prit:#fff;--bd:#e4e7e2;--soft:#e6f4ec;--acc:#f5a524;
-box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101512;--card:#18201b;--tx:#eef3ef;--mut:#9fb0a5;--pri:#35c27d;--prit:#06140c;--bd:#27322b;--soft:#173025;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#101512;--card:#18201b;--tx:#eef3ef;--mut:#9fb0a5;--pri:#35c27d;--prit:#06140c;--bd:#27322b;--soft:#173025;color-scheme:dark}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-.w{max-width:880px;margin:auto;padding:0 18px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;max-width:880px;margin:auto}
-.logo{font-weight:800;font-size:1.1rem}.logo span{color:var(--pri)}
-.btn{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--pri);color:var(--prit);font-weight:700;text-decoration:none}
-.btn.o{background:transparent;color:var(--tx);border:1px solid var(--bd)}
-.hero{padding:36px 0 28px}
-.hero h1{font-size:clamp(1.8rem,7vw,2.8rem);line-height:1.15;margin:0 0 12px}
-.hero h1 em{font-style:normal;color:var(--pri)}
-.hero p{color:var(--mut);font-size:1.05rem;max-width:560px}
-.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-section{padding:28px 0}
-h2{font-size:1.5rem;margin:0 0 6px}.sub{color:var(--mut);margin:0 0 18px}
-.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
-.c{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px}
-.c h3{margin:0 0 6px;font-size:1.1rem}.c p{margin:0;color:var(--mut);font-size:.95rem}
-.ic{font-size:1.6rem;margin-bottom:6px}
-.p{display:flex;flex-direction:column}.p ul{padding-left:18px;margin:10px 0;color:var(--mut);font-size:.95rem;flex:1}
-.price{font-size:1.7rem;font-weight:800}.price small{font-size:.85rem;font-weight:400;color:var(--mut)}
-.p.hot{border:2px solid var(--pri)}.tag{display:inline-block;background:var(--acc);color:#1a1200;font-size:.72rem;font-weight:800;padding:2px 8px;border-radius:99px;margin-bottom:6px;align-self:flex-start}
-.p .btn{text-align:center}
-.eb{background:var(--soft);border-radius:18px;padding:22px}
-details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:8px}
-summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0;color:var(--mut)}
-.steps{counter-reset:s;display:grid;gap:10px}.steps div{display:flex;gap:12px;align-items:flex-start}
-.steps div::before{counter-increment:s;content:counter(s);min-width:30px;height:30px;border-radius:50%;background:var(--pri);color:var(--prit);display:grid;place-items:center;font-weight:800}
-footer{padding:28px 18px;text-align:center;color:var(--mut);font-size:.85rem;border-top:1px solid var(--bd);margin-top:20px}
-.wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+
+
+:root{
+  --bg:#f5f7f5;--surface:#ffffff;--surface-2:#edf4ef;--text:#17231c;
+  --muted:#64736a;--line:#dce6df;--brand:#147a4b;--brand-dark:#0d5f39;
+  --brand-soft:#e2f2e9;--gold:#c69b3c;--danger:#b42318;--success:#147a4b;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#101713;--surface:#18231c;--surface-2:#202f25;--text:#eef5ef;
+  --muted:#a8b8ac;--line:#304136;--brand:#4bc487;--brand-dark:#35a873;
+  --brand-soft:#203a2b;--gold:#e0bd67;--danger:#ff8177;--success:#4bc487;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.12rem;text-decoration:none}
+.brand span{color:var(--brand)}
+.site-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.site-nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:9px}
+.site-nav a:hover,.site-nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.wrap{width:min(100% - 36px,960px);margin:0 auto}
+.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:54px 0 38px}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:9px 0 15px;max-width:780px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--muted);font-size:1.04rem;max-width:680px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--brand);border-radius:11px;padding:11px 16px;background:var(--brand);color:#fff;text-decoration:none;font:700 .92rem system-ui;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--brand);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.section{padding:26px 0}
+.section h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 6px}
+.section-intro{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px rgba(18,44,27,.035)}
+.card h3{font-size:1.08rem;margin:0 0 6px}
+.card p{color:var(--muted);margin:0}
+.card .btn{margin-top:17px}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:13px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:.75rem;font-weight:800;border-radius:99px;padding:4px 9px}
+.site-footer{border-top:1px solid var(--line);margin-top:35px;padding:24px 18px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){
+ .site-header-inner{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:5px}
+ .site-nav{width:100%;gap:3px}
+ .site-nav a{padding:7px 9px;font-size:.82rem}
+ .hero{padding:38px 0 28px}
+ .wrap{width:min(100% - 28px,960px)}
+}
+
+.hero-panel{background:linear-gradient(135deg,var(--surface),var(--brand-soft));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px)}
+.feature-card{display:flex;flex-direction:column;min-height:230px}
+.feature-card .card-bottom{margin-top:auto}
+.feature-card .btn{align-self:flex-start}
+.notice{margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);font-size:.9rem}
+
+/* MyIlmu universal tools */
+.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 11px;font:700 .84rem system-ui;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.utility-dock{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.utility-dock button{border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 5px 22px rgba(0,0,0,.12);border-radius:12px;padding:10px 13px;font:700 .82rem system-ui;cursor:pointer}
+.utility-dock button:hover{border-color:var(--brand);color:var(--brand)}
+body.focus-mode .site-header,body.focus-mode .site-footer{display:none!important}
+body.focus-mode main{max-width:850px}
+body.focus-mode .utility-dock{opacity:.45}
+body.focus-mode .utility-dock:hover{opacity:1}
+@media print{
+ .site-header,.site-footer,.utility-dock,.theme-toggle,button,.btn{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .card,.box,.out,.hero-panel{box-shadow:none!important;break-inside:avoid}
+ a{color:#111!important;text-decoration:none!important}
+}
+@media(max-width:620px){.utility-dock{right:10px;bottom:10px}.utility-dock button{padding:9px 11px}}
+
+
+.wa{position:fixed;left:14px;bottom:14px;z-index:50;background:#25d366;color:#fff;font:700 .82rem system-ui;padding:10px 14px;border-radius:99px;text-decoration:none;box-shadow:0 5px 22px rgba(0,0,0,.18)}@media print{.wa{display:none}}
+#gate,#sr{position:fixed;inset:0;z-index:100;background:rgba(10,20,14,.78);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px}#gate[hidden],#sr[hidden]{display:none}
+.gb{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:22px;max-width:440px;width:100%;padding:26px;box-shadow:0 20px 60px rgba(0,0,0,.35)}.gb h2{margin:6px 0 10px;font-size:1.5rem;letter-spacing:-.03em}.gb p{color:var(--muted);margin:8px 0}.gb .nt{border-left:3px solid var(--gold);background:var(--surface-2);padding:11px 13px;border-radius:8px;margin:14px 0}
+.gb label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;margin:12px 0}.gb input[type=checkbox]{width:20px;height:20px;margin-top:2px;accent-color:var(--brand);flex:none}.gb button{width:100%;padding:13px;border:0;border-radius:12px;background:var(--brand);color:#fff;font:800 1rem system-ui;cursor:pointer}.gb button:disabled{opacity:.4;cursor:not-allowed}
+#sr input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}.sr a{display:block;padding:10px 12px;border-radius:9px;text-decoration:none;color:var(--text)}.sr a:hover,.sr a:focus{background:var(--brand-soft);color:var(--brand)}body.gated{overflow:hidden}@media print{#gate,#sr{display:none}}
+.gs{width:auto!important;padding:4px 10px!important;font-size:.78rem!important;border-radius:8px!important}.g2{background:transparent!important;color:var(--brand)!important;border:1px solid var(--line)!important;margin-top:9px}.gl{display:block!important;font-size:.84rem;color:var(--muted)}.gl input{width:100%;padding:11px;margin-top:4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}.ge{color:var(--danger);font-size:.88rem;margin:8px 0}.gst{color:var(--muted);font-size:.88rem;padding-left:20px;margin:8px 0}.gsm{font-size:.8rem;text-align:center}.gb{max-height:92vh;overflow:auto}.pvb{border-color:var(--gold)!important}
+.gtabs{display:flex;gap:6px;margin:10px 0}.gtabs button{background:var(--surface-2)!important;color:var(--muted)!important;font-size:.84rem!important;padding:9px!important}.gtabs button.on{background:var(--brand)!important;color:#fff!important}
+.gb a.ga{display:block;text-align:center;padding:13px;border-radius:12px;background:var(--brand);color:#fff;font:800 1rem system-ui;text-decoration:none}
+.pg{display:block}.pg[hidden]{display:none}
 </style>
 </head>
 <body>
-<header><div class="logo" data-brand></div><a class="btn" data-wa="Hai, saya nak tahu lebih lanjut tentang perkhidmatan anda." href="#">WhatsApp</a></header>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Buka akses penuh</h2><div class="gtabs"><button type="button" id="gt1" class="on">1. Bayar</button><button type="button" id="gt2">2. Masuk dengan kod</button></div>
+<div id="gv1"><p>Bayar sekali sahaja (<b id="gpr"></b>), guna selamanya.</p><div class="nt"><b>TNG eWallet:</b> <span id="gac">160652284023</span> <button type="button" id="gcp" class="gs">Salin</button></div><ol class="gst"><li>Bayar ke nombor TNG eWallet di atas.</li><li>Tekan butang di bawah dan hantar resit melalui WhatsApp.</li><li>Tunggu kod daripada kami, kemudian tekan <b>"Saya dah ada kod"</b>.</li></ol><a id="gwa" class="ga" href="#" target="_blank" rel="noopener">Hantar resit di WhatsApp</a><button type="button" id="gnx" class="g2">Saya dah ada kod →</button></div>
+<div id="gv2" hidden><p>Masukkan nombor telefon yang anda beri semasa bayar, bersama kod yang kami hantar.</p><label class="gl">Nombor telefon<input id="gph" type="tel" inputmode="tel" placeholder="cth: 0123456789"></label><label class="gl">Kod akses<input id="gcd" placeholder="MI-XXXXXXXX" autocapitalize="characters"></label><div id="gerr" class="ge" hidden></div><button id="gbn">Buka akses</button><button type="button" id="gbk" class="g2">← Belum bayar? Lihat cara bayar</button></div>
+<button type="button" id="gpv" class="g2">Cuba percuma dahulu</button><p class="gsm">Tak boleh masuk? Buka laman ini terus dalam Chrome (bukan dari dalam WhatsApp atau aplikasi lain).</p><p class="gsm">Dilarang menjual semula atau mengedarkan. Soalan: <b>010-774 7246</b></p></div></div>
+<div id="sr" hidden><div class="gb sr"><input id="si" type="search" placeholder="Cari alat atau halaman..." aria-label="Cari"><div id="sl" style="margin-top:10px"></div></div></div>
+<header class="site-header"><div class="site-header-inner">
+<a class="brand" href="#utama">My<span>Ilmu</span></a>
+<nav class="site-nav" aria-label="Navigasi utama">
+<a data-p="utama" href="#utama">Utama</a><a data-p="myplan" href="#myplan">MyPlan</a><a data-p="ebook" href="#ebook">Pusat Ebook</a><a data-p="simulasi" href="#simulasi">Makmal Simulasi</a><a data-p="alat" href="#alat">Alat</a><a data-p="cabaran" href="#cabaran">Cabaran</a><a data-p="belajar" href="#belajar">Belajar</a><a data-p="tentang" href="#tentang">Tentang</a>
+</nav></div></header>
+<div id="app"></div>
+<footer class="site-footer">MyIlmu · Pusat pembelajaran bisnes · <span id="year"></span> · Dilarang menjual semula</footer>
+<template id="t-alat"><style>*{box-sizing:border-box}.w{max-width:820px;margin:0 auto;padding:26px 18px 50px}h1{font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.05em;line-height:1.1;margin:6px 0 8px}h2{margin:0 0 6px;font-size:1.25rem}.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800}.lead{color:var(--muted);margin:0 0 16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:14px}label{display:block;font-size:.84rem;color:var(--muted);margin:11px 0 4px}input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;min-width:0}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.btn{display:inline-block;margin:10px 8px 0 0;padding:10px 14px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:700 .88rem system-ui;cursor:pointer;text-decoration:none}.btn.g{background:transparent;color:var(--brand);border-color:var(--line)}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}.k{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.k small{display:block;color:var(--muted);font-size:.76rem}.k b{font-size:1.08rem}.good{color:var(--success)}.bad{color:var(--danger)}.note{color:var(--muted);font-size:.84rem;margin-top:10px}canvas{width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)}details{background:var(--surface);border:1px solid var(--line);border-radius:13px;margin-bottom:9px;padding:12px 15px}summary{cursor:pointer;font-weight:700}.bd{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.bd.off{opacity:.45;filter:grayscale(1)}.bd span{font-size:1.6rem}.opt{display:block;width:100%;text-align:left;margin:8px 0 0}.tip{margin-top:10px;padding:11px 13px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:8px}@media(max-width:520px){.r{flex-direction:column;gap:0}}</style><main class="w"><div class="eyebrow">Alat peniaga</div><h1>Alat Peniaga</h1><p class="lead">Kira untung sebenar selepas yuran platform, kongsi ringkasan dan muat turun templat percuma.</p>
+<div class="card"><h2>Kalkulator Platform</h2><p class="note" style="margin:0">Masukkan kadar yuran platform anda sendiri. Kadar berbeza mengikut platform dan masa, jadi semak kadar terkini.</p>
+<button class="btn g" id="pm">Marketplace (contoh 10% + 3%)</button><button class="btn g" id="pd">Jual terus (0% + 0%)</button><div class="r"><div><label for="h">Harga jual (RM)</label><input id="h" type="number" inputmode="decimal" value="25"></div><div><label for="c">Kos seunit (RM)</label><input id="c" type="number" inputmode="decimal" value="12"></div></div><div class="r"><div><label for="cm">Komisen (%)</label><input id="cm" type="number" inputmode="decimal" value="10"></div><div><label for="fe">Yuran transaksi (%)</label><input id="fe" type="number" inputmode="decimal" value="3"></div></div><div class="r"><div><label for="ps">Pos ditanggung (RM)</label><input id="ps" type="number" inputmode="decimal" value="2"></div><div><label for="pk">Pembungkusan (RM)</label><input id="pk" type="number" inputmode="decimal" value="1"></div></div><div class="r"><div><label for="vc">Voucher / diskaun (RM)</label><input id="vc" type="number" inputmode="decimal" value="0"></div><div><label for="tm">Margin sasaran (%)</label><input id="tm" type="number" inputmode="decimal" value="20"></div></div><div class="res" id="o"></div></div>
+<div class="card"><h2>Kad Ringkasan</h2><p class="note" style="margin:0">Guna angka kalkulator di atas. Muat turun gambar atau terus kongsi.</p><div class="r"><div><label for="nb">Nama bisnes</label><input id="nb" type="text" placeholder="cth: Kek Kak Ani"></div><div><label for="np">Nama produk</label><input id="np" type="text" placeholder="cth: Kek lapis"></div></div>
+<canvas id="cv" width="640" height="360"></canvas><button class="btn" id="dp">Muat turun PNG</button><button class="btn g" id="wa">Kongsi ke WhatsApp</button></div>
+<div class="card"><h2>Templat Percuma</h2><p class="note" style="margin:0">Fail CSV boleh dibuka dengan Excel atau Google Sheets.</p><button class="btn g" id="t1">Buku Rekod Jualan</button><button class="btn g" id="t2">Senarai Semak Buka Kedai</button><button class="btn g" id="t3">Jadual Kandungan 7 Hari</button></div></main></template>
+<template id="t-belajar"><style>*{box-sizing:border-box}.w{max-width:820px;margin:0 auto;padding:26px 18px 50px}h1{font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.05em;line-height:1.1;margin:6px 0 8px}h2{margin:0 0 6px;font-size:1.25rem}.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800}.lead{color:var(--muted);margin:0 0 16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:14px}label{display:block;font-size:.84rem;color:var(--muted);margin:11px 0 4px}input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;min-width:0}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.btn{display:inline-block;margin:10px 8px 0 0;padding:10px 14px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:700 .88rem system-ui;cursor:pointer;text-decoration:none}.btn.g{background:transparent;color:var(--brand);border-color:var(--line)}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}.k{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.k small{display:block;color:var(--muted);font-size:.76rem}.k b{font-size:1.08rem}.good{color:var(--success)}.bad{color:var(--danger)}.note{color:var(--muted);font-size:.84rem;margin-top:10px}canvas{width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)}details{background:var(--surface);border:1px solid var(--line);border-radius:13px;margin-bottom:9px;padding:12px 15px}summary{cursor:pointer;font-weight:700}.bd{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.bd.off{opacity:.45;filter:grayscale(1)}.bd span{font-size:1.6rem}.opt{display:block;width:100%;text-align:left;margin:8px 0 0}.tip{margin-top:10px;padding:11px 13px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:8px}@media(max-width:520px){.r{flex-direction:column;gap:0}}</style><main class="w"><div class="eyebrow">Belajar</div><h1>Kuiz &amp; Pencapaian</h1><p class="lead">Jawab lapan soalan asas bisnes, kumpul lencana dan dapatkan sijil penghargaan.</p>
+<div class="card"><h2>Kuiz Asas Bisnes</h2><div id="q"></div></div><div class="card"><h2>Lencana Anda</h2><div id="bd"></div></div></main></template>
+<template id="t-tentang"><style>*{box-sizing:border-box}.w{max-width:820px;margin:0 auto;padding:26px 18px 50px}h1{font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.05em;line-height:1.1;margin:6px 0 8px}h2{margin:0 0 6px;font-size:1.25rem}.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800}.lead{color:var(--muted);margin:0 0 16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:14px}label{display:block;font-size:.84rem;color:var(--muted);margin:11px 0 4px}input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;min-width:0}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.btn{display:inline-block;margin:10px 8px 0 0;padding:10px 14px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:700 .88rem system-ui;cursor:pointer;text-decoration:none}.btn.g{background:transparent;color:var(--brand);border-color:var(--line)}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}.k{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.k small{display:block;color:var(--muted);font-size:.76rem}.k b{font-size:1.08rem}.good{color:var(--success)}.bad{color:var(--danger)}.note{color:var(--muted);font-size:.84rem;margin-top:10px}canvas{width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)}details{background:var(--surface);border:1px solid var(--line);border-radius:13px;margin-bottom:9px;padding:12px 15px}summary{cursor:pointer;font-weight:700}.bd{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.bd.off{opacity:.45;filter:grayscale(1)}.bd span{font-size:1.6rem}.opt{display:block;width:100%;text-align:left;margin:8px 0 0}.tip{margin-top:10px;padding:11px 13px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:8px}@media(max-width:520px){.r{flex-direction:column;gap:0}}</style><main class="w"><div class="eyebrow">Tentang</div><h1>Tentang MyIlmu</h1><p class="lead">MyIlmu ialah ruang pembelajaran bisnes yang praktikal: nota ringkas, kalkulator, simulasi dan latihan supaya peniaga boleh mencuba angka sebelum menggunakan wang sebenar.</p>
+<div class="card"><h2>Soalan Lazim</h2>
+<details><summary>Adakah semua bahan percuma?</summary><p>Ya, semua bahan di sini disediakan percuma untuk tujuan pembelajaran.</p></details>
+<details><summary>Adakah angka simulasi tepat?</summary><p>Tidak. Angka ialah contoh untuk belajar. Hasil perniagaan sebenar berbeza, jadi ujilah dalam skala kecil dahulu.</p></details>
+<details><summary>Di mana data saya disimpan?</summary><p>Pada peranti anda sahaja (dalam pelayar). Kami tidak menghantar input anda ke mana-mana.</p></details>
+<details><summary>Bagaimana tambah ke skrin utama telefon?</summary><p>Buka laman ini di Chrome, tekan menu (tiga titik), kemudian pilih Tambah ke skrin utama.</p></details>
+<details><summary>Boleh jual semula aplikasi ini?</summary><p>Tidak. Dilarang menjual semula, menyalin atau mengedarkan aplikasi ini tanpa kebenaran.</p></details>
+<details><summary>Adakah ini nasihat kewangan?</summary><p>Tidak. Ini panduan am untuk pembelajaran, bukan nasihat kewangan atau perundangan.</p></details></div>
+<div class="card"><h2>Hubungi &amp; Kongsi</h2><p class="note" style="margin:0">Ada soalan atau cadangan? Hubungi kami atau kongsi laman ini kepada rakan peniaga.</p><a class="btn" id="wh" target="_blank" rel="noopener">WhatsApp 010-774 7246</a><a class="btn g" href="tel:+60107747246">Telefon terus</a><button class="btn g" id="sh">Kongsi laman ini</button></div></main></template>
+<template id="t-cabaran"><style>*{box-sizing:border-box}.w{max-width:820px;margin:0 auto;padding:26px 18px 50px}h1{font-size:clamp(1.9rem,6vw,2.7rem);letter-spacing:-.05em;line-height:1.1;margin:6px 0 8px}h2{margin:0 0 6px;font-size:1.25rem}.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800}.lead{color:var(--muted);margin:0 0 16px}.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:18px;margin-bottom:14px}label{display:block;font-size:.84rem;color:var(--muted);margin:11px 0 4px}input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;min-width:0}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.btn{display:inline-block;margin:10px 8px 0 0;padding:10px 14px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:700 .88rem system-ui;cursor:pointer;text-decoration:none}.btn.g{background:transparent;color:var(--brand);border-color:var(--line)}.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-top:14px}.k{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.k small{display:block;color:var(--muted);font-size:.76rem}.k b{font-size:1.08rem}.good{color:var(--success)}.bad{color:var(--danger)}.note{color:var(--muted);font-size:.84rem;margin-top:10px}canvas{width:100%;border-radius:12px;margin-top:12px;border:1px solid var(--line)}details{background:var(--surface);border:1px solid var(--line);border-radius:13px;margin-bottom:9px;padding:12px 15px}summary{cursor:pointer;font-weight:700}.bd{display:flex;gap:10px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;margin-top:8px}.bd.off{opacity:.45;filter:grayscale(1)}.bd span{font-size:1.6rem}.opt{display:block;width:100%;text-align:left;margin:8px 0 0}.tip{margin-top:10px;padding:11px 13px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:8px}@media(max-width:520px){.r{flex-direction:column;gap:0}}</style><main class="w"><div class="eyebrow">Cabaran</div><h1>Cabaran Peniaga</h1><p class="lead">Main, periksa dan rancang: tiga cara unik untuk menguji bisnes anda.</p>
+<div class="card"><h2>🏪 Hari Perniagaan</h2><p class="note" style="margin:0">Jalankan kedai selama 8 minggu dengan modal RM500. Kos bahan RM8 seunit. Setiap minggu pilih harga, stok, iklan dan layanan. Stok yang tidak laku dibuang.</p><div class="res" id="gs"></div>
+<label for="gp">Harga jual <b id="gpv"></b></label><input id="gp" type="range" min="10" max="40" step="1" value="20">
+<label for="gk">Stok disediakan <b id="gkv"></b></label><input id="gk" type="range" min="0" max="200" step="5" value="60">
+<label for="ga">Bajet iklan <b id="gav"></b></label><input id="ga" type="range" min="0" max="150" step="10" value="0">
+<label for="gl">Layanan pelanggan</label><select id="gl"><option value="0">Biasa (RM0)</option><option value="20">Mesra (RM20)</option><option value="50">Premium (RM50)</option></select>
+<button class="btn" id="gr">Jalankan minggu 1</button><button class="btn g" id="gx">Mula semula</button><div class="tip" id="gt"></div><div id="gg"></div></div>
+<div class="card"><h2>🩺 Diagnosis Bisnes</h2><p class="note" style="margin:0 0 10px">Tandakan yang benar tentang bisnes anda.</p><div id="dq"></div><div class="res" id="dr"></div><div id="dp"></div></div>
+<div class="card"><h2>📄 Pelan Bisnes 1 Halaman</h2><p class="note" style="margin:0">Isi ringkas, dapatkan pelan dalam satu gambar untuk disimpan atau dikongsi.</p><label for="pn">Nama bisnes</label><input id="pn" type="text" placeholder=""><label for="pp">Produk atau perkhidmatan</label><input id="pp" type="text" placeholder=""><label for="pl">Pelanggan sasaran</label><input id="pl" type="text" placeholder=""><label for="pm">Masalah yang diselesaikan</label><input id="pm" type="text" placeholder=""><label for="ph">Harga jual</label><input id="ph" type="text" placeholder=""><label for="pt">Sasaran jualan sebulan</label><input id="pt" type="text" placeholder=""><label for="ps">Saluran jualan (cth: WhatsApp, TikTok)</label><input id="ps" type="text" placeholder=""><label for="pa">Tiga langkah minggu ini</label><input id="pa" type="text" placeholder=""><canvas id="pc" width="794" height="1000"></canvas><button class="btn" id="pd">Muat turun PNG</button><button class="btn g" id="pw">Kongsi ke WhatsApp</button></div></main></template>
+<template id="t-utama"><style>
 
-<main class="w">
-<div class="hero">
-<h1>Bisnes susah <em>dapat pelanggan?</em> Kami bantu anda jual lebih.</h1>
-<p>Ebook ilmu bisnes dan pemasaran untuk peniaga kecil dan penjual online di Malaysia. Mudah, jelas, dan terus boleh dipraktikkan.</p>
-<div class="cta"><a class="btn" data-wa="Hai, saya nak konsultasi percuma untuk bisnes saya." href="#">Konsultasi Percuma</a><a class="btn o" href="#pakej">Lihat Pakej</a><a class="btn o" href="ebook.html">Cuba Demo Ebook</a></div>
+:root{
+  --bg:#f5f7f5;--surface:#ffffff;--surface-2:#edf4ef;--text:#17231c;
+  --muted:#64736a;--line:#dce6df;--brand:#147a4b;--brand-dark:#0d5f39;
+  --brand-soft:#e2f2e9;--gold:#c69b3c;--danger:#b42318;--success:#147a4b;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#101713;--surface:#18231c;--surface-2:#202f25;--text:#eef5ef;
+  --muted:#a8b8ac;--line:#304136;--brand:#4bc487;--brand-dark:#35a873;
+  --brand-soft:#203a2b;--gold:#e0bd67;--danger:#ff8177;--success:#4bc487;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.12rem;text-decoration:none}
+.brand span{color:var(--brand)}
+.site-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.site-nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:9px}
+.site-nav a:hover,.site-nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.wrap{width:min(100% - 36px,960px);margin:0 auto}
+.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:54px 0 38px}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:9px 0 15px;max-width:780px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--muted);font-size:1.04rem;max-width:680px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--brand);border-radius:11px;padding:11px 16px;background:var(--brand);color:#fff;text-decoration:none;font:700 .92rem system-ui;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--brand);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.section{padding:26px 0}
+.section h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 6px}
+.section-intro{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px rgba(18,44,27,.035)}
+.card h3{font-size:1.08rem;margin:0 0 6px}
+.card p{color:var(--muted);margin:0}
+.card .btn{margin-top:17px}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:13px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:.75rem;font-weight:800;border-radius:99px;padding:4px 9px}
+.site-footer{border-top:1px solid var(--line);margin-top:35px;padding:24px 18px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){
+ .site-header-inner{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:5px}
+ .site-nav{width:100%;gap:3px}
+ .site-nav a{padding:7px 9px;font-size:.82rem}
+ .hero{padding:38px 0 28px}
+ .wrap{width:min(100% - 28px,960px)}
+}
+
+.hero-panel{background:linear-gradient(135deg,var(--surface),var(--brand-soft));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px)}
+.feature-card{display:flex;flex-direction:column;min-height:230px}
+.feature-card .card-bottom{margin-top:auto}
+.feature-card .btn{align-self:flex-start}
+.notice{margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);font-size:.9rem}
+
+/* MyIlmu universal tools */
+.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 11px;font:700 .84rem system-ui;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.utility-dock{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.utility-dock button{border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 5px 22px rgba(0,0,0,.12);border-radius:12px;padding:10px 13px;font:700 .82rem system-ui;cursor:pointer}
+.utility-dock button:hover{border-color:var(--brand);color:var(--brand)}
+body.focus-mode .site-header,body.focus-mode .site-footer{display:none!important}
+body.focus-mode main{max-width:850px}
+body.focus-mode .utility-dock{opacity:.45}
+body.focus-mode .utility-dock:hover{opacity:1}
+@media print{
+ .site-header,.site-footer,.utility-dock,.theme-toggle,button,.btn{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .card,.box,.out,.hero-panel{box-shadow:none!important;break-inside:avoid}
+ a{color:#111!important;text-decoration:none!important}
+}
+@media(max-width:620px){.utility-dock{right:10px;bottom:10px}.utility-dock button{padding:9px 11px}}
+
+</style><main class="wrap">
+ <section class="hero">
+  <div class="hero-panel">
+   <div class="eyebrow">Belajar · Cuba · Baiki</div>
+   <h1>Ilmu bisnes yang lebih <em>mudah difahami.</em></h1>
+   <p class="lead">MyIlmu ialah ruang pembelajaran praktikal untuk memahami asas perniagaan, mengira kos, merancang keuntungan, memasarkan produk dan melayan pelanggan dengan lebih baik.</p>
+   <div class="actions">
+    <a class="btn" href="#myplan">Teroka MyPlan <span aria-hidden="true">→</span></a>
+    <a class="btn secondary" href="#ebook">Buka Pusat Ebook</a>
+    <a class="btn secondary" href="#simulasi">Cuba Makmal Simulasi</a>
+   </div>
+  </div>
+ </section>
+
+ <section class="section" id="mula">
+  <div class="eyebrow">Ruang pembelajaran</div>
+  <h2>Pilih tempat untuk bermula</h2>
+  <p class="section-intro">Gunakan alat dan bahan yang tersedia mengikut keperluan pembelajaran anda.</p>
+  <div class="grid">
+   <article class="card feature-card">
+    <div>
+     <div class="card-icon" aria-hidden="true">⌁</div>
+     <span class="pill">Alat praktikal</span>
+     <h3 style="margin-top:10px">MyPlan</h3>
+     <p>Kuasai lapan topik asas bisnes. Cuba kalkulator kos seunit, harga jual, margin, sasaran keuntungan dan perancangan jangka panjang.</p>
+    </div>
+    <div class="card-bottom"><a class="btn" href="#myplan">Buka MyPlan →</a></div>
+   </article>
+   <article class="card feature-card">
+    <div>
+     <div class="card-icon" aria-hidden="true">▤</div>
+     <span class="pill">Bahan pembelajaran</span>
+     <h3 style="margin-top:10px">Pusat Ebook Interaktif</h3>
+     <p>Belajar melalui simulasi harga dan untung, simulasi iklan, penjana kapsyen serta latihan komunikasi pelanggan.</p>
+    </div>
+    <div class="card-bottom"><a class="btn" href="#ebook">Teroka bahan →</a></div>
+   </article>
+   <article class="card feature-card">
+    <div>
+     <div class="card-icon" aria-hidden="true">◈</div>
+     <span class="pill">Baharu</span>
+     <h3 style="margin-top:10px">Makmal Simulasi</h3>
+     <p>Sepuluh simulasi (tiga baharu: titik pulang modal, gaji sendiri, krisis yuran): risiko jualan, aliran tunai, diskaun, harga terbaik, pelanggan setia, stok harian dan corong jualan.</p>
+    </div>
+    <div class="card-bottom"><a class="btn" href="#simulasi">Masuk makmal →</a></div>
+   </article>
+  </div>
+  <div class="notice"><strong>Nota:</strong> Semua bahan yang dipaparkan di sini disediakan untuk tujuan pembelajaran. Angka dalam simulasi ialah contoh dan bukan jaminan hasil perniagaan sebenar.</div>
+ </section>
+
+ <section class="section">
+  <div class="eyebrow">Cara menggunakan</div>
+  <h2>Belajar secara berperingkat</h2>
+  <div class="grid">
+   <article class="card"><div class="card-icon">01</div><h3>Fahami asas</h3><p>Baca topik ringkas untuk memahami istilah dan konsep penting dalam bisnes.</p></article>
+   <article class="card"><div class="card-icon">02</div><h3>Cuba sendiri</h3><p>Masukkan angka atau pilih situasi dalam alat interaktif untuk melihat kesannya.</p></article>
+   <article class="card"><div class="card-icon">03</div><h3>Semak keputusan</h3><p>Gunakan hasil simulasi sebagai latihan, kemudian sesuaikan dengan keadaan sebenar.</p></article>
+  </div>
+ </section>
+</main></template>
+<template id="t-myplan"><style>
+
+:root{
+  --bg:#f5f7f5;--surface:#ffffff;--surface-2:#edf4ef;--text:#17231c;
+  --muted:#64736a;--line:#dce6df;--brand:#147a4b;--brand-dark:#0d5f39;
+  --brand-soft:#e2f2e9;--gold:#c69b3c;--danger:#b42318;--success:#147a4b;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#101713;--surface:#18231c;--surface-2:#202f25;--text:#eef5ef;
+  --muted:#a8b8ac;--line:#304136;--brand:#4bc487;--brand-dark:#35a873;
+  --brand-soft:#203a2b;--gold:#e0bd67;--danger:#ff8177;--success:#4bc487;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.12rem;text-decoration:none}
+.brand span{color:var(--brand)}
+.site-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.site-nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:9px}
+.site-nav a:hover,.site-nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.wrap{width:min(100% - 36px,960px);margin:0 auto}
+.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:54px 0 38px}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:9px 0 15px;max-width:780px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--muted);font-size:1.04rem;max-width:680px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--brand);border-radius:11px;padding:11px 16px;background:var(--brand);color:#fff;text-decoration:none;font:700 .92rem system-ui;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--brand);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.section{padding:26px 0}
+.section h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 6px}
+.section-intro{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px rgba(18,44,27,.035)}
+.card h3{font-size:1.08rem;margin:0 0 6px}
+.card p{color:var(--muted);margin:0}
+.card .btn{margin-top:17px}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:13px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:.75rem;font-weight:800;border-radius:99px;padding:4px 9px}
+.site-footer{border-top:1px solid var(--line);margin-top:35px;padding:24px 18px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){
+ .site-header-inner{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:5px}
+ .site-nav{width:100%;gap:3px}
+ .site-nav a{padding:7px 9px;font-size:.82rem}
+ .hero{padding:38px 0 28px}
+ .wrap{width:min(100% - 28px,960px)}
+}
+
+main.w{max-width:820px;margin:0 auto;padding:28px 18px 54px}
+.page-intro{padding:22px 0 24px}
+h1{font-size:clamp(2rem,7vw,3rem);line-height:1.1;letter-spacing:-.05em;margin:6px 0 9px}
+h1 em{color:var(--brand);font-style:normal}
+.lead{color:var(--muted);margin:0;max-width:680px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:15px;margin:0 0 11px;overflow:hidden;box-shadow:0 4px 15px rgba(18,44,27,.025)}
+summary{cursor:pointer;padding:16px 17px;font-weight:750;list-style:none;display:flex;gap:12px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary i{font-style:normal;color:#fff;background:var(--brand);min-width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font:800 .8rem system-ui}
+summary::after{content:"+";margin-left:auto;color:var(--brand);font-size:1.35rem}
+details[open] summary::after{content:"−"}
+.b{padding:0 17px 18px;color:var(--text)}
+.b ul{padding-left:20px;margin:5px 0 10px}
+.b li{margin:6px 0}
+.box{margin-top:13px;padding:15px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+label{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 5px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit;min-width:0}
+input:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:2px}
+.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}
+.btn{display:block;width:100%;margin-top:12px;padding:12px 14px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:700 .92rem system-ui;cursor:pointer}
+.btn.g{background:transparent;border-color:var(--line);color:var(--brand)}
+.btn.g:hover{background:var(--brand-soft)}
+.out{margin-top:12px;padding:13px 14px;border-left:3px solid var(--brand);background:var(--brand-soft);border-radius:8px;color:var(--text)}
+.out b{color:var(--brand)}
+.q{margin:13px 0 5px;font-weight:700}
+.note{color:var(--muted);font-size:.82rem;margin-top:10px}
+@media(max-width:520px){.r{flex-direction:column;gap:0}main.w{padding-top:16px}}
+
+/* MyIlmu universal tools */
+.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 11px;font:700 .84rem system-ui;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.utility-dock{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.utility-dock button{border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 5px 22px rgba(0,0,0,.12);border-radius:12px;padding:10px 13px;font:700 .82rem system-ui;cursor:pointer}
+.utility-dock button:hover{border-color:var(--brand);color:var(--brand)}
+body.focus-mode .site-header,body.focus-mode .site-footer{display:none!important}
+body.focus-mode main{max-width:850px}
+body.focus-mode .utility-dock{opacity:.45}
+body.focus-mode .utility-dock:hover{opacity:1}
+@media print{
+ .site-header,.site-footer,.utility-dock,.theme-toggle,button,.btn{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .card,.box,.out,.hero-panel{box-shadow:none!important;break-inside:avoid}
+ a{color:#111!important;text-decoration:none!important}
+}
+@media(max-width:620px){.utility-dock{right:10px;bottom:10px}.utility-dock button{padding:9px 11px}}
+
+</style><main class="w">
+<div class="page-intro"><div class="eyebrow">Alat dan nota praktikal</div>
+<h1>My<em>Plan</em></h1>
+<p class="lead">Lapan ilmu asas untuk membina bisnes yang kukuh. Buka setiap topik, fahami konsep dan cuba alat pengiraan yang disediakan.</p></div>
+
+<details open><summary><i>1</i>Cara Kira Kos</summary><div class="b">
+<ul><li><b>Kos berubah:</b> bahan, pembungkusan, upah bagi setiap unit.</li><li><b>Kos tetap:</b> sewa, langganan, pos pukal, iklan bulanan.</li><li><b>Kos seunit</b> = kos berubah + (kos tetap ÷ unit dijual).</li><li><b>Harga jual</b> = kos seunit ÷ (1 − margin sasaran).</li></ul>
+<div class="box"><div class="r"><div><label for="k1">Bahan seunit (RM)</label><input id="k1" type="number" inputmode="decimal" value="8"></div><div><label for="k2">Bungkus seunit (RM)</label><input id="k2" type="number" inputmode="decimal" value="2"></div></div>
+<div class="r"><div><label for="k3">Kos tetap sebulan (RM)</label><input id="k3" type="number" inputmode="decimal" value="300"></div><div><label for="k4">Unit dijual sebulan</label><input id="k4" type="number" inputmode="decimal" value="100"></div></div>
+<label for="k5">Margin sasaran (%)</label><input id="k5" type="number" inputmode="decimal" value="40">
+<div class="out" id="ko"></div></div></div></details>
+
+<details><summary><i>2</i>Cara Pemasaran</summary><div class="b"><ul>
+<li>Kenal <b>siapa pelanggan</b> anda: umur, masalah, di mana mereka berada.</li>
+<li>Satu kandungan, <b>satu mesej</b>, satu ajakan bertindak yang jelas.</li>
+<li>Campuran kandungan: banyak yang membantu (tip, cerita, bukti), sedikit yang menjual terus.</li>
+<li>Ukur tiga perkara: jumlah klik, mesej masuk, pesanan. Ulang yang berkesan, hentikan yang tidak.</li>
+<li>Pelanggan lama ialah pasaran termurah. Hubungi mereka semula.</li></ul>
+<div class="note">Cuba alat kapsyen automatik dalam Ebook Interaktif, Bab 3.</div></div></details>
+
+<details><summary><i>3</i>Mindset</summary><div class="b"><ul>
+<li>Kegagalan ialah <b>data</b>, bukan keputusan akhir. Tanya: apa yang boleh saya ubah?</li>
+<li>Disiplin mengalahkan motivasi. Tetapkan satu tindakan kecil setiap hari.</li>
+<li>Jangan bandingkan permulaan anda dengan pertengahan perjalanan orang lain.</li>
+<li>Bertindak sebagai <b>pemilik</b>: fikir tentang sistem, bukan hanya kerja harian.</li>
+<li>Terus belajar. Satu kemahiran baharu setiap bulan sudah cukup.</li></ul></div></details>
+
+<details><summary><i>4</i>Personaliti Peniaga</summary><div class="b">
+<div id="qz"></div><div class="note">Ini panduan ringan untuk mengenali gaya kerja anda, bukan ujian psikologi.</div></div></details>
+
+<details><summary><i>5</i>Cara Hasilkan Produk Berguna</summary><div class="b"><ul>
+<li>Mulakan dengan <b>masalah</b>, bukan idea. Tanya 10 orang apa yang menyusahkan mereka.</li>
+<li>Buat versi paling ringkas dahulu, cukup untuk menyelesaikan satu masalah.</li>
+<li><b>Jual sebelum buat banyak:</b> terima tempahan awal untuk menguji minat.</li>
+<li>Kumpul maklum balas, baiki, kemudian baru tambah ciri.</li>
+<li>Produk yang baik menjimatkan masa, wang atau kerisauan pelanggan.</li></ul></div></details>
+
+<details><summary><i>6</i>Peluang</summary><div class="b"><ul>
+<li>Perhatikan masalah yang <b>berulang</b> di sekeliling anda.</li>
+<li>Pasaran kecil (niche) lebih mudah dikuasai daripada pasaran besar.</li>
+<li>Musim dan perayaan: rancang kandungan dan stok lebih awal.</li>
+<li>Produk digital (ebook, templat, alat) memerlukan modal rendah dan boleh dijual berulang kali.</li>
+<li>Ada pesaing biasanya bermakna ada pasaran. Cari apa yang boleh anda lakukan dengan lebih baik atau berbeza.</li></ul></div></details>
+
+<details><summary><i>7</i>Cara Guna Duit untuk Bisnes</summary><div class="b"><ul>
+<li>Asingkan akaun bisnes dan peribadi. Bayar diri sendiri dengan gaji tetap.</li>
+<li>Rekod setiap masuk dan keluar, walaupun kecil.</li>
+<li>Sediakan dana kecemasan bisnes, contohnya kos tetap untuk beberapa bulan.</li>
+<li>Laburkan wang pada perkara yang menambah jualan: stok yang laku, iklan yang terbukti, alat yang menjimatkan masa.</li>
+<li>Elak guna modal bisnes untuk perbelanjaan peribadi.</li></ul>
+<div class="note">Contoh pembahagian untung: sebahagian untuk sambung stok, sebahagian pemasaran, sebahagian simpanan, dan gaji sendiri. Sesuaikan dengan keadaan anda. Ini panduan am, bukan nasihat kewangan.</div></div></details>
+
+<details><summary><i>8</i>Plan Jangka Panjang</summary><div class="b"><ul>
+<li>Tetapkan matlamat 1 tahun dan 3 tahun, kemudian pecahkan kepada sasaran bulanan.</li>
+<li>Pilih beberapa angka utama: jualan, untung, pelanggan berulang.</li>
+<li>Semak kemajuan setiap bulan. Ubah plan jika perlu, tetapi jangan ubah matlamat setiap minggu.</li></ul>
+<div class="box"><div class="r"><div><label for="p1">Untung bulanan kini (RM)</label><input id="p1" type="number" inputmode="decimal" value="500"></div><div><label for="p2">Sasaran untung (RM)</label><input id="p2" type="number" inputmode="decimal" value="3000"></div></div>
+<label for="p3">Pertumbuhan sebulan (%)</label><input id="p3" type="number" inputmode="decimal" value="10">
+<div class="out" id="po"></div></div></div></details>
+</main></template>
+<template id="t-ebook"><style>
+
+:root{
+  --bg:#f5f7f5;--surface:#ffffff;--surface-2:#edf4ef;--text:#17231c;
+  --muted:#64736a;--line:#dce6df;--brand:#147a4b;--brand-dark:#0d5f39;
+  --brand-soft:#e2f2e9;--gold:#c69b3c;--danger:#b42318;--success:#147a4b;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#101713;--surface:#18231c;--surface-2:#202f25;--text:#eef5ef;
+  --muted:#a8b8ac;--line:#304136;--brand:#4bc487;--brand-dark:#35a873;
+  --brand-soft:#203a2b;--gold:#e0bd67;--danger:#ff8177;--success:#4bc487;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.12rem;text-decoration:none}
+.brand span{color:var(--brand)}
+.site-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.site-nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:9px}
+.site-nav a:hover,.site-nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.wrap{width:min(100% - 36px,960px);margin:0 auto}
+.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:54px 0 38px}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:9px 0 15px;max-width:780px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--muted);font-size:1.04rem;max-width:680px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--brand);border-radius:11px;padding:11px 16px;background:var(--brand);color:#fff;text-decoration:none;font:700 .92rem system-ui;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--brand);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.section{padding:26px 0}
+.section h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 6px}
+.section-intro{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px rgba(18,44,27,.035)}
+.card h3{font-size:1.08rem;margin:0 0 6px}
+.card p{color:var(--muted);margin:0}
+.card .btn{margin-top:17px}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:13px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:.75rem;font-weight:800;border-radius:99px;padding:4px 9px}
+.site-footer{border-top:1px solid var(--line);margin-top:35px;padding:24px 18px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){
+ .site-header-inner{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:5px}
+ .site-nav{width:100%;gap:3px}
+ .site-nav a{padding:7px 9px;font-size:.82rem}
+ .hero{padding:38px 0 28px}
+ .wrap{width:min(100% - 28px,960px)}
+}
+
+header.page-head{max-width:960px;margin:auto;padding:26px 18px 8px}
+header.page-head h1{font-size:clamp(1.8rem,6vw,2.5rem);letter-spacing:-.05em;margin:4px 0}
+header.page-head p{margin:4px 0 0;color:var(--muted)}
+nav#tabs{display:flex;gap:7px;max-width:960px;margin:15px auto;padding:0 18px;overflow-x:auto}
+nav#tabs button{flex:1;min-width:110px;padding:10px 12px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:10px;font:700 .84rem system-ui;cursor:pointer}
+nav#tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+main{max-width:960px;margin:auto;padding:8px 18px 50px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px;margin-bottom:13px;box-shadow:0 4px 16px rgba(18,44,27,.025)}
+h2{font-size:1.15rem;margin:0 0 5px;letter-spacing:-.02em}
+.lead{color:var(--muted);font-size:.92rem;margin:0 0 12px}
+label{display:block;font-size:.84rem;color:var(--muted);margin:11px 0 5px}
+input[type=text],input[type=number],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;min-width:0}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.rv{float:right;color:var(--text);font-weight:750}
+.row{display:flex;gap:10px}.row>*{flex:1;min-width:0}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin-top:13px}
+.k{background:var(--surface-2);border:1px solid var(--line);border-radius:11px;padding:11px}
+.k small{display:block;color:var(--muted);font-size:.76rem}.k b{font-size:1.05rem;overflow-wrap:anywhere}
+.good{color:var(--success)}.bad{color:var(--danger)}
+.tip{margin-top:13px;padding:12px 14px;border-left:4px solid var(--brand);background:var(--brand-soft);border-radius:7px;font-size:.9rem}
+.btn{display:block;width:100%;margin-top:12px;padding:12px 14px;border:1px solid var(--brand);border-radius:10px;background:var(--brand);color:#fff;font:700 .94rem system-ui;cursor:pointer}
+.btn.alt{background:var(--brand-soft);border-color:var(--line);color:var(--brand-dark)}
+:root[data-theme="dark"] .btn.alt{color:var(--text)}
+.btn:disabled{opacity:.6;cursor:not-allowed}
+.cap{white-space:pre-wrap;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:13px;margin-top:10px;font-size:.93rem;overflow-wrap:anywhere}
+.note{color:var(--muted);font-size:.8rem;margin-top:8px}
+.hide{display:none!important}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:var(--brand);transition:width .3s}
+.site-footer{max-width:960px;margin:0 auto;border-top:1px solid var(--line);padding:22px 18px 30px;text-align:center;color:var(--muted);font-size:.84rem}
+@media(max-width:560px){.row{flex-direction:column;gap:0}nav#tabs{padding:0 14px}main{padding:6px 14px 40px}.card{padding:15px}}
+
+/* MyIlmu universal tools */
+.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 11px;font:700 .84rem system-ui;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.utility-dock{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.utility-dock button{border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 5px 22px rgba(0,0,0,.12);border-radius:12px;padding:10px 13px;font:700 .82rem system-ui;cursor:pointer}
+.utility-dock button:hover{border-color:var(--brand);color:var(--brand)}
+body.focus-mode .site-header,body.focus-mode .site-footer{display:none!important}
+body.focus-mode main{max-width:850px}
+body.focus-mode .utility-dock{opacity:.45}
+body.focus-mode .utility-dock:hover{opacity:1}
+@media print{
+ .site-header,.site-footer,.utility-dock,.theme-toggle,button,.btn{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .card,.box,.out,.hero-panel{box-shadow:none!important;break-inside:avoid}
+ a{color:#111!important;text-decoration:none!important}
+}
+@media(max-width:620px){.utility-dock{right:10px;bottom:10px}.utility-dock button{padding:9px 11px}}
+
+</style><header class="page-head"><div class="eyebrow">Pusat pembelajaran percuma</div><h1>Ebook <span style="color:var(--brand)">Interaktif</span></h1><p>Belajar bisnes dengan mencuba simulasi dan latihan sendiri.</p></header>
+<nav id="tabs">
+<button data-t="b1" class="on">1. Untung</button>
+<button data-t="b2">2. Iklan</button>
+<button data-t="b3">3. Kapsyen</button>
+<button data-t="b4">4. Pelanggan</button>
+</nav>
+<main>
+
+<section id="b1">
+<div class="card">
+<h2>Bab 1: Simulasi Harga &amp; Untung</h2>
+<p class="lead">Ubah nombor dan lihat untung anda berubah serta-merta. Maklumat ini dibawa ke bab seterusnya.</p>
+<label for="pn">Nama produk anda</label><input type="text" id="pn" value="Kek lapis">
+<label>Kos seunit (RM) <span class="rv" id="v_kos"></span></label><input type="range" id="kos" min="1" max="200" step="1" value="12">
+<label>Harga jual (RM) <span class="rv" id="v_hj"></span></label><input type="range" id="hj" min="1" max="400" step="1" value="25">
+<label>Jualan sebulan (unit) <span class="rv" id="v_qty"></span></label><input type="range" id="qty" min="1" max="1000" step="1" value="80">
+<label>Kos tetap bulanan (pembungkusan, pos, sewa) RM <span class="rv" id="v_tet"></span></label><input type="range" id="tet" min="0" max="3000" step="10" value="300">
+<div class="res" id="r1"></div>
+<div class="tip" id="t1"></div>
 </div>
+</section>
 
-<section id="servis">
-<h2>Apa yang kami buat</h2><p class="sub">Bermula dengan ebook ilmu bisnes. Servis lain menyusul.</p>
-<div class="g">
-<div class="c"><div class="ic">📣</div><h3>Pemasaran Media Sosial</h3><p>Kapsyen, poster dan jadual post untuk Facebook, Instagram dan TikTok supaya akaun anda sentiasa aktif.</p></div>
-<div class="c"><div class="ic">🗓️</div><h3>Plan Kandungan &amp; Jualan</h3><p>Pelan 30 hari: apa nak post, bila, dan bagaimana tukar penonton jadi pembeli.</p></div>
-<div class="c"><div class="ic">🛒</div><h3>Katalog &amp; Kemudahan Order</h3><p>Setup katalog produk dan pautan order WhatsApp supaya pelanggan senang beli.</p></div>
-<div class="c"><div class="ic">📚</div><h3>Ebook Ilmu Bisnes</h3><p>Panduan ringkas dan praktikal untuk mula, urus dan kembangkan bisnes.</p></div>
+<section id="b2" class="hide">
+<div class="card">
+<h2>Bab 2: Simulasi Iklan</h2>
+<p class="lead">Berapa bajet iklan yang berbaloi? Guna untung seunit dari Bab 1.</p>
+<div class="note" id="from1"></div>
+<label>Bajet iklan sebulan (RM) <span class="rv" id="v_bj"></span></label><input type="range" id="bj" min="0" max="3000" step="10" value="300">
+<label>Kos satu klik (RM) <span class="rv" id="v_cpc"></span></label><input type="range" id="cpc" min="0.1" max="3" step="0.05" value="0.6">
+<label>Dari 100 pelawat, berapa beli (%) <span class="rv" id="v_cr"></span></label><input type="range" id="cr" min="0.5" max="15" step="0.5" value="3">
+<div class="res" id="r2"></div>
+<div class="tip" id="t2"></div>
 </div>
 </section>
 
-<section id="pakej">
-<h2>Pakej Ebook</h2><p class="sub">Pilih pakej ilmu yang sesuai dengan tahap bisnes anda. Harga dalam RM.</p>
-<div class="g">
-<div class="c p"><h3>Ebook Asas</h3><div class="price" data-price="starter"></div>
-<ul><li>1 ebook: panduan mula bisnes online</li><li>Cara pilih produk &amp; tetapkan harga</li><li>Dihantar melalui WhatsApp</li></ul>
-<a class="btn" data-wa="Hai, saya nak beli Ebook Asas." href="#">Beli Asas</a></div>
-<div class="c p hot"><span class="tag">PALING POPULAR</span><h3>Ebook Bundle</h3><div class="price" data-price="growth"></div>
-<ul><li>3 ebook: bisnes, pemasaran &amp; kapsyen</li><li>Templat plan kandungan 30 hari</li><li>Formula kapsyen siap guna</li></ul>
-<a class="btn" data-wa="Hai, saya nak beli Ebook Bundle." href="#">Beli Bundle</a></div>
-<div class="c p"><h3>Ebook Pro</h3><div class="price" data-price="pro"></div>
-<ul><li>Semua ebook dalam Bundle</li><li>Templat jualan &amp; senarai semak bisnes</li><li>1 sesi konsultasi 30 minit</li></ul>
-<a class="btn" data-wa="Hai, saya nak beli Ebook Pro." href="#">Beli Pro</a></div>
+<section id="b3" class="hide">
+<div class="card">
+<h2>Bab 3: Kapsyen Automatik</h2>
+<p class="lead">Satu butang, tiga versi kapsyen siap guna. Nama produk dan harga diambil dari Bab 1.</p>
+<div class="row"><div><label for="plat">Platform</label><select id="plat"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>WhatsApp Status</option></select></div>
+<div><label for="nada">Gaya</label><select id="nada"><option>Mesra &amp; santai</option><option>Profesional</option><option>Lucu</option><option>Mendesak</option></select></div></div>
+<label for="lb">Kelebihan produk (pilihan)</label><textarea id="lb" rows="2" placeholder="cth: bahan asli, tahan lama, sesuai hadiah"></textarea>
+<button class="btn" id="gen">✨ Jana 3 Kapsyen</button>
+<div class="note" id="mode"></div>
+<div id="caps"></div>
 </div>
 </section>
 
-<section id="ebook">
-<div class="eb">
-<h2>📘 Ebook: <span data-ebook></span></h2>
-<p class="sub">Ebook interaktif: bukan sekadar baca, tetapi cuba sendiri dan terus guna.</p>
-<ul><li>Simulasi harga &amp; untung</li><li>Simulasi bajet iklan</li><li>Penjana kapsyen automatik</li><li>Bilik latihan melayan pelanggan</li></ul>
-<div class="price" data-price="ebook" style="margin:10px 0"></div>
-<a class="btn" data-wa="Hai, saya nak beli ebook." href="#">Beli Ebook</a> <a class="btn o" href="ebook.html">Cuba Demo</a>
+<section id="b4" class="hide">
+<div class="card">
+<h2>Bab 4: Bilik Komunikasi</h2>
+<p class="lead">Cara anda bercakap menentukan sama ada pelanggan datang lagi atau bercerita buruk tentang anda. Ingat 4 langkah: <b>Dengar</b>, <b>Mohon maaf tanpa menyalahkan</b>, <b>Beri penyelesaian jelas</b>, <b>Susul kemudian</b>. Pilih balasan terbaik untuk setiap situasi.</p>
+<div id="sc"></div>
+</div>
+<div class="card">
+<h2>Penjana Balasan</h2>
+<p class="lead">Pelanggan marah atau anda buntu nak balas apa? Pilih situasi, tampal mesej mereka (pilihan), dapat balasan yang tenang dan sopan.</p>
+<label for="sit">Situasi</label>
+<select id="sit"><option value="komplen">Pelanggan komplen produk bermasalah</option><option value="lambat">Barang lambat sampai</option><option value="diskaun">Minta diskaun besar</option><option value="ulasan">Ulasan buruk di komen awam</option><option value="senyap">Pelanggan senyap selepas tanya harga</option></select>
+<label for="msg">Mesej pelanggan (pilihan)</label><textarea id="msg" rows="3" placeholder="Tampal mesej pelanggan di sini"></textarea>
+<button class="btn" id="rg">✍️ Tulis Balasan</button>
+<div id="rout"></div>
+<div class="note">Semak dan ubah suai balasan supaya sesuai dengan gaya anda sebelum menghantar.</div>
 </div>
 </section>
-
-<section>
-<h2>Bagaimana ia berfungsi</h2>
-<div class="steps"><div><span>WhatsApp kami dan ceritakan bisnes anda.</span></div><div><span>Pilih pakej atau ebook yang sesuai.</span></div><div><span>Buat bayaran dan terima ebook anda melalui WhatsApp.</span></div></div>
-</section>
-
-<section>
-<h2>Soalan lazim</h2>
-<details><summary>Sesuai untuk bisnes jenis apa?</summary><p>Peniaga kecil, penjual online, dropship, makanan, fesyen dan servis. Kalau anda jual sesuatu, kami boleh bantu.</p></details>
-<details><summary>Bagaimana cara bayaran?</summary><p>Pemindahan bank atau e-wallet selepas kita setuju skop kerja. Butiran dihantar melalui WhatsApp.</p></details>
-<details><summary>Bila saya dapat hasilnya?</summary><p>Ebook dihantar melalui WhatsApp selepas bayaran disahkan.</p></details>
-<details><summary>Ada jaminan jualan naik?</summary><p>Tiada sesiapa boleh menjamin angka jualan. Kami beri strategi dan kandungan yang terbukti membantu, tetapi hasilnya bergantung pada produk dan usaha anda juga.</p></details>
-</section>
-
-<section style="text-align:center"><h2>Sedia untuk mula?</h2><p class="sub">Konsultasi pertama percuma.</p><a class="btn" data-wa="Hai, saya nak mula. Boleh bincang?" href="#">WhatsApp Sekarang</a></section>
 </main>
+</template>
+<template id="t-simulasi"><style>
 
-<footer><span data-brand></span> © <span id="yr"></span> · Semua hak terpelihara</footer>
-<a class="btn wa" data-wa="Hai, saya nak bertanya." href="#">💬 Tanya</a>
 
+:root{
+  --bg:#f5f7f5;--surface:#ffffff;--surface-2:#edf4ef;--text:#17231c;
+  --muted:#64736a;--line:#dce6df;--brand:#147a4b;--brand-dark:#0d5f39;
+  --brand-soft:#e2f2e9;--gold:#c69b3c;--danger:#b42318;--success:#147a4b;
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#101713;--surface:#18231c;--surface-2:#202f25;--text:#eef5ef;
+  --muted:#a8b8ac;--line:#304136;--brand:#4bc487;--brand-dark:#35a873;
+  --brand-soft:#203a2b;--gold:#e0bd67;--danger:#ff8177;--success:#4bc487;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}
+.site-header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.site-header-inner{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{font-weight:850;letter-spacing:-.04em;font-size:1.12rem;text-decoration:none}
+.brand span{color:var(--brand)}
+.site-nav{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.site-nav a{font-size:.88rem;text-decoration:none;color:var(--muted);padding:8px 11px;border-radius:9px}
+.site-nav a:hover,.site-nav a.active{background:var(--brand-soft);color:var(--brand);font-weight:700}
+.wrap{width:min(100% - 36px,960px);margin:0 auto}
+.eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.hero{padding:54px 0 38px}
+.hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:9px 0 15px;max-width:780px}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--muted);font-size:1.04rem;max-width:680px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--brand);border-radius:11px;padding:11px 16px;background:var(--brand);color:#fff;text-decoration:none;font:700 .92rem system-ui;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{background:var(--brand-dark);transform:translateY(-1px)}
+.btn.secondary{background:transparent;color:var(--brand);border-color:var(--line)}
+.btn.secondary:hover{background:var(--brand-soft)}
+.section{padding:26px 0}
+.section h2{font-size:1.55rem;letter-spacing:-.035em;margin:0 0 6px}
+.section-intro{color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:19px;box-shadow:0 5px 20px rgba(18,44,27,.035)}
+.card h3{font-size:1.08rem;margin:0 0 6px}
+.card p{color:var(--muted);margin:0}
+.card .btn{margin-top:17px}
+.card-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:1.2rem;margin-bottom:13px}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand);font-size:.75rem;font-weight:800;border-radius:99px;padding:4px 9px}
+.site-footer{border-top:1px solid var(--line);margin-top:35px;padding:24px 18px;text-align:center;color:var(--muted);font-size:.85rem}
+@media(max-width:620px){
+ .site-header-inner{align-items:flex-start;flex-direction:column;padding:10px 16px;gap:5px}
+ .site-nav{width:100%;gap:3px}
+ .site-nav a{padding:7px 9px;font-size:.82rem}
+ .hero{padding:38px 0 28px}
+ .wrap{width:min(100% - 28px,960px)}
+}
+
+.hero-panel{background:linear-gradient(135deg,var(--surface),var(--brand-soft));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,42px)}
+.feature-card{display:flex;flex-direction:column;min-height:230px}
+.feature-card .card-bottom{margin-top:auto}
+.feature-card .btn{align-self:flex-start}
+.notice{margin-top:20px;padding:14px 16px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--muted);font-size:.9rem}
+
+/* MyIlmu universal tools */
+.theme-toggle{border:1px solid var(--line);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 11px;font:700 .84rem system-ui;cursor:pointer;white-space:nowrap}
+.theme-toggle:hover{border-color:var(--brand);color:var(--brand)}
+.utility-dock{position:fixed;right:16px;bottom:16px;z-index:50;display:flex;flex-direction:column;gap:8px}
+.utility-dock button{border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 5px 22px rgba(0,0,0,.12);border-radius:12px;padding:10px 13px;font:700 .82rem system-ui;cursor:pointer}
+.utility-dock button:hover{border-color:var(--brand);color:var(--brand)}
+body.focus-mode .site-header,body.focus-mode .site-footer{display:none!important}
+body.focus-mode main{max-width:850px}
+body.focus-mode .utility-dock{opacity:.45}
+body.focus-mode .utility-dock:hover{opacity:1}
+@media print{
+ .site-header,.site-footer,.utility-dock,.theme-toggle,button,.btn{display:none!important}
+ body{background:#fff!important;color:#111!important}
+ .card,.box,.out,.hero-panel{box-shadow:none!important;break-inside:avoid}
+ a{color:#111!important;text-decoration:none!important}
+}
+@media(max-width:620px){.utility-dock{right:10px;bottom:10px}.utility-dock button{padding:9px 11px}}
+
+
+.tabs{display:flex;gap:7px;overflow-x:auto;padding:4px 0 12px;scrollbar-width:thin}
+.tabs button{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:99px;padding:9px 14px;font:700 .85rem system-ui;cursor:pointer}
+.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hero{padding:30px 0 14px}
+.pn[hidden]{display:none}
+.pn label{display:block;font-size:.84rem;color:var(--muted);margin:14px 0 4px}
+.rv{float:right;color:var(--brand);font-weight:800}
+.pn input[type=range]{width:100%;accent-color:var(--brand)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px;margin:16px 0 8px}
+.k{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.k small{display:block;color:var(--muted);font-size:.76rem}
+.k b{font-size:1.1rem}
+.good{color:var(--success)}.bad{color:var(--danger)}
+canvas{width:100%;height:160px;display:block;margin:8px 0 12px}
+.tip{padding:12px 14px;border-left:3px solid var(--gold);background:var(--surface-2);border-radius:8px;font-size:.93rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btns .btn{padding:9px 12px;font-size:.84rem}
+.prog{height:8px;border-radius:9px;background:var(--surface-2);overflow:hidden;margin:6px 0 14px}
+.prog i{display:block;height:100%;width:0;background:var(--brand);transition:width .3s}
+.lead2{color:var(--muted);margin:4px 0 0}
+</style><main class="wrap">
+<section class="hero">
+<div class="eyebrow">Cuba sebelum berisiko</div>
+<h1 style="font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;letter-spacing:-.05em;margin:8px 0">Makmal Simulasi</h1>
+<p class="lead">Tujuh simulasi untuk menguji keputusan bisnes dengan angka sebelum anda guna wang sebenar. Gerakkan slider dan lihat kesannya serta-merta.</p>
+<p class="lead2" id="progtxt"></p>
+<div class="prog"><i id="progbar"></i></div>
+</section>
+<div class="tabs" id="tabs" role="tablist"></div>
+<div id="panels"></div>
+<div class="notice"><strong>Nota:</strong> Simulasi ini untuk belajar. Model sebenar lebih rumit, jadi ujilah dalam skala kecil dahulu. Pilihan slider disimpan pada peranti ini sahaja.</div>
+</main></template>
 <script>
-// ===== UBAH DI SINI =====
-const CFG={
- brand:"MyILMU.b",          // nama jenama anda
- wa:"60107747246",            // nombor WhatsApp (format 60...)
- ebook:"Panduan Bisnes Online untuk Pemula",
- price:{starter:"RM29",growth:"RM59",pro:"RM99",ebook:"RM29"}
+const WA="60107747246";const H={};
+function mount(n,fn){
+ const host=document.createElement('div');host.className='pg';host.hidden=true;$app.append(host);H[n]=host;
+ const root=host.attachShadow({mode:'open'});root.append(document.getElementById('t-'+n).content.cloneNode(true));
+ const D=new Proxy(document,{get(t,k){
+  if(k==='getElementById')return id=>root.getElementById(id)||t.getElementById(id);
+  if(k==='querySelector')return s=>root.querySelector(s);
+  if(k==='querySelectorAll')return s=>root.querySelectorAll(s);
+  const v=t[k];return typeof v==='function'?v.bind(t):v}});
+ try{fn(D)}catch(e){console.error(n,e)}
+}
+const $app=document.getElementById('app');
+mount("utama",function(document){
+document.getElementById('year').textContent=new Date().getFullYear();
+});
+mount("myplan",function(document){
+document.getElementById("year").textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const rm=n=>'RM'+(Math.round(n*100)/100).toLocaleString('ms-MY',{maximumFractionDigits:2});
+function kos(){
+ const b=+$('k1').value||0,p=+$('k2').value||0,t=+$('k3').value||0,u=+$('k4').value||0,m=+$('k5').value||0;
+ const o=$('ko');
+ if(u<=0||m>=100||m<0){o.textContent='Sila semak unit dan margin.';return}
+ const k=b+p+t/u,h=k/(1-m/100);
+ o.innerHTML='Kos seunit: <b>'+rm(k)+'</b><br>Harga jual cadangan: <b>'+rm(h)+'</b><br>Untung seunit: <b>'+rm(h-k)+'</b><br>Untung sebulan: <b>'+rm((h-k)*u)+'</b>';
+}
+['k1','k2','k3','k4','k5'].forEach(i=>$(i).oninput=kos);kos();
+function plan(){
+ const a=+$('p1').value||0,t=+$('p2').value||0,g=+$('p3').value||0,o=$('po');
+ if(a<=0||t<=a){o.textContent=t<=a&&a>0?'Anda sudah mencapai sasaran ini. Tetapkan sasaran lebih tinggi.':'Masukkan untung kini lebih daripada 0.';return}
+ if(g<=0){o.textContent='Masukkan pertumbuhan lebih daripada 0%.';return}
+ const m=Math.ceil(Math.log(t/a)/Math.log(1+g/100));
+ o.innerHTML='Anda sampai sasaran dalam kira-kira <b>'+m+' bulan</b> ('+(m/12).toFixed(1)+' tahun).<br>Selepas 12 bulan: <b>'+rm(a*Math.pow(1+g/100,12))+'</b> sebulan.<div class="note">Ini unjuran mudah. Hasil sebenar bergantung pada keadaan pasaran dan usaha anda.</div>';
+}
+['p1','p2','p3'].forEach(i=>$(i).oninput=plan);plan();
+// quiz
+const Q=[["Hujung minggu yang anda suka","Cuba idea atau buat sesuatu yang baharu","Berjumpa dan berbual dengan ramai orang","Menyusun jadual dan rekod"],
+["Bila jualan perlahan, anda","Cipta produk atau idea baharu","Hubungi pelanggan terus","Semak angka untuk cari puncanya"],
+["Anda paling bangga apabila","Ciptaan anda dipuji","Dapat pelanggan baharu","Kewangan bisnes teratur"],
+["Kelemahan anda yang paling ketara","Banyak idea, susah disiapkan","Kurang minat urusan nombor","Terlalu lama merancang"]];
+const R=[["Pencipta","Anda kuat pada idea dan produk. Pasangkan dengan jadual mingguan yang ringkas supaya idea benar-benar siap dan dijual."],
+["Penjual","Anda kuat berhubung dengan orang. Tambah kebiasaan merekod angka jualan dan kos setiap minggu."],
+["Pengurus","Anda kuat pada susunan dan nombor. Beranikan diri bertindak lebih awal dan jangan tunggu pelan sempurna."]];
+const A=[];
+function qz(){
+ const d=$('qz');d.textContent='';
+ if(A.length>=Q.length){
+  const c=[0,0,0];A.forEach(x=>c[x]++);const i=c.indexOf(Math.max(...c));
+  const o=document.createElement('div');o.className='out';o.innerHTML='Gaya anda: <b>'+R[i][0]+'</b><br>'+R[i][1];d.append(o);
+  const b=document.createElement('button');b.className='btn g';b.textContent='Cuba semula';b.onclick=()=>{A.length=0;qz()};d.append(b);return}
+ const q=Q[A.length];const h=document.createElement('div');h.className='q';h.textContent=(A.length+1)+'/'+Q.length+'. '+q[0];d.append(h);
+ for(let i=1;i<=3;i++){const b=document.createElement('button');b.className='btn g';b.textContent=q[i];b.onclick=()=>{A.push(i-1);qz()};d.append(b)}
+}
+qz();
+
+
+
+// Simpan input perancangan MyPlan pada peranti ini sahaja.
+(()=>{
+ const ids=['k1','k2','k3','k4','k5','p1','p2','p3'];
+ const status=document.createElement('p');
+ status.className='note';status.id='saveStatus';
+ status.textContent='Input MyPlan disimpan secara automatik pada peranti ini.';
+ const intro=document.querySelector('.page-intro');
+ if(intro)intro.appendChild(status);
+ try{
+  const data=JSON.parse(localStorage.getItem('myilmu-myplan-inputs')||'{}');
+  ids.forEach(id=>{const el=document.getElementById(id);if(el&&data[id]!==undefined)el.value=data[id]});
+  ['k1','k2','k3','k4','k5','p1','p2','p3'].forEach(id=>{const el=document.getElementById(id);if(el)el.dispatchEvent(new Event('input'))});
+ }catch(e){}
+ const save=()=>{
+  const data={};ids.forEach(id=>{const el=document.getElementById(id);if(el)data[id]=el.value});
+  try{localStorage.setItem('myilmu-myplan-inputs',JSON.stringify(data));status.textContent='✓ Input disimpan pada peranti ini.'}catch(e){status.textContent='Auto-simpan tidak tersedia pada pelayar ini.'}
+ };
+ ids.forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener('input',save)});
+ const reset=document.createElement('button');
+ reset.type='button';reset.className='btn g';reset.textContent='Pulihkan contoh asal';
+ reset.style.marginTop='8px';
+ reset.onclick=()=>{
+  const defaults={k1:8,k2:2,k3:300,k4:100,k5:40,p1:500,p2:3000,p3:10};
+  Object.entries(defaults).forEach(([id,v])=>{const el=document.getElementById(id);if(el)el.value=v});
+  try{localStorage.removeItem('myilmu-myplan-inputs')}catch(e){}
+  ['k1','k2','k3','k4','k5'].forEach(id=>{const el=document.getElementById(id);if(el)el.dispatchEvent(new Event('input'))});
+  ['p1','p2','p3'].forEach(id=>{const el=document.getElementById(id);if(el)el.dispatchEvent(new Event('input'))});
+  status.textContent='Contoh asal telah dipulihkan.';
+ };
+ if(intro)intro.appendChild(reset);
+})();
+
+
+});
+mount("ebook",function(document){
+document.getElementById("year").textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const rm=n=>'RM'+(Math.round(n*100)/100).toLocaleString('ms-MY',{minimumFractionDigits:0,maximumFractionDigits:2});
+const S={};
+document.querySelectorAll('#tabs button').forEach(b=>b.classList.remove('on'));
+function show(t){document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+ ['b1','b2','b3','b4'].forEach(i=>$(i).classList.toggle('hide',i!==t));if(t==='b2')sim2();}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));show('b1');
+function kv(id,txt,cls){return '<div class="k"><small>'+id+'</small><b class="'+(cls||'')+'">'+txt+'</b></div>'}
+
+// ---- Bab 1
+function sim1(){
+ const kos=+$('kos').value,hj=+$('hj').value,q=+$('qty').value,t=+$('tet').value;
+ $('v_kos').textContent=rm(kos);$('v_hj').textContent=rm(hj);$('v_qty').textContent=q;$('v_tet').textContent=rm(t);
+ const u=hj-kos,jual=hj*q,untung=u*q-t,mar=hj?u/hj*100:0,bep=u>0?Math.ceil(t/u):null;
+ Object.assign(S,{u,nama:$('pn').value.trim()||'produk anda',hj});
+ $('r1').innerHTML=kv('Untung seunit',rm(u),u>0?'good':'bad')+kv('Margin',mar.toFixed(0)+'%',mar>=30?'good':'bad')+
+  kv('Jualan sebulan',rm(jual))+kv('Untung bersih',rm(untung),untung>0?'good':'bad')+
+  kv('Titik pulang modal',bep?bep+' unit':'tak boleh');
+ let m;
+ if(u<=0)m='Harga jual lebih rendah daripada kos. Setiap jualan merugikan anda. Naikkan harga atau turunkan kos.';
+ else if(mar<30)m='Margin '+mar.toFixed(0)+'% agak nipis. Banyak peniaga sasar sekurang-kurangnya 30%. Cuba naikkan harga sedikit atau cari bekalan lebih murah.';
+ else if(untung<=0)m='Margin okay, tetapi jualan belum cukup tutup kos tetap. Anda perlu jual sekurang-kurangnya '+bep+' unit sebulan.';
+ else m='Bagus! Anda untung '+rm(untung)+' sebulan. Pindah ke Bab 2 untuk lihat sama ada iklan boleh menambahnya.';
+ $('t1').textContent=m;
+}
+['kos','hj','qty','tet'].forEach(i=>$(i).oninput=sim1);$('pn').oninput=sim1;sim1();
+
+// ---- Bab 2
+function sim2(){
+ const bj=+$('bj').value,cpc=+$('cpc').value,cr=+$('cr').value;
+ $('v_bj').textContent=rm(bj);$('v_cpc').textContent=rm(cpc);$('v_cr').textContent=cr+'%';
+ $('from1').textContent='Produk: '+S.nama+' · harga '+rm(S.hj)+' · untung seunit '+rm(S.u);
+ const klik=cpc?Math.floor(bj/cpc):0,order=Math.round(klik*cr/100),hasil=order*S.hj,unt=order*S.u-bj;
+ const roas=bj?hasil/bj:0,cpo=order?bj/order:0;
+ $('r2').innerHTML=kv('Klik',klik)+kv('Pesanan baru',order)+kv('Jualan daripada iklan',rm(hasil))+
+  kv('Kos satu pesanan',order?rm(cpo):'-')+kv('Untung selepas iklan',rm(unt),unt>0?'good':'bad')+kv('ROAS',roas.toFixed(1)+'x',roas>=3?'good':'bad');
+ let m;
+ if(S.u<=0)m='Produk anda belum untung di Bab 1, jadi iklan hanya menambah rugi. Betulkan harga dahulu.';
+ else if(!bj)m='Tanpa iklan, jualan bergantung pada pelanggan sedia ada. Cuba letak bajet kecil.';
+ else if(unt>0)m='Iklan ini untung '+rm(unt)+'. Kos satu pesanan ('+rm(cpo)+') lebih rendah daripada untung seunit ('+rm(S.u)+'). Anda boleh cuba naikkan bajet perlahan-lahan.';
+ else m='Iklan ini rugi '+rm(-unt)+'. Kos satu pesanan ('+(order?rm(cpo):'tiada pesanan')+') melebihi untung seunit. Cuba tambah baik gambar dan kapsyen supaya kadar beli naik, atau turunkan kos klik.';
+ $('t2').textContent=m+' (Angka ini simulasi untuk belajar; keputusan sebenar berbeza.)';
+}
+['bj','cpc','cr'].forEach(i=>$(i).oninput=sim2);
+
+// ---- Bab 3
+
+$('mode').textContent='Templat siap guna';
+const HT=n=>'#'+n.replace(/[^a-zA-Z0-9]/g,'').toLowerCase();
+function templat(n,h,l,g){
+ const pts=l?l.split(/[,\n]/).map(s=>s.trim()).filter(Boolean).map(s=>'✅ '+s).join('\n')+'\n':'';
+ const tg=HT(n)+' #jualanonline #supportlocal #produkmalaysia';
+ const o={'Mesra & santai':['Hai semua! Dah cuba '+n+' belum? 😍','Jom cuba '+n+', korang mesti suka! 💚','Rindu '+n+'? Stok baru dah sampai!'],
+ 'Profesional':[n+': kualiti yang anda boleh percaya.','Pilihan tepat untuk anda: '+n+'.','Kenapa pelanggan memilih '+n+'?'],
+ 'Lucu':['Dompet: "jangan." Hati: "'+n+' cantik sangat!" 😂','Diet esok je. Hari ni '+n+' dulu. 🤭','Amaran: '+n+' boleh buat anda ketagih. 😆'],
+ 'Mendesak':['🔥 STOK TERHAD! '+n+' hampir habis!','⏰ Hari ini sahaja: '+n+' pada harga '+h+'!','Jangan menyesal kemudian. '+n+' tinggal sedikit!']}[g];
+ const cta=g==='Mendesak'?'Order SEKARANG sebelum kehabisan! 👇':'DM atau WhatsApp untuk order! 📲';
+ return o.map(x=>x+'\n\n'+pts+'💰 Harga: '+h+'\n'+cta+'\n\n'+tg);
+}
+$('gen').onclick=async()=>{
+ const n=S.nama,h=rm(S.hj),l=$('lb').value.trim(),g=$('nada').value,p=$('plat').value,box=$('caps');
+ let list=null;
+ if(!list){list=templat(n,h,l,g);}
+ box.textContent='';
+ list.forEach((t,i)=>{const d=document.createElement('div');const c=document.createElement('div');c.className='cap';c.textContent=t;
+  const b=document.createElement('button');b.className='btn alt';b.textContent='Salin versi '+(i+1);
+  b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Disalin ✓'}catch(e){b.textContent='Tekan lama pada teks untuk salin'}};
+  d.append(c,b);box.append(d)});
 };
-// ========================
-document.querySelectorAll('[data-brand]').forEach(e=>e.textContent=CFG.brand);
-document.querySelectorAll('[data-ebook]').forEach(e=>e.textContent=CFG.ebook);
-document.querySelectorAll('[data-price]').forEach(e=>{e.textContent=CFG.price[e.dataset.price]});
-document.querySelectorAll('[data-wa]').forEach(a=>{a.href='https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(a.dataset.wa);a.target='_blank';a.rel='noopener'});
-document.getElementById('yr').textContent=new Date().getFullYear();
+// ---- Bab 4
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+const SC=[
+{c:"Barang sampai rosak! Teruk betul servis awak.",o:[
+["Maaf, kami dah packing elok. Mungkin salah kurier.",0,"Menyalahkan pihak lain buat pelanggan rasa tidak didengari."],
+["Maaf sangat atas kejadian ini. Boleh hantar gambar barang? Kami akan tukar baru atau refund hari ini juga.",2,"Tepat: mohon maaf, minta bukti dengan mudah, dan beri penyelesaian jelas."],
+["Maaf ya. Nanti kami check.",1,"Sopan, tetapi kabur. Pelanggan tak tahu apa langkah seterusnya dan bila."]]},
+{c:"Dah 5 hari tak sampai lagi. Mana barang saya?",o:[
+["Maaf atas kelewatan. Saya semak dengan kurier sekarang dan akan maklumkan status sebelum 6 petang ini.",2,"Tepat: mengaku, bertindak, dan beri masa yang jelas."],
+["Ikut sistem dah dihantar. Bukan masalah kami.",0,"Defensif. Pelanggan hanya nampak anda tak mahu bertanggungjawab."],
+["Sabar ya, kurier memang lambat sekarang.",1,"Alasan benar, tetapi tiada tindakan daripada anda."]]},
+{c:"(Komen awam) Jangan beli sini, tak berbaloi!",o:[
+["Padam komen dan block orang itu.",0,"Nampak seperti menyembunyikan masalah, dan pelanggan lain akan perasan."],
+["Maaf atas pengalaman awak. Kami nak betulkan, boleh mesej kami butiran pesanan supaya kami selesaikan?",2,"Tepat: tenang di depan orang ramai, dan bawa perbincangan ke mesej peribadi."],
+["Terima kasih atas maklum balas.",1,"Sopan, tetapi tidak menunjukkan anda mahu menyelesaikan masalah."]]},
+{c:"Boleh bagi diskaun 50%? Kedai lain lagi murah.",o:[
+["Boleh, ambil lah 50%.",0,"Anda boleh rugi, dan pelanggan akan sentiasa minta diskaun besar."],
+["Terima kasih berminat! Harga kami ikut kualiti dan servis yang awak dapat. Kalau ambil 2 unit, saya boleh beri diskaun 10%. Nak saya kira?",2,"Tepat: hargai minat mereka, terangkan nilai, tawar pilihan yang masih untung."],
+["Tak boleh. Harga tetap.",1,"Tegas dan selamat, tetapi bunyi kasar dan tiada pilihan lain untuk pelanggan."]]},
+{c:"(Pelanggan tanya harga, kemudian senyap 2 hari)",o:[
+["Hello?? Jadi ke tak ni?",0,"Bunyi menekan. Pelanggan cenderung lari."],
+["Hai! Saya cuma nak pastikan awak dapat semua maklumat. Ada soalan lagi? Kalau nak teruskan, saya boleh sediakan order sekarang.",2,"Tepat: lembut, membantu, dan langkah seterusnya mudah."],
+["Tunggu je sampai dia mesej balik.",1,"Tidak salah, tetapi anda mungkin kehilangan pelanggan yang cuma terlupa."]]}
+];
+let si=0,tot=0;
+function scRender(){
+ const b=$('sc');b.textContent='';
+ if(si>=SC.length){
+  const v=tot>=9?'Hebat! Komunikasi anda tenang dan menyelesaikan masalah.':tot>=6?'Boleh tahan. Cuba lebih jelas dalam penyelesaian.':'Perlu latihan lagi. Elak menyalahkan dan sentiasa beri langkah seterusnya.';
+  b.append(el('div','tip','Skor anda: '+tot+' / '+(SC.length*2)+'. '+v));
+  const r=el('button','btn alt','Cuba semula');r.onclick=()=>{si=0;tot=0;scRender()};b.append(r);return}
+ const s=SC[si];
+ b.append(el('div','note','Situasi '+(si+1)+' daripada '+SC.length));
+ const bar=el('div','bar');const i=document.createElement('i');i.style.width=(si/SC.length*100)+'%';bar.append(i);b.append(bar);
+ b.append(el('div','cap','👤 '+s.c));
+ const fb=el('div','tip hide');const btns=[];
+ s.o.slice().sort(()=>Math.random()-.5).forEach(o=>{
+  const x=el('button','btn alt',o[0]);x.style.textAlign='left';
+  x.onclick=()=>{tot+=o[1];btns.forEach(y=>y.disabled=true);
+   x.style.outline='3px solid '+(o[1]===2?'var(--good)':o[1]===1?'#e0a100':'var(--bad)');
+   fb.textContent=(o[1]===2?'✅ ':o[1]===1?'🟡 ':'❌ ')+o[2];fb.classList.remove('hide');
+   const n=el('button','btn',si+1<SC.length?'Seterusnya':'Lihat skor');n.onclick=()=>{si++;scRender()};b.append(n)};
+  btns.push(x);b.append(x)});
+ b.append(fb);
+}
+scRender();
+const RL={komplen:'pelanggan komplen produk bermasalah',lambat:'barang lambat sampai',diskaun:'pelanggan minta diskaun besar',ulasan:'ulasan buruk di komen awam',senyap:'pelanggan senyap selepas tanya harga'};
+const RT={
+komplen:"Hai, terima kasih sebab maklumkan. Kami minta maaf atas pengalaman ini. Boleh hantar gambar atau butiran pesanan supaya kami dapat selesaikan hari ini juga? Kepuasan awak penting bagi kami. 🙏",
+lambat:"Maaf atas kelewatan ini. Kami sedang semak dengan kurier dan akan maklumkan status terkini sebelum hari ini tamat. Terima kasih atas kesabaran awak. 🙏",
+diskaun:"Terima kasih berminat dengan produk kami! Harga ini mengikut kualiti dan servis yang awak dapat. Kalau ambil lebih daripada satu, kami boleh beri tawaran istimewa. Nak saya kirakan? 😊",
+ulasan:"Terima kasih atas maklum balas. Kami minta maaf jika pengalaman awak tidak menyenangkan. Boleh hubungi kami melalui mesej peribadi supaya kami dapat betulkan perkara ini? 🙏",
+senyap:"Hai! Saya cuma nak pastikan awak dapat semua maklumat tentang produk kami. Kalau ada soalan, tanya sahaja ya. Kalau nak teruskan, saya boleh sediakan order sekarang. 😊"};
+$('rg').onclick=async()=>{
+ const sit=$('sit').value,m=$('msg').value.trim(),out=$('rout');let t=null;
+ if(!t)t=RT[sit];
+ out.textContent='';const c=el('div','cap',t);
+ const b=el('button','btn alt','Salin balasan');
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(t);b.textContent='Disalin ✓'}catch(e){b.textContent='Tekan lama pada teks untuk salin'}};
+ out.append(c,b);
+};
+
+});
+mount("simulasi",function(document){
+
+document.getElementById('year').textContent=new Date().getFullYear();
+const $=id=>document.getElementById(id);
+const rm=n=>(n<0?'-':'')+'RM'+(Math.round(Math.abs(n)*100)/100).toLocaleString('ms-MY',{maximumFractionDigits:2});
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const pc=n=>Math.round(n*100)+'%';
+const F={rm,'%':v=>v+'%',u:v=>v+' unit',th:v=>v+' tahun',n:v=>v};
+let seed=7;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dm=(R,m,vol)=>Math.max(0,Math.round(m*(1+(R()+R()-1)*vol/100)));
+function setup(cv){const d=window.devicePixelRatio||1,w=cv.clientWidth||300,h=160;cv.width=w*d;cv.height=h*d;const x=cv.getContext('2d');x.scale(d,d);x.clearRect(0,0,w,h);return[x,w,h]}
+function bars(cv,vals,cols,lab){
+ const[x,w,h]=setup(cv),mx=Math.max(0,...vals),mn=Math.min(0,...vals),r=(mx-mn)||1,y=v=>8+(mx-v)/r*(h-30),bw=w/vals.length;
+ vals.forEach((v,i)=>{x.fillStyle=cols?cols(v,i):(v<0?col('--danger'):col('--brand'));const a=y(0),b=y(v);x.fillRect(i*bw+bw*.12,Math.min(a,b),bw*.76,Math.max(1,Math.abs(b-a)))});
+ x.fillStyle=col('--line');x.fillRect(0,y(0),w,1);x.fillStyle=col('--muted');x.font='11px system-ui';
+ if(lab.length>2){x.textAlign='center';lab.forEach((s,i)=>x.fillText(s,(i+.5)*bw,h-4))}
+ else{x.textAlign='left';x.fillText(lab[0],2,h-4);x.textAlign='right';x.fillText(lab[1],w-2,h-4)}
+}
+function line(cv,xs,ys,mi,lab){
+ const[x,w,h]=setup(cv),x0=xs[0],x1=xs[xs.length-1],mx=Math.max(...ys,0),mn=Math.min(...ys,0),r=(mx-mn)||1;
+ const X=v=>8+(v-x0)/(x1-x0||1)*(w-16),Y=v=>8+(mx-v)/r*(h-30);
+ x.strokeStyle=col('--line');x.beginPath();x.moveTo(0,Y(0));x.lineTo(w,Y(0));x.stroke();
+ x.strokeStyle=col('--brand');x.lineWidth=2.5;x.beginPath();xs.forEach((v,i)=>i?x.lineTo(X(v),Y(ys[i])):x.moveTo(X(v),Y(ys[i])));x.stroke();
+ if(mi>=0){x.fillStyle=col('--gold');x.beginPath();x.arc(X(xs[mi]),Y(ys[mi]),6,0,7);x.fill()}
+ x.fillStyle=col('--muted');x.font='11px system-ui';x.textAlign='left';x.fillText(lab[0],2,h-4);x.textAlign='right';x.fillText(lab[1],w-2,h-4);
+}
+const P=[
+{id:'mc',ic:'🎲',t:'Risiko Jualan',rr:1,d:'Jualan tidak pernah tepat. Simulasi 2,000 bulan rawak untuk melihat peluang anda untung.',
+f:[['h','Harga jual',1,300,1,25,'rm'],['c','Kos seunit',1,200,1,12,'rm'],['t','Kos tetap sebulan',0,3000,10,300,'rm'],['q','Jangkaan jualan sebulan',5,500,5,80,'u'],['vol','Turun naik jualan (±)',0,90,5,35,'%']],
+run(v,cv){const R=rng(seed),N=2000,a=[];for(let i=0;i<N;i++)a.push((v.h-v.c)*dm(R,v.q,v.vol)-v.t);a.sort((p,q)=>p-q);
+ const mean=a.reduce((s,z)=>s+z,0)/N,pp=a.filter(z=>z>0).length/N,lo=a[N*.1|0],hi=a[N*.9|0],mn=a[0],mx=a[N-1],B=24,bw=(mx-mn)/B||1,g=Array(B).fill(0);
+ a.forEach(z=>g[Math.min(B-1,(z-mn)/bw|0)]++);
+ bars(cv,g,(_,i)=>mn+(i+.5)*bw<0?col('--danger'):col('--brand'),[rm(mn),rm(mx)]);
+ return{k:[['Peluang untung',pc(pp),pp>=.8?'good':'bad'],['Untung purata',rm(mean),mean>0?'good':'bad'],['Bulan terburuk (10%)',rm(lo),lo>0?'good':'bad'],['Bulan terbaik (10%)',rm(hi)]],
+ tip:pp>=.85?'Peluang untung tinggi. Walaupun jualan turun naik, kebanyakan bulan anda masih untung.':pp>=.5?'Kadang untung, kadang rugi. Kurangkan kos tetap atau naikkan margin supaya hasil lebih stabil.':'Lebih kerap rugi daripada untung. Semak harga, kos dan kos tetap sebelum menambah bajet.'}}},
+{id:'cash',ic:'💧',t:'Aliran Tunai',d:'Untung atas kertas belum tentu ada wang di tangan. Lihat baki tunai anda selama 12 bulan.',
+f:[['m','Modal awal',0,20000,100,1000,'rm'],['q','Jualan bulan pertama',5,500,5,50,'u'],['g','Pertumbuhan jualan sebulan',0,30,1,8,'%'],['h','Harga jual',1,300,1,25,'rm'],['c','Kos seunit',1,200,1,12,'rm'],['t','Kos tetap sebulan',0,3000,10,300,'rm'],['s','Gaji sendiri sebulan',0,3000,50,400,'rm']],
+run(v,cv){let c=v.m;const a=[];for(let i=0;i<12;i++){c+=(v.h-v.c)*Math.round(v.q*Math.pow(1+v.g/100,i))-v.t-v.s;a.push(c)}
+ const mn=Math.min(...a),f=a.findIndex(z=>z<0);bars(cv,a,null,['Bulan 1','Bulan 12']);
+ return{k:[['Tunai bulan 12',rm(a[11]),a[11]>0?'good':'bad'],['Titik terendah',rm(mn),mn>=0?'good':'bad'],['Bulan pertama negatif',f<0?'Tiada':'Bulan '+(f+1),f<0?'good':'bad'],['Modal awal minimum',rm(v.m+Math.max(0,-mn))]],
+ tip:f<0?'Tunai anda kekal positif sepanjang tahun. Teruskan merekod supaya angka sebenar sentiasa jelas.':'Tunai habis pada bulan '+(f+1)+'. Tambah modal awal, kurangkan gaji atau kos tetap, atau pastikan jualan naik lebih awal.'}}},
+{id:'disc',ic:'🏷️',t:'Diskaun',d:'Diskaun nampak kecil, tetapi jualan perlu naik berapa banyak untuk untung kekal sama?',
+f:[['h','Harga jual',1,300,1,25,'rm'],['c','Kos seunit',1,200,1,12,'rm'],['d','Diskaun',0,40,1,10,'%']],
+run(v,cv){const m=v.h-v.c,need=d=>{const n=v.h*(1-d/100)-v.c;return n>0?Math.min(300,(m/n-1)*100):300},xs=[],ys=[];
+ for(let d=0;d<=40;d++){xs.push(d);ys.push(need(d))}
+ const n=v.h*(1-v.d/100)-v.c,nd=need(v.d);line(cv,xs,ys,v.d,['Diskaun 0%','40%']);
+ return{k:[['Untung seunit asal',rm(m),m>0?'good':'bad'],['Selepas diskaun',rm(n),n>0?'good':'bad'],['Jualan mesti naik',n>0?Math.round(nd)+'%':'Mustahil',n>0&&nd<=50?'good':'bad'],['Diskaun maksimum',Math.max(0,Math.floor(m/v.h*100))+'%']],
+ tip:n<=0?'Pada diskaun ini setiap unit rugi. Jangan tawarkan diskaun sebesar ini.':'Diskaun '+v.d+'% memerlukan jualan naik '+Math.round(nd)+'% hanya untuk mendapat untung yang sama. Beri diskaun jika ia benar-benar menarik pelanggan baharu.'}}},
+{id:'price',ic:'📈',t:'Harga Terbaik',d:'Naik harga: jualan turun, tetapi untung seunit naik. Cari titik seimbang menggunakan model kepekaan pelanggan.',
+f:[['p','Harga semasa',2,300,1,25,'rm'],['q','Jualan sebulan pada harga ini',5,500,5,80,'u'],['c','Kos seunit',1,200,1,12,'rm'],['e','Kepekaan harga pelanggan',0.5,4,0.1,1.5,'n']],
+run(v,cv){const f=p=>(p-v.c)*v.q*Math.pow(p/v.p,-v.e),lo=Math.max(v.c*1.02,v.p*.5),hi=v.p*2.5,xs=[],ys=[];
+ for(let i=0;i<=60;i++){const p=lo+(hi-lo)*i/60;xs.push(p);ys.push(f(p))}
+ let b=0;ys.forEach((y,i)=>{if(y>ys[b])b=i});const bp=xs[b],now=f(v.p);line(cv,xs,ys,b,[rm(lo),rm(hi)]);
+ return{k:[['Untung semasa',rm(now),now>0?'good':'bad'],['Harga terbaik (model)',rm(bp)],['Untung pada harga itu',rm(ys[b]),ys[b]>0?'good':'bad'],['Jualan pada harga itu',Math.round(v.q*Math.pow(bp/v.p,-v.e))+' unit']],
+ tip:(b===60?'Pelanggan anda tidak begitu peka harga. Cuba naikkan harga sedikit demi sedikit dan pantau jualan.':Math.abs(bp-v.p)/v.p<.05?'Harga anda sudah hampir optimum dalam model ini.':bp>v.p?'Model mencadangkan menaikkan harga ke '+rm(bp)+'.':'Model mencadangkan menurunkan harga ke '+rm(bp)+' untuk menarik lebih ramai pembeli.')+' Nilai kepekaan tinggi bermakna pelanggan cepat beralih bila harga naik.'}}},
+{id:'ltv',ic:'🔁',t:'Pelanggan Setia',d:'Mendapat pelanggan baharu ada kosnya. Berapa lama sebelum dia membawa untung kepada anda?',
+f:[['u','Untung seunit',1,100,1,8,'rm'],['o','Pesanan setahun',1,24,1,4,'n'],['y','Tempoh jadi pelanggan',0.5,5,0.5,2,'th'],['cac','Kos mendapat satu pelanggan',0,200,1,15,'rm']],
+run(v,cv){const tot=Math.max(1,Math.round(v.o*v.y)),ltv=v.u*tot,r=v.cac?ltv/v.cac:99,pb=Math.max(1,Math.ceil(v.cac/v.u)),n=Math.min(24,tot),a=[];
+ for(let i=1;i<=n;i++)a.push(v.u*i-v.cac);bars(cv,a,null,['Pesanan 1','Pesanan '+n]);
+ return{k:[['Nilai seumur hidup',rm(ltv)],['Nisbah untung : kos',r>=99?'Tiada kos':r.toFixed(1)+' : 1',r>=3?'good':'bad'],['Balik modal selepas',pb+' pesanan',pb<=tot?'good':'bad'],['Jumlah pesanan',tot]],
+ tip:r>=3?'Nisbah sihat. Setiap ringgit untuk mendapat pelanggan memberi hasil sekurang-kurangnya tiga kali ganda.':pb>tot?'Pelanggan tidak sempat balik modal. Kurangkan kos mendapat pelanggan atau galakkan pembelian berulang.':'Boleh balik modal, tetapi nisbah masih nipis. Galakkan pembelian berulang melalui mesej susulan dan ganjaran kecil.'}}},
+{id:'stock',ic:'📦',t:'Stok Harian',rr:1,d:'Barang tak tahan lama (kuih, roti, bunga) dibuang jika tak habis. Berapa stok sehari yang paling untung?',
+f:[['s','Stok disediakan sehari',0,200,1,40,'u'],['d','Permintaan purata sehari',5,100,1,40,'u'],['vol','Turun naik permintaan (±)',0,90,5,40,'%'],['h','Harga jual',1,100,1,10,'rm'],['c','Kos seunit',1,100,1,4,'rm']],
+run(v,cv){const r30=(s,R)=>{let p=0,w=0,o=0;for(let i=0;i<30;i++){const dd=dm(R,v.d,v.vol),sd=Math.min(s,dd);p+=sd*v.h-s*v.c;w+=s-sd;if(dd>s)o++}return[p,w,o]};
+ const me=r30(v.s,rng(seed)),st=Math.max(1,Math.round(v.d*2/40)),xs=[],ys=[];
+ for(let s=0;s<=v.d*2;s+=st){let t=0;const R=rng(seed+s);for(let j=0;j<150;j++)t+=r30(s,R)[0];xs.push(s);ys.push(t/150)}
+ let b=0;ys.forEach((y,i)=>{if(y>ys[b])b=i});line(cv,xs,ys,b,['Stok 0','Stok '+xs[xs.length-1]]);
+ return{k:[['Untung 30 hari',rm(me[0]),me[0]>0?'good':'bad'],['Hari kehabisan stok',me[2]+' / 30',me[2]<=5?'good':'bad'],['Unit terbuang',me[1]],['Stok terbaik sehari',xs[b]+' unit']],
+ tip:v.s<xs[b]*.9?'Stok anda terlalu sedikit, ramai pelanggan terlepas. Cuba tambah menghampiri titik kuning.':v.s>xs[b]*1.1?'Stok terlalu banyak dan banyak terbuang. Kurangkan menghampiri titik kuning.':'Stok anda hampir tepat. Titik kuning ialah purata terbaik daripada 150 percubaan.'}}},
+{id:'fun',ic:'🧲',t:'Corong Jualan',d:'Dari pelawat sehingga pembeli, di peringkat mana anda paling banyak kehilangan orang?',
+f:[['vis','Pelawat sebulan',100,10000,100,1000,'n'],['a','Berminat (lihat produk)',5,80,1,40,'%'],['b','Berminat yang bertanya',5,80,1,25,'%'],['c','Bertanya yang membeli',5,80,1,30,'%'],['u','Untung seunit',1,100,1,13,'rm']],
+run(v,cv){const n=[v.vis,v.vis*v.a/100,v.vis*v.a*v.b/1e4,v.vis*v.a*v.b*v.c/1e6],r=[v.a,v.b,v.c],g=r.map(z=>n[3]*5/z),i=g.indexOf(Math.max(...g)),nm=['minat','pertanyaan','pembelian'];
+ bars(cv,n,null,['Pelawat','Berminat','Bertanya','Beli']);
+ return{k:[['Pesanan sebulan',Math.round(n[3])],['Kadar tukar keseluruhan',(n[3]/n[0]*100).toFixed(1)+'%'],['Untung kasar',rm(n[3]*v.u),'good'],['Tuas terbaik','Naikkan '+nm[i]]],
+ tip:'Menaikkan '+nm[i]+' sebanyak 5 mata peratus memberi kira-kira '+Math.round(g[i])+' pesanan tambahan sebulan, paling banyak antara tiga peringkat. Perbaiki peringkat paling lemah dahulu.'}}},
+{id:'bep',ic:'⚖️',t:'Titik Pulang Modal',d:'Berapa unit mesti dijual setiap bulan supaya kos tetap tertutup dan mula untung?',
+f:[['t','Kos tetap sebulan (sewa, tapak, dll)',100,10000,50,1500,'rm'],['h','Harga jual seunit',1,200,1,25,'rm'],['c','Kos seunit',0,150,1,12,'rm'],['q','Anggaran jualan sebulan',10,1000,5,150,'u']],
+run(v,cv){const m=v.h-v.c,u=m>0?Math.ceil(v.t/m):0,pf=v.q*m-v.t;
+ bars(cv,[v.t,u*v.c,u*v.h],null,['Kos tetap','Kos bahan','Hasil di titik pulang']);
+ return{k:[['Untung seunit',rm(m),m>0?'good':'bad'],['Unit titik pulang',m>0?u+' unit':'Tiada'],['Untung/rugi sebulan',rm(pf),pf>=0?'good':'bad'],['Jualan sehari perlu',m>0?(u/26).toFixed(1)+' unit':'-']],
+ tip:m<=0?'Harga jual tidak menampung kos seunit. Naikkan harga atau turunkan kos dahulu.':pf<0?'Anggaran jualan masih di bawah titik pulang. Naikkan jualan, harga atau kurangkan kos tetap.':'Anda melepasi titik pulang modal. Setiap unit lebihan ialah untung bersih.'}}},
+{id:'gaji',ic:'💼',t:'Gaji Sendiri',d:'Berapa jualan diperlukan untuk bayar diri sendiri gaji tetap daripada bisnes?',
+f:[['g','Gaji sasaran sebulan',500,10000,100,2500,'rm'],['t','Kos tetap sebulan',0,5000,50,600,'rm'],['u','Untung seunit',1,100,1,9,'rm'],['d','Hari berniaga sebulan',10,30,1,26,'n']],
+run(v,cv){const n=Math.ceil((v.g+v.t)/v.u),pd=n/v.d,rev=n*v.u;
+ bars(cv,[v.g,v.t,rev],null,['Gaji','Kos tetap','Untung diperlukan']);
+ return{k:[['Unit sebulan',n],['Unit sehari',pd.toFixed(1),pd<=30?'good':'bad'],['Untung diperlukan',rm(rev)],['Gaji sebenar jika 70% sasaran',rm(Math.max(0,n*.7*v.u-v.t))]],
+ tip:pd>30?'Sasaran ini sukar dicapai sendirian. Naikkan untung seunit atau turunkan sasaran dahulu.':'Sasaran boleh dicapai jika pesanan konsisten. Ujian 70% menunjukkan kesan jika jualan kurang daripada rancangan.'}}},
+{id:'yuran',ic:'⚡',t:'Krisis Yuran Platform',d:'Platform naikkan yuran. Berapa untung hilang dan berapa harga perlu dinaikkan?',
+f:[['q','Jualan sebulan',20,2000,10,300,'u'],['h','Harga jual',5,200,1,30,'rm'],['c','Kos seunit',1,150,1,14,'rm'],['a','Yuran lama',0,30,1,8,'%'],['b','Yuran baharu',0,40,1,14,'%']],
+run(v,cv){const pf=(h,y)=>v.q*(h*(1-y/100)-v.c),o=pf(v.h,v.a),n=pf(v.h,v.b),nh=(o/v.q+v.c)/(1-v.b/100);
+ bars(cv,[Math.max(0,o),Math.max(0,n)],null,['Untung lama','Untung baharu']);
+ return{k:[['Untung lama',rm(o)],['Untung baharu',rm(n),n>=o?'good':'bad'],['Hilang sebulan',rm(Math.max(0,o-n)),'bad'],['Harga untuk kekal untung',rm(nh)]],
+ tip:'Untuk mengekalkan untung lama, harga perlu naik kepada '+rm(nh)+' ('+((nh/v.h-1)*100).toFixed(0)+'%). Pilihan lain: kurangkan kos, jual terus di WhatsApp, atau pakej gabungan.'}}}
+];
+let store={};try{store=JSON.parse(localStorage.getItem('myilmu-sim')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('myilmu-sim',JSON.stringify(store))}catch(e){}};
+store._seen=store._seen||[];let cur=null,txt='';
+function prog(){const n=store._seen.length;$('progtxt').textContent='Diterokai: '+n+' daripada '+P.length+' simulasi'+(n===P.length?'. Tahniah, semua sudah dicuba!':'.');$('progbar').style.width=n/P.length*100+'%'}
+function update(p){
+ const s=$('p_'+p.id),v={};
+ p.f.forEach(f=>{const e=$(p.id+'_'+f[0]);v[f[0]]=+e.value;$(e.id+'_v').textContent=F[f[6]](+e.value);store[e.id]=e.value});
+ const o=p.run(v,s.querySelector('canvas'));
+ s.querySelector('.res').innerHTML=o.k.map(k=>'<div class="k"><small>'+k[0]+'</small><b class="'+(k[2]||'')+'">'+k[1]+'</b></div>').join('');
+ s.querySelector('.tip').textContent=o.tip;
+ txt='MyIlmu · '+p.t+'\n'+o.k.map(k=>k[0]+': '+k[1]).join('\n')+'\n'+o.tip;save();
+}
+P.forEach(p=>{
+ const b=document.createElement('button');b.textContent=p.ic+' '+p.t;b.dataset.id=p.id;b.onclick=()=>open(p.id);$('tabs').append(b);
+ const s=document.createElement('section');s.className='card pn';s.id='p_'+p.id;s.hidden=true;
+ s.innerHTML='<h2>'+p.ic+' '+p.t+'</h2><p class="lead2">'+p.d+'</p>'+p.f.map(f=>{const id=p.id+'_'+f[0];return'<label for="'+id+'">'+f[1]+' <span class="rv" id="'+id+'_v"></span></label><input type="range" id="'+id+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+(store[id]!==undefined?store[id]:f[5])+'">'}).join('')+'<div class="res"></div><canvas></canvas><div class="tip"></div><div class="btns">'+(p.rr?'<button class="btn secondary" data-a="re">🔁 Undi semula</button>':'')+'<button class="btn secondary" data-a="cp">📋 Salin ringkasan</button><button class="btn secondary" data-a="rs">↺ Reset</button></div>';
+ $('panels').append(s);
+ s.oninput=()=>update(p);
+ s.onclick=async e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
+  if(a==='re'){seed+=1;update(p)}
+  if(a==='rs'){p.f.forEach(f=>{$(p.id+'_'+f[0]).value=f[5]});update(p)}
+  if(a==='cp'){try{await navigator.clipboard.writeText(txt);e.target.textContent='Disalin ✓'}catch(x){e.target.textContent='Tidak dapat salin'}setTimeout(()=>e.target.textContent='📋 Salin ringkasan',1500)}};
+});
+function open(id){
+ cur=P.find(p=>p.id===id)||P[0];
+ document.querySelectorAll('.pn').forEach(s=>s.hidden=s.id!=='p_'+cur.id);
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.id===cur.id));
+ if(!store._seen.includes(cur.id))store._seen.push(cur.id);prog();update(cur);
+ 
+}
+window.addEventListener('resize',()=>cur&&update(cur));
+new MutationObserver(()=>cur&&update(cur)).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+open('');
+
+});
+
+mount("alat",function(document){
+
+const $=id=>document.getElementById(id),v=id=>+$(id).value||0;
+const rm=n=>(n<0?'-':'')+'RM'+(Math.round(Math.abs(n)*100)/100).toLocaleString('ms-MY',{maximumFractionDigits:2});
+let st={h:0,net:0,mg:0};
+const flag=k=>{try{const b=JSON.parse(localStorage.getItem('myilmu-bdg')||'{}');b[k]=1;localStorage.setItem('myilmu-bdg',JSON.stringify(b))}catch(e){}};
+const dlb=(b,n)=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+const dl=(n,t,m)=>dlb(new Blob(['\ufeff'+t],{type:m+';charset=utf-8'}),n);
+function card(){const x=$('cv').getContext('2d');x.fillStyle='#147a4b';x.fillRect(0,0,640,360);x.fillStyle='rgba(255,255,255,.12)';x.fillRect(0,250,640,110);x.fillStyle='#fff';x.textAlign='left';
+ x.font='700 30px system-ui';x.fillText($('nb').value||'Bisnes Saya',36,62);x.font='20px system-ui';x.fillText($('np').value||'Produk saya',36,96);
+ x.font='16px system-ui';x.fillText('Harga jual',36,160);x.fillText('Untung bersih seunit',230,160);x.fillText('Margin bersih',460,160);
+ x.font='700 34px system-ui';x.fillText(rm(st.h),36,205);x.fillText(rm(st.net),230,205);x.fillText(st.mg.toFixed(0)+'%',460,205);
+ x.font='15px system-ui';x.fillText('Dikira dengan MyIlmu. Contoh pengiraan, bukan jaminan hasil.',36,330)}
+function calc(user){
+ const h=v('h'),c=v('c'),cm=v('cm'),fe=v('fe'),ps=v('ps'),pk=v('pk'),vc=v('vc'),tm=v('tm');
+ const pot=h*(cm+fe)/100,net=h-c-pot-ps-pk-vc,mg=h?net/h*100:0,d=1-(cm+fe+tm)/100,min=d>0?(c+ps+pk+vc)/d:NaN;
+ st={h,net,mg};
+ $('o').innerHTML=[['Potongan platform',rm(pot)],['Untung bersih seunit',rm(net),net>0?'good':'bad'],['Margin bersih',mg.toFixed(1)+'%',mg>=tm?'good':'bad'],['Harga minimum (sasaran '+tm+'%)',isNaN(min)?'Tidak boleh':rm(min)]].map(k=>'<div class="k"><small>'+k[0]+'</small><b class="'+(k[2]||'')+'">'+k[1]+'</b></div>').join('');
+ card();if(user)flag('calc');
+}
+document.querySelectorAll('input').forEach(i=>i.oninput=()=>calc(true));
+$('pm').onclick=()=>{$('cm').value=10;$('fe').value=3;calc(true)};
+$('pd').onclick=()=>{$('cm').value=0;$('fe').value=0;calc(true)};
+$('dp').onclick=()=>$('cv').toBlob(b=>dlb(b,'ringkasan-bisnes.png'));
+$('wa').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Ringkasan '+($('nb').value||'bisnes saya')+': harga '+rm(st.h)+', untung bersih seunit '+rm(st.net)+' (margin '+st.mg.toFixed(0)+'%). Dikira dengan MyIlmu.'),'_blank');
+$('t1').onclick=()=>{const r=['Tarikh,Item,Kuantiti,Harga seunit (RM),Kos seunit (RM),Jumlah jualan (RM),Untung (RM)'];for(let i=2;i<=31;i++)r.push(',,,,,=C'+i+'*D'+i+',=C'+i+'*(D'+i+'-E'+i+')');dl('buku-rekod-jualan.csv',r.join('\n'),'text/csv')};
+$('t2').onclick=()=>dl('senarai-semak-buka-kedai.txt',['SENARAI SEMAK BUKA KEDAI','[ ] Kenal pasti masalah pelanggan yang diselesaikan','[ ] Tetapkan produk pertama dan harga (kira kos dahulu)','[ ] Siapkan akaun bisnes berasingan','[ ] Sediakan gambar produk yang jelas','[ ] Tulis penerangan dan cara tempahan','[ ] Sediakan pembungkusan dan pilihan pos','[ ] Buka akaun media sosial / marketplace','[ ] Uji jual kepada 10 pelanggan pertama','[ ] Rekod jualan dan kos setiap hari','[ ] Minta maklum balas dan baiki'].join('\n'),'text/plain');
+$('t3').onclick=()=>dl('jadual-kandungan-7-hari.csv',['Hari,Jenis kandungan,Idea,Ajakan bertindak','1,Tip,3 tip berkaitan produk anda,Simpan kandungan ini','2,Cerita,Kisah bagaimana bisnes bermula,Kongsi pendapat anda','3,Bukti,Testimoni pelanggan,Tempah sekarang','4,Di sebalik tabir,Proses menyediakan produk,Tanya soalan di komen','5,Pendidikan,Kesilapan biasa pelanggan,Hantar mesej untuk bertanya','6,Tawaran,Tawaran terhad dengan tarikh akhir,Order hari ini','7,Ringkasan,Produk terlaris minggu ini,Hubungi untuk tempahan'].join('\n'),'text/csv');
+calc(false);
+
+});
+mount("belajar",function(document){
+
+const $=id=>document.getElementById(id);
+const Q=[['Yang manakah kos tetap?','Sewa kedai','Bahan mentah','Upah setiap unit',0],['Kos seunit RM12 dan margin sasaran 40%. Harga jual yang betul?','RM20','RM16.80','RM24',0],['Titik pulang modal bermaksud...','Jualan sama dengan jumlah kos','Untung paling tinggi','Stok habis dijual',0],['Masalah utama memberi diskaun besar?','Jualan mesti naik jauh lebih banyak untuk untung sama','Pelanggan akan marah','Tiada kesan pada untung',0],['Bisnes untung tetapi kehabisan tunai kerana...','Bayaran keluar lebih awal daripada wang masuk','Itu mustahil','Harga terlalu rendah sahaja',0],['Balasan terbaik kepada pelanggan komplen?','Mohon maaf, beri penyelesaian jelas, kemudian susul','Salahkan kurier','Abaikan sehingga reda',0],['Campuran kandungan pemasaran yang baik?','Banyak membantu, sedikit jual terus','Jual terus setiap hari','Tidak perlu kandungan',0],['Tabiat wang yang baik untuk bisnes?','Asingkan akaun bisnes dan peribadi','Guna satu akaun untuk semua','Tidak perlu merekod',0]];
+let i=0,sc=0;
+const B=()=>{try{return JSON.parse(localStorage.getItem('myilmu-bdg')||'{}')}catch(e){return{}}};
+function badges(){const b=B();let s=0;try{s=(JSON.parse(localStorage.getItem('myilmu-sim')||'{}')._seen||[]).length}catch(e){}
+ $('bd').innerHTML=[['🧮','Pengira Untung','Guna Kalkulator Platform di Alat Peniaga',b.calc],['🧪','Penjelajah Simulasi','Cuba semua 7 simulasi ('+s+'/7)',s>=7],['🎓','Lulus Kuiz','Skor 6 daripada 8 ke atas',(b.quiz||0)>=6],['🏪','Peniaga Cabaran','Tamatkan Hari Perniagaan 8 minggu',b.game],['🩺','Diagnosis Bisnes','Siapkan Diagnosis Bisnes',b.diag]].map(x=>'<div class="bd'+(x[3]?'':' off')+'"><span>'+x[0]+'</span><div><b>'+x[1]+'</b><div class="note" style="margin:0">'+x[2]+'</div></div></div>').join('')}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
+function cert(n){const c=document.createElement('canvas');c.width=800;c.height=560;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,560);x.strokeStyle='#147a4b';x.lineWidth=10;x.strokeRect(20,20,760,520);x.strokeStyle='#c69b3c';x.lineWidth=2;x.strokeRect(36,36,728,488);x.textAlign='center';
+ x.fillStyle='#147a4b';x.font='700 24px system-ui';x.fillText('MyIlmu',400,100);x.fillStyle='#17231c';x.font='700 44px system-ui';x.fillText('Sijil Penghargaan',400,180);x.font='20px system-ui';x.fillText('Dengan ini mengesahkan bahawa',400,250);x.font='700 38px system-ui';x.fillText(n,400,320);
+ x.font='20px system-ui';x.fillText('telah lulus kuiz Asas Bisnes MyIlmu',400,375);x.fillText('dengan skor '+sc+' daripada '+Q.length,400,410);x.fillStyle='#64736a';x.font='16px system-ui';x.fillText(new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'})+' · sijil penghargaan tidak rasmi',400,480);
+ c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sijil-myilmu.png';a.click()})}
+function quiz(){const q=$('q');q.textContent='';
+ if(i>=Q.length){q.append(el('p','',''),el('div','tip','Skor anda: '+sc+' / '+Q.length+(sc>=6?'. Lulus! Taip nama untuk sijil.':'. Cuba lagi untuk lulus (6 ke atas).')));
+  if(sc>=6){const l=el('label','','Nama pada sijil');l.setAttribute('for','nm');const n=el('input');n.id='nm';n.type='text';q.append(l,n);const d=el('button','btn','Muat turun sijil');d.onclick=()=>cert(n.value.trim()||'Pelajar MyIlmu');q.append(d);const b=B();b.quiz=Math.max(b.quiz||0,sc);try{localStorage.setItem('myilmu-bdg',JSON.stringify(b))}catch(e){}badges()}
+  const r=el('button','btn g','Cuba semula');r.onclick=()=>{i=0;sc=0;quiz()};q.append(r);return}
+ const z=Q[i];q.append(el('div','note','Soalan '+(i+1)+' daripada '+Q.length),el('p','',z[0]));const fb=el('div','tip');fb.hidden=true;const bt=[];
+ [1,2,3].map(k=>[z[k],k-1===z[4]]).sort(()=>Math.random()-.5).forEach(o=>{const b=el('button','btn g opt',o[0]);b.onclick=()=>{bt.forEach(y=>y.disabled=true);if(o[1])sc++;fb.textContent=o[1]?'Betul!':'Kurang tepat. Jawapan: '+z[1+z[4]];fb.hidden=false;const nx=el('button','btn',i+1<Q.length?'Seterusnya':'Lihat skor');nx.onclick=()=>{i++;quiz()};q.append(nx)};bt.push(b);q.append(b)});
+ q.append(fb)}
+quiz();badges();window.addEventListener('hashchange',badges);
+
+});
+mount("tentang",function(document){
+
+const $=id=>document.getElementById(id);
+$('wh').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hai MyIlmu, saya ada soalan.');
+$('sh').onclick=async()=>{const u=location.href.split('#')[0],t='MyIlmu: belajar bisnes dengan simulasi';try{if(navigator.share)await navigator.share({title:t,url:u});else{await navigator.clipboard.writeText(u);$('sh').textContent='Pautan disalin ✓'}}catch(e){}};
+
+});
+mount("cabaran",function(document){
+
+const $=id=>document.getElementById(id);
+const rm=n=>(n<0?'-':'')+'RM'+(Math.round(Math.abs(n)*100)/100).toLocaleString('ms-MY',{maximumFractionDigits:2});
+const flag=k=>{try{const b=JSON.parse(localStorage.getItem('myilmu-bdg')||'{}');b[k]=1;localStorage.setItem('myilmu-bdg',JSON.stringify(b))}catch(e){}};
+const kv=a=>a.map(k=>'<div class="k"><small>'+k[0]+'</small><b class="'+(k[2]||'')+'">'+k[1]+'</b></div>').join('');
+const EV=[['Cuaca baik',1],['Cuaca baik',1],['Hujan lebat',.7],['Musim gaji',1.3],['Pesaing jual murah',.8],['Tular di media sosial',1.6],['Hari biasa',1],['Hari biasa',1]];
+let G={w:1,c:500,r:50,log:[]};
+function gUI(){const end=G.w>8;
+ $('gs').innerHTML=kv([['Minggu',Math.min(G.w,8)+' / 8'],['Tunai',rm(G.c),G.c>=500?'good':'bad'],['Reputasi',G.r+' / 100',G.r>=50?'good':'bad']]);
+ $('gpv').textContent=rm(+$('gp').value);$('gkv').textContent=$('gk').value+' unit';$('gav').textContent=rm(+$('ga').value);
+ $('gr').textContent=end?'Tamat':'Jalankan minggu '+G.w;$('gr').disabled=end;
+ $('gg').innerHTML=G.log.map(l=>'<div class="note">'+l+'</div>').join('');
+ if(end){const s=G.c-500;$('gt').textContent='Tamat! Untung bersih '+rm(s)+'. '+(s>=1500?'Raja Pasar 👑':s>=500?'Peniaga Berjaya 🎉':s>=0?'Bertahan. Cuba tingkatkan harga atau layanan.':'Rugi. Semak harga, stok dan kos.');flag('game')}
+ else $('gt').textContent=G.w===1?'Tentukan keputusan minggu ini, kemudian tekan Jalankan.':'Laraskan strategi berdasarkan keputusan minggu lalu.'}
+$('gr').onclick=()=>{if(G.w>8)return;
+ const p=+$('gp').value,k=+$('gk').value,a=+$('ga').value,l=+$('gl').value,ev=EV[Math.random()*EV.length|0];
+ const dem=Math.round(60*Math.pow(20/p,1.4)*(1+.6*(1-Math.exp(-a/100)))*(.7+G.r/100*.6)*ev[1]*(.9+Math.random()*.2));
+ const sold=Math.min(k,dem),pr=sold*p-(k*8+a+l);G.c+=pr;
+ G.r=Math.max(0,Math.min(100,G.r+(dem>k?-6:2)+(l===20?3:l===50?6:0)));
+ G.log.unshift('Minggu '+G.w+' ('+ev[0]+'): permintaan '+dem+', jual '+sold+' unit, untung '+rm(pr));G.w++;gUI()};
+$('gx').onclick=()=>{G={w:1,c:500,r:50,log:[]};gUI()};
+['gp','gk','ga'].forEach(i=>$(i).oninput=gUI);gUI();
+const D=[['Saya tahu kos seunit setiap produk','Kewangan','Kira kos seunit di MyPlan atau Alat Peniaga'],['Saya rekod jualan dan kos setiap minggu','Kewangan','Muat turun Buku Rekod Jualan dan isi setiap minggu'],['Margin untung saya sekurang-kurangnya 30%','Kewangan','Semak harga dan kos dengan simulasi Harga Terbaik'],['Akaun bisnes saya asing daripada akaun peribadi','Kewangan','Asingkan akaun dan bayar diri sendiri gaji tetap'],['Saya ada simpanan kecemasan bisnes','Kewangan','Mula simpan kos tetap sebulan dahulu'],['Saya ada pelanggan yang membeli berulang','Pelanggan','Hubungi 5 pelanggan lama minggu ini dengan tawaran kecil'],['Saya balas pertanyaan pelanggan dalam sejam','Pelanggan','Sediakan balasan siap guna untuk soalan lazim'],['Saya tahu siapa pelanggan sasaran saya','Pemasaran','Tulis satu ayat: siapa pelanggan anda dan apa masalah mereka'],['Saya hantar kandungan sekurang-kurangnya 3 kali seminggu','Pemasaran','Guna Jadual Kandungan 7 Hari di Alat Peniaga'],['Saya uji satu idea atau harga baharu setiap bulan','Inovasi','Pilih satu ujian kecil bulan ini dan catat hasilnya']];
+let ds=[];try{ds=JSON.parse(localStorage.getItem('myilmu-diag')||'[]')}catch(e){}
+$('dq').innerHTML=D.map((d,i)=>'<label style="display:flex;gap:10px;align-items:flex-start;color:var(--text)"><input type="checkbox" style="width:20px;height:20px;flex:none;margin-top:2px" '+(ds[i]?'checked':'')+'><span>'+d[0]+'</span></label>').join('');
+function dRun(user){const cs=[...document.querySelectorAll('#dq input')].map(c=>c.checked),n=cs.filter(Boolean).length,cat={};
+ D.forEach((d,i)=>{const c=cat[d[1]]=cat[d[1]]||[0,0];c[1]++;if(cs[i])c[0]++});
+ $('dr').innerHTML=kv([['Skor kesihatan bisnes',n*10+' / 100',n>=7?'good':'bad']].concat(Object.keys(cat).map(k=>[k,cat[k][0]+' / '+cat[k][1],cat[k][0]===cat[k][1]?'good':''])));
+ const todo=D.filter((d,i)=>!cs[i]).slice(0,3);
+ $('dp').innerHTML='<div class="tip">'+(todo.length?'<b>Langkah minggu ini:</b><br>'+todo.map((d,i)=>(i+1)+'. '+d[2]).join('<br>'):'Hebat! Semua asas sudah ada. Fokus kepada pertumbuhan dan jualan berulang.')+'</div>';
+ try{localStorage.setItem('myilmu-diag',JSON.stringify(cs))}catch(e){}if(user)flag('diag')}
+document.querySelectorAll('#dq input').forEach(c=>c.onchange=()=>dRun(true));dRun(false);
+const PF=[['Produk atau perkhidmatan','pp'],['Pelanggan sasaran','pl'],['Masalah yang diselesaikan','pm'],['Harga jual','ph'],['Sasaran jualan sebulan','pt'],['Saluran jualan','ps'],['Tiga langkah minggu ini','pa']];
+function wrap(x,t,px,y,w,lh){let l='';for(const s of (t||'-').split(' ')){const n=l?l+' '+s:s;if(x.measureText(n).width>w&&l){x.fillText(l,px,y);y+=lh;l=s}else l=n}x.fillText(l,px,y);return y+lh}
+function plan(){const x=$('pc').getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,794,1000);x.fillStyle='#147a4b';x.fillRect(0,0,794,120);x.fillStyle='#fff';x.textAlign='left';
+ x.font='700 34px system-ui';x.fillText($('pn').value||'Nama Bisnes Saya',40,62);x.font='18px system-ui';x.fillText('Pelan Bisnes 1 Halaman',40,95);
+ let y=170;PF.forEach(f=>{x.fillStyle='#147a4b';x.font='700 15px system-ui';x.fillText(f[0],40,y);y+=26;x.fillStyle='#17231c';x.font='20px system-ui';y=wrap(x,$(f[1]).value,40,y,714,28)+22});
+ x.fillStyle='#64736a';x.font='14px system-ui';x.fillText('Dibuat dengan MyIlmu',40,970)}
+const pid=['pn'].concat(PF.map(f=>f[1]));let pv={};try{pv=JSON.parse(localStorage.getItem('myilmu-plan')||'{}')}catch(e){}
+pid.forEach(i=>{if(pv[i])$(i).value=pv[i];$(i).oninput=()=>{pv={};pid.forEach(k=>pv[k]=$(k).value);try{localStorage.setItem('myilmu-plan',JSON.stringify(pv))}catch(e){}plan()}});plan();
+$('pd').onclick=()=>$('pc').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pelan-bisnes.png';a.click()});
+$('pw').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Pelan bisnes '+($('pn').value||'saya')+': '+PF.map(f=>f[0]+': '+($(f[1]).value||'-')).join('. ')),'_blank');
+
+});
+const T={cabaran:"Cabaran | MyIlmu",alat:"Alat Peniaga | MyIlmu",belajar:"Kuiz dan Pencapaian | MyIlmu",tentang:"Tentang | MyIlmu",utama:'MyIlmu | Pusat Pembelajaran Bisnes',myplan:'MyPlan | MyIlmu',ebook:'Pusat Ebook | MyIlmu',simulasi:'Makmal Simulasi | MyIlmu'};
+function route(){
+ let h=window.__pg||location.hash.slice(1);if(!H[h])h='utama';if(!['utama','simulasi','tentang'].includes(h)&&window.lockGate&&window.lockGate()){h='utama'}
+ Object.keys(H).forEach(n=>H[n].hidden=n!==h);
+ document.querySelectorAll('.site-nav a').forEach(a=>a.classList.toggle('active',a.dataset.p===h));
+ document.title=T[h];if(h==='utama')dash();window.scrollTo(0,0);window.dispatchEvent(new Event('resize'));
+}
+const TP=['Kira kos seunit dahulu, baru tetapkan harga.','Rekod jualan walaupun kecil: data hari ini jadi keputusan esok.','Pelanggan lama ialah pasaran termurah. Hubungi mereka semula.','Satu kandungan, satu mesej, satu ajakan bertindak.','Jangan beri diskaun besar tanpa kira berapa jualan tambahan yang diperlukan.','Asingkan wang bisnes dan wang peribadi.','Balas pertanyaan pelanggan dalam sejam jika boleh.','Uji satu perubahan kecil pada satu masa supaya tahu apa yang berkesan.','Untung atas kertas belum tentu ada tunai. Semak aliran tunai setiap minggu.','Tanya 5 pelanggan: apa yang mereka suka dan apa yang menyusahkan?','Jual sebelum buat banyak: terima tempahan awal untuk menguji minat.','Tetapkan satu sasaran mingguan yang boleh diukur.'];
+function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.getElementById('dash');if(!c){c=document.createElement('section');c.id='dash';c.className='section';m.insertBefore(c,r.getElementById('mula'))}
+ const t=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');let s={};try{s=JSON.parse(localStorage.getItem('myilmu-streak')||'{}')}catch(e){}
+ if(s.d!==t){s={d:t,n:s.d===y?(s.n||0)+1:1};try{localStorage.setItem('myilmu-streak',JSON.stringify(s))}catch(e){}}
+ let sm=0,b={};try{sm=(JSON.parse(localStorage.getItem('myilmu-sim')||'{}')._seen||[]).length;b=JSON.parse(localStorage.getItem('myilmu-bdg')||'{}')}catch(e){}
+ c.innerHTML='<div class="card"><div class="eyebrow">Perjalanan anda</div><h2>🔥 '+s.n+' hari berturut-turut</h2><p class="section-intro" style="margin:6px 0 12px">Simulasi dicuba: <b>'+sm+'/7</b> · Kuiz: <b>'+(b.quiz?b.quiz+'/8':'belum')+'</b> · Diagnosis: <b>'+(b.diag?'siap':'belum')+'</b></p><div class="notice" style="margin:0 0 14px"><b>Tip hari ini:</b> '+TP[Math.floor(Date.now()/864e5)%TP.length]+'</div><div class="actions" style="margin:0"><a class="btn" href="#cabaran">Cabaran</a><a class="btn secondary" href="#alat">Alat Peniaga</a><a class="btn secondary" href="#belajar">Kuiz</a><a class="btn secondary" href="#tentang">Tentang</a></div></div>'}
+window.addEventListener('hashchange',()=>{window.__pg=null;route()});route();
+document.addEventListener('click',e=>{const a=(e.composedPath?e.composedPath():[]).find(x=>x&&x.tagName==='A'&&(x.getAttribute('href')||'').charAt(0)==='#'&&(x.getAttribute('href')||'').length>1);if(!a)return;e.preventDefault();const n=a.getAttribute('href').slice(1);if(!H[n])return;window.__pg=n;try{location.hash=n}catch(x){}route()});
+const wb=document.createElement('a');wb.className='wa';wb.href='https://wa.me/'+WA;wb.target='_blank';wb.rel='noopener';wb.textContent='WhatsApp';wb.setAttribute('aria-label','Hubungi melalui WhatsApp');document.body.append(wb);
+const L={nav:['Home','MyPlan','Ebook Hub','Simulation Lab','Tools','Challenge','Learn','About'],foot:'MyIlmu · Business learning hub · ',eyebrow:'Learn · Try · Improve',h1:'Business knowledge that is <em>easier to understand.</em>',lead:'MyIlmu is a practical learning space to understand business basics, calculate costs, plan profit, market products and serve customers better.'};
+let BM=null;const lb=document.createElement('button');lb.className='theme-toggle';lb.setAttribute('aria-label','Tukar bahasa / Switch language');
+function setLang(l){const nv=[...document.querySelectorAll('.site-nav a')],r=H.utama.shadowRoot,h1=r.querySelector('.hero h1'),ld=r.querySelector('.hero .lead'),ey=r.querySelector('.hero .eyebrow'),ft=document.querySelector('.site-footer');
+ if(!BM)BM={nav:nv.map(a=>a.textContent),eyebrow:ey.textContent,h1:h1.innerHTML,lead:ld.textContent,foot:ft.firstChild.textContent};
+ const s=l==='en'?L:BM;nv.forEach((a,i)=>a.textContent=s.nav[i]);h1.innerHTML=s.h1;ld.textContent=s.lead;ey.textContent=s.eyebrow;ft.firstChild.textContent=s.foot;
+ document.documentElement.lang=l;lb.textContent=l==='en'?'BM':'EN';lb.dataset.l=l;try{localStorage.setItem('myilmu-lang',l)}catch(e){}}
+lb.onclick=()=>setLang(lb.dataset.l==='en'?'ms':'en');lb.dataset.l='ms';lb.textContent='EN';document.querySelector('.site-nav').append(lb);
+try{if(localStorage.getItem('myilmu-lang')==='en')setLang('en')}catch(e){}
+
+function mk(p){p=String(p).replace(/\D/g,'');if(p.startsWith('60'))p='0'+p.slice(2);const s=p+'|'+SECRET;let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return{p:p,c:'MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)}}
+const SECRET='MyIlmu-Rahsia-2026',PRICE='RM29',gt=document.getElementById('gate'),G=i=>document.getElementById(i);
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
+G('gpr').textContent=PRICE;
+function paid(){if(window.__ok)return true;const x=LS('myilmu-akses');if(!x)return false;const p=x.split('|');return mk(p[0]).c===p[1]}
+function openG(){gt.hidden=false;document.body.classList.add('gated')}
+function closeG(){gt.hidden=true;document.body.classList.remove('gated')}
+window.lockGate=()=>{if(paid())return false;if(LS('myilmu-prev')){openG();return true}return false};
+function pvBtn(){if(paid()||!LS('myilmu-prev')||document.getElementById('pvb'))return;const b=document.createElement('button');b.id='pvb';b.className='theme-toggle pvb';b.textContent='🔓 Buka akses penuh';b.onclick=openG;const n=document.querySelector('.site-nav');n&&n.appendChild(b)}
+if(paid())closeG();else{openG();pvBtn()}route();
+G('gcp').onclick=async()=>{try{await navigator.clipboard.writeText('160652284023');G('gcp').textContent='Disalin ✓'}catch(e){G('gcp').textContent='Tak dapat salin'}};
+const vw=n=>{G('gv1').hidden=n!==1;G('gv2').hidden=n!==2;G('gt1').classList.toggle('on',n===1);G('gt2').classList.toggle('on',n===2)};G('gt1').onclick=G('gbk').onclick=()=>vw(1);G('gt2').onclick=G('gnx').onclick=()=>vw(2);
+G('gwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hai MyIlmu, saya dah bayar '+PRICE+' ke TNG eWallet. Resit dilampirkan. Mohon kod akses, nombor telefon saya ialah: (taip nombor anda di sini).');
+G('gpv').onclick=()=>{LS('myilmu-prev','1');closeG();pvBtn();location.hash='#utama'};
+G('gbn').onclick=()=>{const r=mk(G('gph').value),c=G('gcd').value.trim().toUpperCase(),e=G('gerr');if(r.p.length<9||c!==r.c){e.hidden=false;e.textContent='Nombor telefon atau kod tidak sepadan. Semak semula atau hubungi 010-774 7246.';return}e.hidden=true;LS('myilmu-akses',r.p+'|'+r.c);window.__ok=true;closeG();const v=document.getElementById('pvb');v&&v.remove();route()};
+const SR=[['Utama','#utama'],['MyPlan: kira kos seunit','#myplan'],['MyPlan: plan jangka panjang','#myplan'],['Ebook: simulasi untung','#ebook'],['Ebook: simulasi iklan','#ebook'],['Ebook: penjana kapsyen','#ebook'],['Ebook: komunikasi pelanggan','#ebook'],['Simulasi: risiko jualan','#simulasi'],['Simulasi: aliran tunai','#simulasi'],['Simulasi: diskaun','#simulasi'],['Simulasi: harga terbaik','#simulasi'],['Simulasi: pelanggan setia','#simulasi'],['Simulasi: stok harian','#simulasi'],['Simulasi: corong jualan','#simulasi'],['Alat: kalkulator platform','#alat'],['Alat: kad ringkasan','#alat'],['Alat: templat percuma','#alat'],['Cabaran: hari perniagaan','#cabaran'],['Cabaran: diagnosis bisnes','#cabaran'],['Cabaran: pelan bisnes 1 halaman','#cabaran'],['Kuiz dan lencana','#belajar'],['Sijil','#belajar'],['Tentang, soalan lazim, hubungi','#tentang']];
+const sr=document.getElementById('sr'),si=document.getElementById('si'),sl=document.getElementById('sl');
+function sRender(){const q=si.value.toLowerCase();sl.innerHTML=SR.filter(x=>x[0].toLowerCase().includes(q)).slice(0,8).map(x=>'<a href="'+x[1]+'">'+x[0]+'</a>').join('')||'<p>Tiada padanan.</p>'}
+function sOpen(){sr.hidden=false;si.value='';sRender();si.focus()}
+si.oninput=sRender;sr.onclick=e=>{if(e.target===sr||e.target.tagName==='A')sr.hidden=true};
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sOpen()}if(e.key==='Escape')sr.hidden=true});
+const sb=document.createElement('button');sb.className='theme-toggle';sb.textContent='🔍';sb.setAttribute('aria-label','Carian pantas (Ctrl+K)');sb.onclick=sOpen;document.querySelector('.site-nav').append(sb);
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+<script>
+/* Theme + productivity tools shared by all MyIlmu pages */
+(()=>{
+ const root=document.documentElement;
+ let saved=null;
+ try{saved=localStorage.getItem('myilmu-theme')}catch(e){}
+ const initial=saved||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+ root.dataset.theme=initial;
+ const themeBtn=document.createElement('button');
+ themeBtn.type='button';themeBtn.className='theme-toggle';themeBtn.id='themeToggle';
+ themeBtn.setAttribute('aria-label','Tukar mod paparan');
+ const updateThemeLabel=()=>{const dark=root.dataset.theme==='dark';themeBtn.textContent=dark?'☀ Mod cerah':'☾ Mod gelap';themeBtn.setAttribute('aria-pressed',String(dark));};
+ const toggleTheme=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('myilmu-theme',root.dataset.theme)}catch(e){}updateThemeLabel()};
+ themeBtn.addEventListener('click',toggleTheme);updateThemeLabel();
+ const nav=document.querySelector('.site-nav');
+ if(nav)nav.appendChild(themeBtn);
+ const dock=document.createElement('div');dock.className='utility-dock';dock.setAttribute('aria-label','Alat pantas');
+ const printBtn=document.createElement('button');printBtn.type='button';printBtn.textContent='Cetak / Simpan PDF';printBtn.title='Buka pilihan cetak dan simpan sebagai PDF';printBtn.onclick=()=>window.print();
+ const focusBtn=document.createElement('button');focusBtn.type='button';focusBtn.textContent='Mod fokus';focusBtn.setAttribute('aria-pressed','false');focusBtn.onclick=()=>{const on=document.body.classList.toggle('focus-mode');focusBtn.setAttribute('aria-pressed',String(on));focusBtn.textContent=on?'Keluar fokus':'Mod fokus'};
+ const topBtn=document.createElement('button');topBtn.type='button';topBtn.textContent='↑ Atas';topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+ dock.append(printBtn,focusBtn,topBtn);
+ const bkBtn=document.createElement('button');bkBtn.type='button';bkBtn.textContent='💾 Sandaran';bkBtn.onclick=()=>{const d={};try{Object.keys(localStorage).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses').forEach(k=>d[k]=localStorage.getItem(k))}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='myilmu-sandaran.json';a.click()};
+ const rsBtn=document.createElement('button');rsBtn.type='button';rsBtn.textContent='📂 Pulihkan';rsBtn.onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());Object.keys(d).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses').forEach(k=>localStorage.setItem(k,d[k]));location.reload()}catch(e){alert('Fail sandaran tidak sah')}};i.click()};
+ dock.append(bkBtn,rsBtn);
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+let dip=null;const isI=/iphone|ipad|ipod/i.test(navigator.userAgent),isS=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+const inB=document.createElement('button');inB.type='button';inB.textContent='📲 Pasang aplikasi';inB.hidden=true;
+inB.onclick=async()=>{if(dip){dip.prompt();await dip.userChoice;dip=null;inB.hidden=true}else alert('Di iPhone: tekan butang Kongsi (kotak dengan anak panah) di Safari, kemudian pilih "Tambah ke Skrin Utama".')};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dip=e;if(!isS)inB.hidden=false});
+window.addEventListener('appinstalled',()=>{inB.hidden=true});
+if(isI&&!isS)inB.hidden=false;
+dock.append(inB);document.body.appendChild(dock);
+ document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.shiftKey&&e.key.toLowerCase()==='d'){e.preventDefault();toggleTheme()}});
+})();
 </script>
 </body>
 </html>
