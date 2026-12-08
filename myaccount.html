@@ -1,0 +1,95 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>MyAccount (data modul MyIlmu)</title>
+<script>
+window.MYACC=(()=>{
+const rm=n=>n==null||isNaN(n)?'-':(n<0?'-':'')+'RM'+Math.abs(n).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2}),pct=n=>n==null||isNaN(n)?'-':n.toFixed(1)+'%';
+const F={
+ untung:(h,k)=>h-k,
+ margin:(h,k)=>h>0?(h-k)/h*100:null,
+ markup:(h,k)=>k>0?(h-k)/k*100:null,
+ hargaDariMargin:(k,m)=>m<100?k/(1-m/100):null,
+ hargaDariMarkup:(k,m)=>k*(1+m/100),
+ marginDariMarkup:m=>m/(100+m)*100,
+ jumlahKos:(kt,kb,u)=>kt+kb*u,
+ kosPurata:(kt,kb,u)=>u>0?(kt+kb*u)/u:null,
+ bepUnit:(kt,h,kb)=>h>kb?Math.ceil(kt/(h-kb)-1e-9):null,
+ unitSasaran:(kt,h,kb,s)=>h>kb?Math.ceil((kt+s)/(h-kb)-1e-9):null,
+ mos:(j,bep)=>j>0&&bep!=null?(j-bep)/j*100:null
+};
+const topics=[
+{id:'margin-markup',level:'Beginner',ic:'📐',title:'Margin vs Markup',sub:'Untung dari dua sudut',free:true,
+ learn:{intro:'Margin dan markup kedua-duanya menunjukkan untung, tetapi dikira daripada asas yang berbeza. Margin dikira daripada harga jual, manakala markup dikira daripada kos. Mencampurkan kedua-duanya ialah salah satu punca peniaga tersilap menetapkan harga.',
+ terms:[['Kos (Cost)','Wang yang dibelanjakan untuk menghasilkan atau membeli satu unit produk.'],['Harga jual (Selling price)','Harga yang dibayar pelanggan.'],['Untung seunit (Profit)','Harga jual tolak kos.'],['Margin untung (Profit margin)','Peratus harga jual yang menjadi untung.'],['Markup','Peratus yang ditambah pada kos untuk mendapat harga jual.']],
+ formulas:[['Untung seunit','Untung = Harga jual − Kos','Harga jual ialah harga pelanggan; Kos ialah kos seunit.'],['Margin (%)','Margin = Untung ÷ Harga jual × 100','Dikira daripada harga jual.'],['Markup (%)','Markup = Untung ÷ Kos × 100','Dikira daripada kos.'],['Harga daripada margin sasaran','Harga jual = Kos ÷ (1 − Margin sasaran)','Tulis margin sebagai perpuluhan, contohnya 40% = 0.40.'],['Harga daripada markup','Harga jual = Kos × (1 + Markup)','Tulis markup sebagai perpuluhan.']],
+ example:'Kos RM12 dan harga jual RM20. Untung = 20 − 12 = RM8. Margin = 8 ÷ 20 = 40%. Markup = 8 ÷ 12 = 66.7%. Untungnya sama, tetapi peratusnya berbeza kerana asas pengiraan berbeza.',
+ mistakes:['Menambah 40% pada kos dan menganggap margin 40%. Sebenarnya markup 40% hanya memberi margin 28.6%.','Membandingkan margin satu produk dengan markup produk lain.','Menetapkan harga tanpa mengambil kira kos tetap, yuran platform dan diskaun.']},
+ calc:{inputs:[['kos','Kos seunit (RM)',12,0,100000,0.5],['harga','Harga jual (RM)',20,0,100000,0.5],['sasaran','Margin sasaran (%)',40,0,95,1]],
+ calc:v=>({u:v.harga-v.kos,m:F.margin(v.harga,v.kos),k:F.markup(v.harga,v.kos),hs:F.hargaDariMargin(v.kos,v.sasaran),hm:F.hargaDariMarkup(v.kos,v.sasaran)}),
+ show:(o,v)=>[['Untung seunit',rm(o.u),o.u>=0?'good':'bad'],['Margin',pct(o.m)],['Markup',pct(o.k)],['Harga untuk margin '+v.sasaran+'%',rm(o.hs)]],
+ chart:(o,v)=>({l:['Kos','Untung','Harga jual'],v:[v.kos,o.u,v.harga]}),
+ analyze:(o,v)=>{const a=[];if(v.harga<=0){a.push(['bad','Masukkan harga jual lebih daripada sifar.']);return a}
+  if(o.u<0)a.push(['bad','Harga jual lebih rendah daripada kos. Setiap unit yang dijual menyebabkan rugi '+rm(-o.u)+'.']);
+  else if(o.u===0)a.push(['warn','Harga sama dengan kos, jadi tiada untung langsung.']);
+  else{a.push([o.m<20?'warn':'good','Margin '+pct(o.m)+' bermaksud daripada setiap RM100 jualan, kira-kira RM'+o.m.toFixed(0)+' ialah untung sebelum kos tetap.'+(o.m<20?' Margin ini tipis, jadi anda memerlukan jualan yang tinggi untuk menampung kos tetap.':'')]);
+   a.push(['good','Markup '+pct(o.k)+' dan margin '+pct(o.m)+' ialah untung yang sama dilihat dari dua sudut. Markup sentiasa lebih besar daripada margin.'])}
+  if(v.kos>0&&v.sasaran>0){a.push(['warn','Awas: menambah '+v.sasaran+'% pada kos memberi harga '+rm(o.hm)+', tetapi margin sebenar hanya '+pct(F.margin(o.hm,v.kos))+', bukan '+v.sasaran+'%.'])}
+  if(o.hs!=null&&v.kos>0&&v.harga<o.hs)a.push(['warn','Untuk mencapai margin '+v.sasaran+'%, harga perlu sekurang-kurangnya '+rm(o.hs)+' (tambah '+rm(o.hs-v.harga)+').']);
+  return a},
+ actions:(o,v)=>['Gunakan margin (bukan markup) bila membandingkan keuntungan antara produk.',(o.hs!=null&&v.harga<o.hs)?'Pertimbangkan harga '+rm(o.hs)+' atau kurangkan kos seunit.':'Semak sama ada harga ini masih kompetitif berbanding pesaing.','Ingat: untung ini belum ditolak kos tetap, yuran platform dan diskaun.']},
+ quiz:[
+ {q:'Kos RM50 dan harga jual RM80. Berapakah margin untung?',o:['30%','37.5%','60%','62.5%'],a:1,w:'Untung = 80 − 50 = RM30. Margin = 30 ÷ 80 = 37.5%.'},
+ {q:'Untuk kos dan harga yang sama (RM50 dan RM80), berapakah markup?',o:['37.5%','50%','60%','160%'],a:2,w:'Markup = 30 ÷ 50 = 60%.'},
+ {q:'Anda tambah markup 25% pada kos RM40. Berapakah harga jual?',o:['RM45','RM50','RM53.33','RM65'],a:1,w:'40 × 1.25 = RM50.'},
+ {q:'Anda mahu margin 20% dan kos RM40. Berapakah harga jual?',o:['RM48','RM50','RM52','RM60'],a:1,w:'40 ÷ (1 − 0.20) = RM50. Perhatikan: margin 20% sama dengan markup 25%.'},
+ {q:'Jika untung positif, mana yang sentiasa lebih kecil?',o:['Margin','Markup','Kedua-duanya sama','Bergantung pada produk'],a:0,w:'Untung dibahagi harga jual (lebih besar) memberi peratus lebih kecil berbanding dibahagi kos.'}]},
+{id:'kos-tetap-berubah',level:'Beginner',ic:'🧾',title:'Kos Tetap & Kos Berubah',sub:'Kenal struktur kos anda',
+ learn:{intro:'Setiap perniagaan mempunyai dua jenis kos utama. Kos tetap tidak berubah walaupun jualan naik atau turun. Kos berubah naik dan turun mengikut bilangan unit. Memisahkannya membantu anda mengira kos sebenar dan menetapkan harga yang selamat.',
+ terms:[['Kos tetap (Fixed cost)','Kos yang sama setiap bulan, contohnya sewa kedai, gaji tetap dan langganan.'],['Kos berubah (Variable cost)','Kos yang bergantung pada unit dijual, contohnya bahan mentah, pembungkusan, pos dan komisen.'],['Jumlah kos (Total cost)','Kos tetap ditambah jumlah kos berubah.'],['Kos purata seunit (Average cost)','Jumlah kos dibahagi bilangan unit.']],
+ formulas:[['Jumlah kos','Jumlah kos = Kos tetap + (Kos berubah seunit × Unit)','Unit ialah bilangan unit dijual dalam tempoh yang sama dengan kos tetap.'],['Kos purata seunit','Kos purata = Jumlah kos ÷ Unit','Turun apabila unit bertambah kerana kos tetap dikongsi.'],['Kos tetap seunit','Kos tetap seunit = Kos tetap ÷ Unit','Semakin banyak unit, semakin kecil bahagian kos tetap bagi setiap unit.'],['Untung bersih','Untung = (Harga × Unit) − Jumlah kos','Hasil jualan tolak jumlah kos.']],
+ example:'Kos tetap RM1,200 sebulan, kos berubah RM6 seunit dan 400 unit dijual. Jumlah kos = 1,200 + (6 × 400) = RM3,600. Kos purata = 3,600 ÷ 400 = RM9. Daripada RM9 itu, RM3 ialah bahagian kos tetap.',
+ mistakes:['Mengira harga hanya daripada kos bahan dan melupakan kos tetap.','Menganggap kos purata seunit sentiasa sama walaupun jualan berubah.','Memasukkan kos sekali sahaja (seperti peralatan) sebagai kos bulanan tanpa menyebarkannya.']},
+ calc:{inputs:[['kt','Kos tetap sebulan (RM)',1200,0,1000000,50],['kb','Kos berubah seunit (RM)',6,0,100000,0.5],['u','Unit dijual sebulan',400,0,1000000,10],['h','Harga jual seunit (RM)',15,0,100000,0.5]],
+ calc:v=>{const jk=F.jumlahKos(v.kt,v.kb,v.u),hasil=v.h*v.u;return{jk,kp:F.kosPurata(v.kt,v.kb,v.u),ktu:v.u>0?v.kt/v.u:null,hasil,un:hasil-jk,kp2:F.kosPurata(v.kt,v.kb,v.u*2),bep:F.bepUnit(v.kt,v.h,v.kb),share:jk>0?v.kt/jk*100:0}},
+ show:(o,v)=>[['Jumlah kos',rm(o.jk)],['Kos purata seunit',rm(o.kp)],['Kos tetap seunit',rm(o.ktu)],['Untung bersih',rm(o.un),o.un>=0?'good':'bad']],
+ chart:(o,v)=>({l:['Kos tetap','Kos berubah','Hasil jualan'],v:[v.kt,v.kb*v.u,o.hasil]}),
+ analyze:(o,v)=>{const a=[];if(v.u<=0){a.push(['warn','Masukkan bilangan unit dijual lebih daripada sifar.']);return a}
+  if(v.h<=v.kb)a.push(['bad','Harga jual ('+rm(v.h)+') tidak melebihi kos berubah ('+rm(v.kb)+'). Setiap unit tambahan menambah rugi, jadi menambah jualan tidak membantu.']);
+  else if(o.un<0)a.push(['bad','Rugi '+rm(-o.un)+'. Anda memerlukan sekurang-kurangnya '+o.bep+' unit untuk pulang modal, sedangkan anda menjual '+v.u+'.']);
+  else a.push(['good','Untung bersih '+rm(o.un)+'. Titik pulang modal ialah '+o.bep+' unit.']);
+  if(o.share>50)a.push(['warn','Kos tetap ialah '+o.share.toFixed(0)+'% daripada jumlah kos. Kos ini perlu dibayar walaupun jualan jatuh, jadi risikonya tinggi.']);
+  if(v.kt>0)a.push(['good','Kesan skala: jika unit digandakan kepada '+(v.u*2)+', kos purata turun daripada '+rm(o.kp)+' kepada '+rm(o.kp2)+' kerana kos tetap dikongsi lebih banyak unit.']);
+  return a},
+ actions:(o,v)=>['Senaraikan semua kos dan asingkan kepada tetap atau berubah sebelum menetapkan harga.','Kurangkan kos tetap yang tidak perlu (sewa, langganan) atau cari cara meningkatkan jualan.','Semak kos berubah dengan pembekal. Pembelian pukal boleh menurunkannya.']},
+ quiz:[
+ {q:'Sewa kedai RM800 sebulan tidak berubah walaupun jualan naik atau turun. Ia ialah?',o:['Kos tetap','Kos berubah','Hasil','Aset'],a:0,w:'Kos yang sama tanpa mengira jualan ialah kos tetap.'},
+ {q:'Kos kotak pembungkus bagi setiap pesanan ialah?',o:['Kos tetap','Kos berubah','Untung kasar','Hasil'],a:1,w:'Kos bertambah mengikut bilangan pesanan, jadi ia kos berubah.'},
+ {q:'Kos tetap RM2,000, kos berubah RM5 seunit, 500 unit. Berapakah jumlah kos?',o:['RM2,500','RM4,500','RM5,000','RM7,500'],a:1,w:'2,000 + (5 × 500) = RM4,500.'},
+ {q:'Daripada soalan sebelum ini, berapakah kos purata seunit?',o:['RM4','RM5','RM9','RM10'],a:2,w:'4,500 ÷ 500 = RM9.'},
+ {q:'Bila unit dijual meningkat, apa berlaku pada kos tetap seunit?',o:['Meningkat','Menurun','Tidak berubah','Sama dengan kos berubah'],a:1,w:'Kos tetap yang sama dikongsi lebih banyak unit, jadi bahagian setiap unit mengecil.'}]},
+{id:'titik-pulang-modal',level:'Beginner',ic:'🎯',title:'Titik Pulang Modal',sub:'Berapa unit untuk tidak rugi',
+ learn:{intro:'Titik pulang modal (Break-Even Point, BEP) ialah bilangan jualan di mana hasil sama dengan jumlah kos, iaitu tiada untung dan tiada rugi. Selepas titik ini, setiap unit tambahan menyumbang untung. Ia antara angka paling penting sebelum anda membuka atau mengembangkan perniagaan.',
+ terms:[['Margin sumbangan seunit (Contribution margin)','Harga jual tolak kos berubah seunit. Ini ialah wang yang menyumbang kepada menampung kos tetap dan untung.'],['Titik pulang modal (BEP)','Bilangan unit di mana hasil sama dengan jumlah kos.'],['Margin keselamatan (Margin of safety)','Berapa peratus jualan boleh jatuh sebelum anda mula rugi.'],['Untung sasaran','Jumlah untung yang anda mahu capai dalam sebulan.']],
+ formulas:[['Margin sumbangan seunit','CM = Harga jual − Kos berubah seunit','Mesti lebih besar daripada sifar.'],['BEP (unit)','BEP = Kos tetap ÷ CM','Bundarkan ke atas kepada unit penuh.'],['BEP (RM)','BEP (RM) = BEP unit × Harga jual','Jualan minimum dalam ringgit.'],['Margin keselamatan (%)','MOS = (Jualan − BEP) ÷ Jualan × 100','Semakin tinggi, semakin selamat.'],['Unit untuk untung sasaran','Unit = (Kos tetap + Untung sasaran) ÷ CM','Bundarkan ke atas.']],
+ example:'Kos tetap RM1,500, harga RM25, kos berubah RM10. CM = 25 − 10 = RM15. BEP = 1,500 ÷ 15 = 100 unit (RM2,500). Jika anda jual 160 unit: untung = (160 − 100) × 15 = RM900 dan margin keselamatan = (160 − 100) ÷ 160 = 37.5%.',
+ mistakes:['Mengira BEP hanya daripada kos bahan dan melupakan kos tetap.','Menganggap BEP sama sepanjang masa, sedangkan harga atau kos yang berubah menukar BEP.','Tidak menukar BEP bulanan kepada sasaran sehari untuk dipantau.']},
+ calc:{inputs:[['kt','Kos tetap sebulan (RM)',1500,0,1000000,50],['h','Harga jual seunit (RM)',25,0,100000,0.5],['kb','Kos berubah seunit (RM)',10,0,100000,0.5],['j','Jualan sebulan (unit)',160,0,1000000,5],['s','Untung sasaran sebulan (RM)',1500,0,1000000,100]],
+ calc:v=>{const cm=v.h-v.kb,bep=F.bepUnit(v.kt,v.h,v.kb);return{cm,bep,bepR:bep==null?null:bep*v.h,us:F.unitSasaran(v.kt,v.h,v.kb,v.s),un:v.j*cm-v.kt,mos:F.mos(v.j,bep),bep2:F.bepUnit(v.kt,v.h+1,v.kb)}},
+ show:(o,v)=>[['Margin sumbangan seunit',rm(o.cm),o.cm>0?'good':'bad'],['BEP (unit)',o.bep==null?'-':o.bep],['BEP (RM)',rm(o.bepR)],['Margin keselamatan',pct(o.mos)],['Untung / rugi sebulan',rm(o.un),o.un>=0?'good':'bad'],['Unit untuk sasaran',o.us==null?'-':o.us]],
+ chart:(o,v)=>({l:['BEP','Jualan semasa','Unit sasaran'],v:[o.bep||0,v.j,o.us||0],u:'u'}),
+ analyze:(o,v)=>{const a=[];if(o.cm<=0){a.push(['bad','Harga jual tidak melebihi kos berubah, jadi titik pulang modal tidak akan tercapai berapa pun jualan. Naikkan harga atau turunkan kos berubah dahulu.']);return a}
+  a.push(['good','Anda perlu menjual '+o.bep+' unit ('+rm(o.bepR)+') sebulan untuk pulang modal.']);
+  if(v.j<o.bep)a.push(['bad','Jualan semasa ('+v.j+' unit) di bawah titik pulang modal. Kekurangan '+(o.bep-v.j)+' unit. Untuk sekadar pulang modal, sasarkan kira-kira '+Math.ceil(o.bep/26)+' unit sehari (26 hari berniaga).']);
+  else a.push([o.mos<10?'warn':'good','Margin keselamatan '+pct(o.mos)+(o.mos<10?'. Jualan hanya boleh jatuh sedikit sebelum anda rugi.':o.mos<30?'. Ini sederhana. Pantau jualan setiap minggu.':'. Ini agak selesa.')]);
+  if(v.s>0){if(o.us!=null&&v.j>=o.us)a.push(['good','Anda sudah mencapai sasaran untung '+rm(v.s)+'.']);else if(o.us!=null)a.push(['warn','Untuk untung '+rm(v.s)+', anda perlu '+o.us+' unit, iaitu '+(o.us-v.j)+' unit lagi.'])}
+  if(o.bep2!=null)a.push(['good','Jika harga naik RM1 kepada '+rm(v.h+1)+', titik pulang modal turun daripada '+o.bep+' kepada '+o.bep2+' unit. Namun semak sama ada pelanggan masih membeli.']);
+  return a},
+ actions:(o,v)=>['Tukar BEP bulanan kepada sasaran harian dan rekod jualan setiap hari.','Bandingkan kesan menaikkan harga, menurunkan kos berubah atau mengurangkan kos tetap pada BEP.','Ulang pengiraan setiap kali harga bahan atau sewa berubah.']},
+ quiz:[
+ {q:'Kos tetap RM2,000, harga RM30 dan kos berubah RM20. Berapa unit untuk pulang modal?',o:['100','200','67','400'],a:1,w:'CM = 30 − 20 = RM10. BEP = 2,000 ÷ 10 = 200 unit.'},
+ {q:'Jika harga naik ke RM35 (kos lain sama), titik pulang modal menjadi?',o:['100 unit','134 unit','200 unit','67 unit'],a:1,w:'CM = 35 − 20 = RM15. 2,000 ÷ 15 = 133.3, dibundarkan ke atas kepada 134 unit.'},
+ {q:'BEP 100 unit dan jualan sebenar 125 unit. Berapakah margin keselamatan?',o:['20%','25%','80%','125%'],a:0,w:'(125 − 100) ÷ 125 = 20%.'},
+ {q:'Harga jual RM10 dan kos berubah RM12. Apa berlaku pada titik pulang modal?',o:['Tercapai pada 12 unit','Tidak pernah tercapai','Tercapai pada 10 unit','Bergantung pada kos tetap sahaja'],a:1,w:'Setiap unit rugi RM2, jadi menjual lebih banyak hanya menambah rugi.'},
+ {q:'Kos tetap RM1,500, CM RM15 seunit, sasaran untung RM900. Berapa unit diperlukan?',o:['100','160','60','240'],a:1,w:'(1,500 + 900) ÷ 15 = 160 unit.'}]}
+];
+return{v:'1.0',F,topics,soon:['Penyata untung rugi','Aliran tunai','Aset & liabiliti','Bajet','Pulangan pelaburan (ROI)','Rekod transaksi & inventori'],nota:'Untuk pembelajaran sahaja. Ini bukan nasihat kewangan, perakaunan atau cukai. Angka contoh bukan jaminan hasil perniagaan sebenar.'}
+})();
+</script>
