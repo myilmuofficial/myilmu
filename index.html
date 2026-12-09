@@ -17,9 +17,8 @@ tng:'160652284023'
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="MyIlmu"><meta name="theme-color" content="#147a4b">
 <meta name="description" content="MyIlmu ialah ruang pembelajaran bisnes dengan nota, kalkulator kos, simulasi dan latihan praktikal.">
-<meta property="og:type" content="website"><meta property="og:title" content="MyIlmu | Pusat Pembelajaran Bisnes"><meta property="og:description" content="Nota, kalkulator, simulasi dan latihan praktikal untuk peniaga."><meta name="twitter:card" content="summary">
-<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MyIlmu">
-<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><link rel="manifest" href="manifest.json">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png" type="image/png">
 <title>MyIlmu | Belajar Bisnes, Simulasi &amp; Kalkulator Untung untuk Peniaga</title>
 <link rel="canonical" href="https://myilmuofficial.github.io/myilmu/">
 <meta name="robots" content="index,follow">
@@ -793,7 +792,7 @@ ak.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retur
  if(a==='open'){const t=M.topics.find(x=>x.id===b.dataset.id);if(!t.free&&window.lockGate&&window.lockGate())return;cur=t;tab='learn';render()}
  else if(a==='back'){cur=null;render()}
  else if(a==='retry')window.akOpen();
- else if(a==='tab'){if(tab==='learn'&&b.dataset.t!=='learn')mark(cur.id,'l');tab=b.dataset.t;render()}
+ else if(a==='tab'){if(tab==='learn'&&b.dataset.t!=='learn')mark(cur.id,'l');if(b.dataset.t==='practice')mark(cur.id,'p');tab=b.dataset.t;render()}
  else if(a==='ans'){const q=+b.dataset.q,s=QA[cur.id]=QA[cur.id]||{};if(s[q]!==undefined)return;s[q]=+b.dataset.o;$('qz').innerHTML=quiz(cur);if(Object.keys(s).length===cur.quiz.length)mark(cur.id,'q',cur.quiz.filter((x,i)=>s[i]===x.a).length/cur.quiz.length)}
  else if(a==='rq'){QA[cur.id]={};$('qz').innerHTML=quiz(cur)}});
 ak.addEventListener('input',e=>{const k=e.target.dataset.k;if(!k||!cur)return;vals(cur)[k]=Math.max(0,+e.target.value||0);mark(cur.id,'p');kr()});
@@ -1279,7 +1278,7 @@ function paid(){if(window.__ok)return true;const x=LS('myilmu-akses');if(!x)retu
 function openG(){gt.hidden=false;document.body.classList.add('gated')}
 function closeG(){gt.hidden=true;document.body.classList.remove('gated')}
 window.lockGate=()=>{if(paid())return false;if(LS('myilmu-prev')){openG();return true}return false};
-function pvBtn(){if(paid()||!LS('myilmu-prev')||document.getElementById('pvb'))return;const b=document.createElement('button');b.id='pvb';b.className='theme-toggle pvb';b.textContent='🔓 Buka akses penuh';b.onclick=openG;const n=document.querySelector('.site-nav');n&&n.appendChild(b)}
+function pvBtn(){if(paid()||!LS('myilmu-prev')||document.getElementById('pvb'))return;const b=document.createElement('button');b.id='pvb';b.className='theme-toggle pvb';b.setAttribute('aria-label','Buka akses penuh');b.title='Buka akses penuh';b.innerHTML='<span aria-hidden="true">🔓</span><span class="pvt"> Buka akses penuh</span>';b.onclick=openG;const n=document.querySelector('.site-nav');n&&n.appendChild(b)}
 if(paid())closeG();else if(LS('myilmu-prev')){closeG();pvBtn()}else openG();route();
 G('gcp').onclick=async()=>{try{await navigator.clipboard.writeText(C.tng);G('gcp').textContent='Disalin ✓'}catch(e){G('gcp').textContent='Tak dapat salin'}};
 const vw=n=>{G('gv1').hidden=n!==1;G('gv2').hidden=n!==2;G('gt1').classList.toggle('on',n===1);G('gt2').classList.toggle('on',n===2)};G('gt1').onclick=G('gbk').onclick=()=>vw(1);G('gt2').onclick=G('gnx').onclick=()=>vw(2);
@@ -1293,7 +1292,6 @@ function sOpen(){sr.hidden=false;si.value='';sRender();si.focus()}
 si.oninput=sRender;sr.onclick=e=>{if(e.target===sr||e.target.tagName==='A')sr.hidden=true};
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();sOpen()}if(e.key==='Escape')sr.hidden=true});
 const sb=document.createElement('button');sb.className='theme-toggle';sb.textContent='🔍';sb.setAttribute('aria-label','Carian pantas (Ctrl+K)');sb.onclick=sOpen;document.querySelector('.site-nav').append(sb);
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script>
 /* Theme + productivity tools shared by all MyIlmu pages */
@@ -1352,7 +1350,8 @@ body.focus-mode #fab{opacity:.6}
 #mnav a{padding:12px;border-radius:11px;text-decoration:none;font-weight:700;color:var(--text);background:var(--surface-2);animation:dk .3s both}
 #mnav a.active{background:var(--brand-soft);color:var(--brand)}
 #hb{display:none}
-@media(max-width:768px){.site-header-inner{padding:10px 12px;gap:8px;flex-wrap:nowrap!important;flex-direction:row!important;align-items:center!important}.site-nav{width:auto!important;flex-wrap:nowrap;gap:4px;margin-left:auto}.site-nav a{display:none}#hb{display:inline-block}.site-nav .theme-toggle{min-width:38px;padding:8px 6px;font-size:.84rem;text-align:center}#themeToggle{font-size:0}#themeToggle::before{content:'🌓';font-size:.95rem}.pvb{font-size:.7rem!important;padding:6px 8px!important}}
+@media(max-width:768px){.site-header-inner{padding:10px 12px;gap:8px;flex-wrap:nowrap!important;flex-direction:row!important;align-items:center!important}.site-nav{width:auto!important;flex-wrap:nowrap;gap:4px;margin-left:auto}.site-nav a{display:none}#hb{display:inline-block}.site-nav .theme-toggle{min-width:38px;padding:8px 6px;font-size:.84rem;text-align:center}#themeToggle{font-size:0}#themeToggle::before{content:'🌓';font-size:.95rem}.pvb{font-size:.7rem!important;padding:6px 8px!important}.pvb .pvt{display:none}}
+@media(max-width:340px){.site-nav{gap:2px}.site-nav .theme-toggle{min-width:32px;padding:8px 3px}}
 @media print{#fab,#mnav,#hb{display:none!important}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -1392,7 +1391,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 </script>
 <script id="updjs">
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.0';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.2.1';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
