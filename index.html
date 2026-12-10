@@ -739,7 +739,7 @@ canvas{width:100%;height:160px;display:block;margin:8px 0 12px}
 <section class="hero">
 <div class="eyebrow">Cuba sebelum berisiko</div>
 <h1 style="font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.1;letter-spacing:-.05em;margin:8px 0">Makmal Simulasi</h1>
-<p class="lead">Tujuh simulasi untuk menguji keputusan bisnes dengan angka sebelum anda guna wang sebenar. Gerakkan slider dan lihat kesannya serta-merta.</p>
+<p class="lead">Sepuluh simulasi untuk menguji keputusan bisnes dengan angka sebelum anda guna wang sebenar. Gerakkan slider dan lihat kesannya serta-merta.</p>
 <p class="lead2" id="progtxt"></p>
 <div class="prog"><i id="progbar"></i></div>
 </section>
@@ -984,7 +984,7 @@ function scRender(){
  s.o.slice().sort(()=>Math.random()-.5).forEach(o=>{
   const x=el('button','btn alt',o[0]);x.style.textAlign='left';
   x.onclick=()=>{tot+=o[1];btns.forEach(y=>y.disabled=true);
-   x.style.outline='3px solid '+(o[1]===2?'var(--good)':o[1]===1?'#e0a100':'var(--bad)');
+   x.style.outline='3px solid '+(o[1]===2?'var(--brand)':o[1]===1?'#e0a100':'var(--danger)');
    fb.textContent=(o[1]===2?'✅ ':o[1]===1?'🟡 ':'❌ ')+o[2];fb.classList.remove('hide');
    const n=el('button','btn',si+1<SC.length?'Seterusnya':'Lihat skor');n.onclick=()=>{si++;scRender()};b.append(n)};
   btns.push(x);b.append(x)});
@@ -1036,7 +1036,7 @@ function line(cv,xs,ys,mi,lab){
  x.fillStyle=col('--muted');x.font='11px system-ui';x.textAlign='left';x.fillText(lab[0],2,h-4);x.textAlign='right';x.fillText(lab[1],w-2,h-4);
 }
 const P=[
-{id:'mc',ic:'🎲',t:'Risiko Jualan',rr:1,d:'Jualan tidak pernah tepat. Simulasi 2,000 bulan rawak untuk melihat peluang anda untung.',
+{id:'mc',as:'Jualan rawak sekitar jangkaan. Harga, kos seunit dan kos tetap sama setiap bulan.',ic:'🎲',t:'Risiko Jualan',rr:1,d:'Jualan tidak pernah tepat. Simulasi 2,000 bulan rawak untuk melihat peluang anda untung.',
 f:[['h','Harga jual',1,300,1,25,'rm'],['c','Kos seunit',1,200,1,12,'rm'],['t','Kos tetap sebulan',0,3000,10,300,'rm'],['q','Jangkaan jualan sebulan',5,500,5,80,'u'],['vol','Turun naik jualan (±)',0,90,5,35,'%']],
 run(v,cv){const R=rng(seed),N=2000,a=[];for(let i=0;i<N;i++)a.push((v.h-v.c)*dm(R,v.q,v.vol)-v.t);a.sort((p,q)=>p-q);
  const mean=a.reduce((s,z)=>s+z,0)/N,pp=a.filter(z=>z>0).length/N,lo=a[N*.1|0],hi=a[N*.9|0],mn=a[0],mx=a[N-1],B=24,bw=(mx-mn)/B||1,g=Array(B).fill(0);
@@ -1044,33 +1044,33 @@ run(v,cv){const R=rng(seed),N=2000,a=[];for(let i=0;i<N;i++)a.push((v.h-v.c)*dm(
  bars(cv,g,(_,i)=>mn+(i+.5)*bw<0?col('--danger'):col('--brand'),[rm(mn),rm(mx)]);
  return{k:[['Peluang untung',pc(pp),pp>=.8?'good':'bad'],['Untung purata',rm(mean),mean>0?'good':'bad'],['Bulan terburuk (10%)',rm(lo),lo>0?'good':'bad'],['Bulan terbaik (10%)',rm(hi)]],
  tip:pp>=.85?'Peluang untung tinggi. Walaupun jualan turun naik, kebanyakan bulan anda masih untung.':pp>=.5?'Kadang untung, kadang rugi. Kurangkan kos tetap atau naikkan margin supaya hasil lebih stabil.':'Lebih kerap rugi daripada untung. Semak harga, kos dan kos tetap sebelum menambah bajet.'}}},
-{id:'cash',ic:'💧',t:'Aliran Tunai',d:'Untung atas kertas belum tentu ada wang di tangan. Lihat baki tunai anda selama 12 bulan.',
+{id:'cash',as:'Semua jualan dibayar tunai pada bulan sama. Tiada hutang, cukai atau kos stok awal.',ic:'💧',t:'Aliran Tunai',d:'Untung atas kertas belum tentu ada wang di tangan. Lihat baki tunai anda selama 12 bulan.',
 f:[['m','Modal awal',0,20000,100,1000,'rm'],['q','Jualan bulan pertama',5,500,5,50,'u'],['g','Pertumbuhan jualan sebulan',0,30,1,8,'%'],['h','Harga jual',1,300,1,25,'rm'],['c','Kos seunit',1,200,1,12,'rm'],['t','Kos tetap sebulan',0,3000,10,300,'rm'],['s','Gaji sendiri sebulan',0,3000,50,400,'rm']],
 run(v,cv){let c=v.m;const a=[];for(let i=0;i<12;i++){c+=(v.h-v.c)*Math.round(v.q*Math.pow(1+v.g/100,i))-v.t-v.s;a.push(c)}
  const mn=Math.min(...a),f=a.findIndex(z=>z<0);bars(cv,a,null,['Bulan 1','Bulan 12']);
  return{k:[['Tunai bulan 12',rm(a[11]),a[11]>0?'good':'bad'],['Titik terendah',rm(mn),mn>=0?'good':'bad'],['Bulan pertama negatif',f<0?'Tiada':'Bulan '+(f+1),f<0?'good':'bad'],['Modal awal minimum',rm(v.m+Math.max(0,-mn))]],
  tip:f<0?'Tunai anda kekal positif sepanjang tahun. Teruskan merekod supaya angka sebenar sentiasa jelas.':'Tunai habis pada bulan '+(f+1)+'. Tambah modal awal, kurangkan gaji atau kos tetap, atau pastikan jualan naik lebih awal.'}}},
-{id:'disc',ic:'🏷️',t:'Diskaun',d:'Diskaun nampak kecil, tetapi jualan perlu naik berapa banyak untuk untung kekal sama?',
+{id:'disc',as:'Kos seunit tidak berubah apabila jualan bertambah.',ic:'🏷️',t:'Diskaun',d:'Diskaun nampak kecil, tetapi jualan perlu naik berapa banyak untuk untung kekal sama?',
 f:[['h','Harga jual',1,300,1,25,'rm'],['c','Kos seunit',1,200,1,12,'rm'],['d','Diskaun',0,40,1,10,'%']],
 run(v,cv){const m=v.h-v.c,need=d=>{const n=v.h*(1-d/100)-v.c;return n>0?Math.min(300,(m/n-1)*100):300},xs=[],ys=[];
  for(let d=0;d<=40;d++){xs.push(d);ys.push(need(d))}
  const n=v.h*(1-v.d/100)-v.c,nd=need(v.d);line(cv,xs,ys,v.d,['Diskaun 0%','40%']);
- return{k:[['Untung seunit asal',rm(m),m>0?'good':'bad'],['Selepas diskaun',rm(n),n>0?'good':'bad'],['Jualan mesti naik',n>0?Math.round(nd)+'%':'Mustahil',n>0&&nd<=50?'good':'bad'],['Diskaun maksimum',Math.max(0,Math.floor(m/v.h*100))+'%']],
- tip:n<=0?'Pada diskaun ini setiap unit rugi. Jangan tawarkan diskaun sebesar ini.':'Diskaun '+v.d+'% memerlukan jualan naik '+Math.round(nd)+'% hanya untuk mendapat untung yang sama. Beri diskaun jika ia benar-benar menarik pelanggan baharu.'}}},
-{id:'price',ic:'📈',t:'Harga Terbaik',d:'Naik harga: jualan turun, tetapi untung seunit naik. Cari titik seimbang menggunakan model kepekaan pelanggan.',
+ return{k:[['Untung seunit asal',rm(m),m>0?'good':'bad'],['Selepas diskaun',rm(n),n>0?'good':'bad'],['Jualan mesti naik',n>0?(nd>=300?'300%+':Math.round(nd)+'%'):'Mustahil',n>0&&nd<=50?'good':'bad'],['Diskaun maksimum',Math.max(0,Math.floor(m/v.h*100))+'%']],
+ tip:n<=0?'Pada diskaun ini setiap unit rugi. Jangan tawarkan diskaun sebesar ini.':'Diskaun '+v.d+'% memerlukan jualan naik '+(nd>=300?'sekurang-kurangnya 300':Math.round(nd))+'% hanya untuk mendapat untung yang sama. Beri diskaun jika ia benar-benar menarik pelanggan baharu.'}}},
+{id:'price',as:'Jualan berubah mengikut nilai kepekaan yang tetap. Ini model, bukan data pasaran sebenar.',ic:'📈',t:'Harga Terbaik',d:'Naik harga: jualan turun, tetapi untung seunit naik. Cari titik seimbang menggunakan model kepekaan pelanggan.',
 f:[['p','Harga semasa',2,300,1,25,'rm'],['q','Jualan sebulan pada harga ini',5,500,5,80,'u'],['c','Kos seunit',1,200,1,12,'rm'],['e','Kepekaan harga pelanggan',0.5,4,0.1,1.5,'n']],
-run(v,cv){const f=p=>(p-v.c)*v.q*Math.pow(p/v.p,-v.e),lo=Math.max(v.c*1.02,v.p*.5),hi=v.p*2.5,xs=[],ys=[];
+run(v,cv){const f=p=>(p-v.c)*v.q*Math.pow(p/v.p,-v.e),lo=Math.max(v.c*1.02,v.p*.5),hi=Math.max(v.p*2.5,lo*2),xs=[],ys=[];
  for(let i=0;i<=60;i++){const p=lo+(hi-lo)*i/60;xs.push(p);ys.push(f(p))}
  let b=0;ys.forEach((y,i)=>{if(y>ys[b])b=i});const bp=xs[b],now=f(v.p);line(cv,xs,ys,b,[rm(lo),rm(hi)]);
  return{k:[['Untung semasa',rm(now),now>0?'good':'bad'],['Harga terbaik (model)',rm(bp)],['Untung pada harga itu',rm(ys[b]),ys[b]>0?'good':'bad'],['Jualan pada harga itu',Math.round(v.q*Math.pow(bp/v.p,-v.e))+' unit']],
  tip:(b===60?'Pelanggan anda tidak begitu peka harga. Cuba naikkan harga sedikit demi sedikit dan pantau jualan.':Math.abs(bp-v.p)/v.p<.05?'Harga anda sudah hampir optimum dalam model ini.':bp>v.p?'Model mencadangkan menaikkan harga ke '+rm(bp)+'.':'Model mencadangkan menurunkan harga ke '+rm(bp)+' untuk menarik lebih ramai pembeli.')+' Nilai kepekaan tinggi bermakna pelanggan cepat beralih bila harga naik.'}}},
-{id:'ltv',ic:'🔁',t:'Pelanggan Setia',d:'Mendapat pelanggan baharu ada kosnya. Berapa lama sebelum dia membawa untung kepada anda?',
+{id:'ltv',as:'Pelanggan kekal membeli sepanjang tempoh, dengan untung sama setiap pesanan.',ic:'🔁',t:'Pelanggan Setia',d:'Mendapat pelanggan baharu ada kosnya. Berapa lama sebelum dia membawa untung kepada anda?',
 f:[['u','Untung seunit',1,100,1,8,'rm'],['o','Pesanan setahun',1,24,1,4,'n'],['y','Tempoh jadi pelanggan',0.5,5,0.5,2,'th'],['cac','Kos mendapat satu pelanggan',0,200,1,15,'rm']],
-run(v,cv){const tot=Math.max(1,Math.round(v.o*v.y)),ltv=v.u*tot,r=v.cac?ltv/v.cac:99,pb=Math.max(1,Math.ceil(v.cac/v.u)),n=Math.min(24,tot),a=[];
+run(v,cv){const tot=Math.max(1,Math.round(v.o*v.y)),ltv=v.u*tot,r=v.cac?ltv/v.cac:Infinity,pb=Math.max(1,Math.ceil(v.cac/v.u)),n=Math.min(24,tot),a=[];
  for(let i=1;i<=n;i++)a.push(v.u*i-v.cac);bars(cv,a,null,['Pesanan 1','Pesanan '+n]);
- return{k:[['Nilai seumur hidup',rm(ltv)],['Nisbah untung : kos',r>=99?'Tiada kos':r.toFixed(1)+' : 1',r>=3?'good':'bad'],['Balik modal selepas',pb+' pesanan',pb<=tot?'good':'bad'],['Jumlah pesanan',tot]],
+ return{k:[['Nilai seumur hidup',rm(ltv)],['Nisbah untung : kos',r===Infinity?'Tiada kos':r.toFixed(1)+' : 1',r>=3?'good':'bad'],['Balik modal selepas',pb+' pesanan',pb<=tot?'good':'bad'],['Jumlah pesanan',tot]],
  tip:r>=3?'Nisbah sihat. Setiap ringgit untuk mendapat pelanggan memberi hasil sekurang-kurangnya tiga kali ganda.':pb>tot?'Pelanggan tidak sempat balik modal. Kurangkan kos mendapat pelanggan atau galakkan pembelian berulang.':'Boleh balik modal, tetapi nisbah masih nipis. Galakkan pembelian berulang melalui mesej susulan dan ganjaran kecil.'}}},
-{id:'stock',ic:'📦',t:'Stok Harian',rr:1,d:'Barang tak tahan lama (kuih, roti, bunga) dibuang jika tak habis. Berapa stok sehari yang paling untung?',
+{id:'stock',as:'Stok tak habis dibuang pada hari sama. Permintaan rawak, setiap hari berasingan.',ic:'📦',t:'Stok Harian',rr:1,d:'Barang tak tahan lama (kuih, roti, bunga) dibuang jika tak habis. Berapa stok sehari yang paling untung?',
 f:[['s','Stok disediakan sehari',0,200,1,40,'u'],['d','Permintaan purata sehari',5,100,1,40,'u'],['vol','Turun naik permintaan (±)',0,90,5,40,'%'],['h','Harga jual',1,100,1,10,'rm'],['c','Kos seunit',1,100,1,4,'rm']],
 run(v,cv){const r30=(s,R)=>{let p=0,w=0,o=0;for(let i=0;i<30;i++){const dd=dm(R,v.d,v.vol),sd=Math.min(s,dd);p+=sd*v.h-s*v.c;w+=s-sd;if(dd>s)o++}return[p,w,o]};
  const me=r30(v.s,rng(seed)),st=Math.max(1,Math.round(v.d*2/40)),xs=[],ys=[];
@@ -1078,30 +1078,30 @@ run(v,cv){const r30=(s,R)=>{let p=0,w=0,o=0;for(let i=0;i<30;i++){const dd=dm(R,
  let b=0;ys.forEach((y,i)=>{if(y>ys[b])b=i});line(cv,xs,ys,b,['Stok 0','Stok '+xs[xs.length-1]]);
  return{k:[['Untung 30 hari',rm(me[0]),me[0]>0?'good':'bad'],['Hari kehabisan stok',me[2]+' / 30',me[2]<=5?'good':'bad'],['Unit terbuang',me[1]],['Stok terbaik sehari',xs[b]+' unit']],
  tip:v.s<xs[b]*.9?'Stok anda terlalu sedikit, ramai pelanggan terlepas. Cuba tambah menghampiri titik kuning.':v.s>xs[b]*1.1?'Stok terlalu banyak dan banyak terbuang. Kurangkan menghampiri titik kuning.':'Stok anda hampir tepat. Titik kuning ialah purata terbaik daripada 150 percubaan.'}}},
-{id:'fun',ic:'🧲',t:'Corong Jualan',d:'Dari pelawat sehingga pembeli, di peringkat mana anda paling banyak kehilangan orang?',
+{id:'fun',as:'Kadar setiap peringkat tetap dan setiap pembeli membuat satu pesanan.',ic:'🧲',t:'Corong Jualan',d:'Dari pelawat sehingga pembeli, di peringkat mana anda paling banyak kehilangan orang?',
 f:[['vis','Pelawat sebulan',100,10000,100,1000,'n'],['a','Berminat (lihat produk)',5,80,1,40,'%'],['b','Berminat yang bertanya',5,80,1,25,'%'],['c','Bertanya yang membeli',5,80,1,30,'%'],['u','Untung seunit',1,100,1,13,'rm']],
 run(v,cv){const n=[v.vis,v.vis*v.a/100,v.vis*v.a*v.b/1e4,v.vis*v.a*v.b*v.c/1e6],r=[v.a,v.b,v.c],g=r.map(z=>n[3]*5/z),i=g.indexOf(Math.max(...g)),nm=['minat','pertanyaan','pembelian'];
  bars(cv,n,null,['Pelawat','Berminat','Bertanya','Beli']);
  return{k:[['Pesanan sebulan',Math.round(n[3])],['Kadar tukar keseluruhan',(n[3]/n[0]*100).toFixed(1)+'%'],['Untung kasar',rm(n[3]*v.u),'good'],['Tuas terbaik','Naikkan '+nm[i]]],
  tip:'Menaikkan '+nm[i]+' sebanyak 5 mata peratus memberi kira-kira '+Math.round(g[i])+' pesanan tambahan sebulan, paling banyak antara tiga peringkat. Perbaiki peringkat paling lemah dahulu.'}}},
-{id:'bep',ic:'⚖️',t:'Titik Pulang Modal',d:'Berapa unit mesti dijual setiap bulan supaya kos tetap tertutup dan mula untung?',
+{id:'bep',as:'Sebulan 26 hari berniaga. Harga dan kos seunit tetap.',ic:'⚖️',t:'Titik Pulang Modal',d:'Berapa unit mesti dijual setiap bulan supaya kos tetap tertutup dan mula untung?',
 f:[['t','Kos tetap sebulan (sewa, tapak, dll)',100,10000,50,1500,'rm'],['h','Harga jual seunit',1,200,1,25,'rm'],['c','Kos seunit',0,150,1,12,'rm'],['q','Anggaran jualan sebulan',10,1000,5,150,'u']],
 run(v,cv){const m=v.h-v.c,u=m>0?Math.ceil(v.t/m):0,pf=v.q*m-v.t;
  bars(cv,[v.t,u*v.c,u*v.h],null,['Kos tetap','Kos bahan','Hasil di titik pulang']);
  return{k:[['Untung seunit',rm(m),m>0?'good':'bad'],['Unit titik pulang',m>0?u+' unit':'Tiada'],['Untung/rugi sebulan',rm(pf),pf>=0?'good':'bad'],['Jualan sehari perlu',m>0?(u/26).toFixed(1)+' unit':'-']],
  tip:m<=0?'Harga jual tidak menampung kos seunit. Naikkan harga atau turunkan kos dahulu.':pf<0?'Anggaran jualan masih di bawah titik pulang. Naikkan jualan, harga atau kurangkan kos tetap.':'Anda melepasi titik pulang modal. Setiap unit lebihan ialah untung bersih.'}}},
-{id:'gaji',ic:'💼',t:'Gaji Sendiri',d:'Berapa jualan diperlukan untuk bayar diri sendiri gaji tetap daripada bisnes?',
+{id:'gaji',as:'Untung seunit sudah ditolak kos berubah. Cukai dan caruman tidak dikira.',ic:'💼',t:'Gaji Sendiri',d:'Berapa jualan diperlukan untuk bayar diri sendiri gaji tetap daripada bisnes?',
 f:[['g','Gaji sasaran sebulan',500,10000,100,2500,'rm'],['t','Kos tetap sebulan',0,5000,50,600,'rm'],['u','Untung seunit',1,100,1,9,'rm'],['d','Hari berniaga sebulan',10,30,1,26,'n']],
 run(v,cv){const n=Math.ceil((v.g+v.t)/v.u),pd=n/v.d,rev=n*v.u;
  bars(cv,[v.g,v.t,rev],null,['Gaji','Kos tetap','Untung diperlukan']);
  return{k:[['Unit sebulan',n],['Unit sehari',pd.toFixed(1),pd<=30?'good':'bad'],['Untung diperlukan',rm(rev)],['Gaji sebenar jika 70% sasaran',rm(Math.max(0,n*.7*v.u-v.t))]],
  tip:pd>30?'Sasaran ini sukar dicapai sendirian. Naikkan untung seunit atau turunkan sasaran dahulu.':'Sasaran boleh dicapai jika pesanan konsisten. Ujian 70% menunjukkan kesan jika jualan kurang daripada rancangan.'}}},
-{id:'yuran',ic:'⚡',t:'Krisis Yuran Platform',d:'Platform naikkan yuran. Berapa untung hilang dan berapa harga perlu dinaikkan?',
+{id:'yuran',as:'Jumlah jualan kekal sama walaupun yuran atau harga berubah.',ic:'⚡',t:'Krisis Yuran Platform',d:'Platform naikkan yuran. Berapa untung hilang dan berapa harga perlu dinaikkan?',
 f:[['q','Jualan sebulan',20,2000,10,300,'u'],['h','Harga jual',5,200,1,30,'rm'],['c','Kos seunit',1,150,1,14,'rm'],['a','Yuran lama',0,30,1,8,'%'],['b','Yuran baharu',0,40,1,14,'%']],
 run(v,cv){const pf=(h,y)=>v.q*(h*(1-y/100)-v.c),o=pf(v.h,v.a),n=pf(v.h,v.b),nh=(o/v.q+v.c)/(1-v.b/100);
  bars(cv,[Math.max(0,o),Math.max(0,n)],null,['Untung lama','Untung baharu']);
- return{k:[['Untung lama',rm(o)],['Untung baharu',rm(n),n>=o?'good':'bad'],['Hilang sebulan',rm(Math.max(0,o-n)),'bad'],['Harga untuk kekal untung',rm(nh)]],
- tip:'Untuk mengekalkan untung lama, harga perlu naik kepada '+rm(nh)+' ('+((nh/v.h-1)*100).toFixed(0)+'%). Pilihan lain: kurangkan kos, jual terus di WhatsApp, atau pakej gabungan.'}}}
+ return{k:[['Untung lama',rm(o)],['Untung baharu',rm(n),n>=o?'good':'bad'],['Hilang sebulan',rm(Math.max(0,o-n)),'bad'],[o>0?'Harga untuk kekal untung':'Harga untuk kekal sama',rm(nh)]],
+ tip:o<=0?'Pada yuran lama pun anda tidak untung. Semak harga dan kos dahulu.':'Untuk mengekalkan untung lama, harga perlu naik kepada '+rm(nh)+' ('+((nh/v.h-1)*100).toFixed(0)+'%). Pilihan lain: kurangkan kos, jual terus di WhatsApp, atau pakej gabungan.'}}}
 ];
 let store={};try{store=JSON.parse(localStorage.getItem('myilmu-sim')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('myilmu-sim',JSON.stringify(store))}catch(e){}};
@@ -1118,7 +1118,7 @@ function update(p){
 P.forEach(p=>{
  const b=document.createElement('button');b.textContent=p.ic+' '+p.t;b.dataset.id=p.id;b.onclick=()=>open(p.id);$('tabs').append(b);
  const s=document.createElement('section');s.className='card pn';s.id='p_'+p.id;s.hidden=true;
- s.innerHTML='<h2>'+p.ic+' '+p.t+'</h2><p class="lead2">'+p.d+'</p>'+p.f.map(f=>{const id=p.id+'_'+f[0];return'<label for="'+id+'">'+f[1]+' <span class="rv" id="'+id+'_v"></span></label><input type="range" id="'+id+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+(store[id]!==undefined?store[id]:f[5])+'">'}).join('')+'<div class="res"></div><canvas></canvas><div class="tip"></div><div class="btns">'+(p.rr?'<button class="btn secondary" data-a="re">🔁 Undi semula</button>':'')+'<button class="btn secondary" data-a="cp">📋 Salin ringkasan</button><button class="btn secondary" data-a="rs">↺ Reset</button></div>';
+ s.innerHTML='<h2>'+p.ic+' '+p.t+'</h2><p class="lead2">'+p.d+'</p>'+p.f.map(f=>{const id=p.id+'_'+f[0];return'<label for="'+id+'">'+f[1]+' <span class="rv" id="'+id+'_v"></span></label><input type="range" id="'+id+'" min="'+f[2]+'" max="'+f[3]+'" step="'+f[4]+'" value="'+(store[id]!==undefined?store[id]:f[5])+'">'}).join('')+'<div class="res"></div><canvas></canvas><div class="tip"></div><p class="note" style="font-size:.8rem;opacity:.75">Andaian: '+p.as+'</p><div class="btns">'+(p.rr?'<button class="btn secondary" data-a="re">🔁 Undi semula</button>':'')+'<button class="btn secondary" data-a="cp">📋 Salin ringkasan</button><button class="btn secondary" data-a="rs">↺ Reset</button></div>';
  $('panels').append(s);
  s.oninput=()=>update(p);
  s.onclick=async e=>{const a=e.target.dataset&&e.target.dataset.a;if(!a)return;
@@ -1141,7 +1141,7 @@ open('');
 
 mount("alat",function(document){
 
-const $=id=>document.getElementById(id),v=id=>+$(id).value||0;
+const $=id=>document.getElementById(id),v=id=>Math.max(0,+$(id).value||0);
 const rm=n=>(n<0?'-':'')+'RM'+(Math.round(Math.abs(n)*100)/100).toLocaleString('ms-MY',{maximumFractionDigits:2});
 let st={h:0,net:0,mg:0};
 const flag=k=>{try{const b=JSON.parse(localStorage.getItem('myilmu-bdg')||'{}');b[k]=1;localStorage.setItem('myilmu-bdg',JSON.stringify(b))}catch(e){}};
@@ -1177,7 +1177,7 @@ const Q=[['Yang manakah kos tetap?','Sewa kedai','Bahan mentah','Upah setiap uni
 let i=0,sc=0;
 const B=()=>{try{return JSON.parse(localStorage.getItem('myilmu-bdg')||'{}')}catch(e){return{}}};
 function badges(){const b=B();let s=0;try{s=(JSON.parse(localStorage.getItem('myilmu-sim')||'{}')._seen||[]).length}catch(e){}
- $('bd').innerHTML=[['🧮','Pengira Untung','Guna Kalkulator Platform di Alat Peniaga',b.calc],['🧪','Penjelajah Simulasi','Cuba semua 7 simulasi ('+s+'/7)',s>=7],['🎓','Lulus Kuiz','Skor 6 daripada 8 ke atas',(b.quiz||0)>=6],['🏪','Peniaga Cabaran','Tamatkan Hari Perniagaan 8 minggu',b.game],['🩺','Diagnosis Bisnes','Siapkan Diagnosis Bisnes',b.diag]].map(x=>'<div class="bd'+(x[3]?'':' off')+'"><span>'+x[0]+'</span><div><b>'+x[1]+'</b><div class="note" style="margin:0">'+x[2]+'</div></div></div>').join('')}
+ $('bd').innerHTML=[['🧮','Pengira Untung','Guna Kalkulator Platform di Alat Peniaga',b.calc],['🧪','Penjelajah Simulasi','Cuba semua 10 simulasi ('+s+'/10)',s>=10],['🎓','Lulus Kuiz','Skor 6 daripada 8 ke atas',(b.quiz||0)>=6],['🏪','Peniaga Cabaran','Tamatkan Hari Perniagaan 8 minggu',b.game],['🩺','Diagnosis Bisnes','Siapkan Diagnosis Bisnes',b.diag]].map(x=>'<div class="bd'+(x[3]?'':' off')+'"><span>'+x[0]+'</span><div><b>'+x[1]+'</b><div class="note" style="margin:0">'+x[2]+'</div></div></div>').join('')}
 function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e}
 function cert(n){const c=document.createElement('canvas');c.width=800;c.height=560;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,560);x.strokeStyle='#147a4b';x.lineWidth=10;x.strokeRect(20,20,760,520);x.strokeStyle='#c69b3c';x.lineWidth=2;x.strokeRect(36,36,728,488);x.textAlign='center';
  x.fillStyle='#147a4b';x.font='700 24px system-ui';x.fillText('MyIlmu',400,100);x.fillStyle='#17231c';x.font='700 44px system-ui';x.fillText('Sijil Penghargaan',400,180);x.font='20px system-ui';x.fillText('Dengan ini mengesahkan bahawa',400,250);x.font='700 38px system-ui';x.fillText(n,400,320);
@@ -1257,7 +1257,7 @@ function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.get
  const t=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');let s={};try{s=JSON.parse(localStorage.getItem('myilmu-streak')||'{}')}catch(e){}
  if(s.d!==t){s={d:t,n:s.d===y?(s.n||0)+1:1};try{localStorage.setItem('myilmu-streak',JSON.stringify(s))}catch(e){}}
  let sm=0,b={};try{sm=(JSON.parse(localStorage.getItem('myilmu-sim')||'{}')._seen||[]).length;b=JSON.parse(localStorage.getItem('myilmu-bdg')||'{}')}catch(e){}
- c.innerHTML='<div class="card"><div class="eyebrow">Perjalanan anda</div><h2>🔥 '+s.n+' hari berturut-turut</h2><p class="section-intro" style="margin:6px 0 12px">Simulasi dicuba: <b>'+sm+'/7</b> · Kuiz: <b>'+(b.quiz?b.quiz+'/8':'belum')+'</b> · Diagnosis: <b>'+(b.diag?'siap':'belum')+'</b></p><div class="notice" style="margin:0 0 14px"><b>Tip hari ini:</b> '+TP[Math.floor(Date.now()/864e5)%TP.length]+'</div><div class="actions" style="margin:0"><a class="btn" href="#cabaran">Cabaran</a><a class="btn secondary" href="#alat">Alat Peniaga</a><a class="btn secondary" href="#belajar">Kuiz</a><a class="btn secondary" href="#tentang">Tentang</a></div></div>'}
+ c.innerHTML='<div class="card"><div class="eyebrow">Perjalanan anda</div><h2>🔥 '+s.n+' hari berturut-turut</h2><p class="section-intro" style="margin:6px 0 12px">Simulasi dicuba: <b>'+sm+'/10</b> · Kuiz: <b>'+(b.quiz?b.quiz+'/8':'belum')+'</b> · Diagnosis: <b>'+(b.diag?'siap':'belum')+'</b></p><div class="notice" style="margin:0 0 14px"><b>Tip hari ini:</b> '+TP[Math.floor(Date.now()/864e5)%TP.length]+'</div><div class="actions" style="margin:0"><a class="btn" href="#cabaran">Cabaran</a><a class="btn secondary" href="#alat">Alat Peniaga</a><a class="btn secondary" href="#belajar">Kuiz</a><a class="btn secondary" href="#tentang">Tentang</a></div></div>'}
 window.addEventListener('hashchange',()=>{window.__pg=null;route()});route();
 document.addEventListener('click',e=>{const a=(e.composedPath?e.composedPath():[]).find(x=>x&&x.tagName==='A'&&(x.getAttribute('href')||'').charAt(0)==='#'&&(x.getAttribute('href')||'').length>1);if(!a)return;e.preventDefault();const n=a.getAttribute('href').slice(1);if(!H[n])return;window.__pg=n;try{location.hash=n}catch(x){}route()});
 const wb=document.createElement('a');wb.className='wa';wb.href='https://wa.me/'+WA;wb.target='_blank';wb.rel='noopener';wb.textContent='WhatsApp';wb.setAttribute('aria-label','Hubungi melalui WhatsApp');document.body.append(wb);
@@ -1391,7 +1391,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 </script>
 <script id="updjs">
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.1';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.2.2';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
