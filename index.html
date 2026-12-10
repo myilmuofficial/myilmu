@@ -252,7 +252,7 @@ body.focus-mode .utility-dock:hover{opacity:1}
    <div class="actions">
     <a class="btn" href="#myplan">Teroka MyPlan <span aria-hidden="true">→</span></a>
     <a class="btn secondary" href="#ebook">Buka Pusat Ebook</a>
-    <a class="btn secondary" href="#simulasi">Cuba Makmal Simulasi</a>
+    <a class="btn secondary" href="#simulasi">Cuba Makmal Simulasi</a> <a class="btn secondary" href="#helper">💡 MyHelper</a>
    </div>
   </div>
  </section>
@@ -1266,7 +1266,7 @@ function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.get
  let sm=0,b={};try{sm=(JSON.parse(localStorage.getItem('myilmu-sim')||'{}')._seen||[]).length;b=JSON.parse(localStorage.getItem('myilmu-bdg')||'{}')}catch(e){}
  c.innerHTML='<div class="card"><div class="eyebrow">Perjalanan anda</div><h2>🔥 '+s.n+' hari berturut-turut</h2><p class="section-intro" style="margin:6px 0 12px">Simulasi dicuba: <b>'+sm+'/10</b> · Kuiz: <b>'+(b.quiz?b.quiz+'/8':'belum')+'</b> · Diagnosis: <b>'+(b.diag?'siap':'belum')+'</b></p><div class="notice" style="margin:0 0 14px"><b>Tip hari ini:</b> '+TP[Math.floor(Date.now()/864e5)%TP.length]+'</div><div class="actions" style="margin:0"><a class="btn" href="#cabaran">Cabaran</a><a class="btn secondary" href="#alat">Alat Peniaga</a><a class="btn secondary" href="#belajar">Kuiz</a><a class="btn secondary" href="#tentang">Tentang</a></div></div>'}
 window.addEventListener('hashchange',()=>{window.__pg=null;route()});route();
-document.addEventListener('click',e=>{const a=(e.composedPath?e.composedPath():[]).find(x=>x&&x.tagName==='A'&&(x.getAttribute('href')||'').charAt(0)==='#'&&(x.getAttribute('href')||'').length>1);if(!a)return;e.preventDefault();const n=a.getAttribute('href').slice(1);if(!H[n])return;window.__pg=n;try{location.hash=n}catch(x){}route()});
+document.addEventListener('click',e=>{const a=(e.composedPath?e.composedPath():[]).find(x=>x&&x.tagName==='A'&&(x.getAttribute('href')||'').charAt(0)==='#'&&(x.getAttribute('href')||'').length>1);if(!a||a.getAttribute('href')==='#helper')return;e.preventDefault();const n=a.getAttribute('href').slice(1);if(!H[n])return;window.__pg=n;try{location.hash=n}catch(x){}route()});
 const wb=document.createElement('a');wb.className='wa';wb.href='https://wa.me/'+WA;wb.target='_blank';wb.rel='noopener';wb.textContent='WhatsApp';wb.setAttribute('aria-label','Hubungi melalui WhatsApp');document.body.append(wb);
 const L={nav:['Home','MyAccount','MyPlan','Ebook Hub','Simulation Lab','Tools','Challenge','Learn','About'],foot:'MyIlmu · Business learning hub · ',eyebrow:'Learn · Try · Improve',h1:'Business knowledge that is <em>easier to understand.</em>',lead:'MyIlmu is a practical learning space to understand business basics, calculate costs, plan profit, market products and serve customers better.'};
 let BM=null;const lb=document.createElement('button');lb.className='theme-toggle';lb.setAttribute('aria-label','Tukar bahasa / Switch language');
@@ -1425,7 +1425,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 let y=0;addEventListener('scroll',()=>{const n=scrollY,end=innerHeight+n>=document.documentElement.scrollHeight-100;document.body.classList.toggle('sorok',n>y&&n>120&&!end);y=n},{passive:true})})();
 
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.9';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.4.0';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
@@ -1436,6 +1436,36 @@ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.s
 const dock=document.querySelector('.utility-dock');
 if(dock){const b=document.createElement('button');b.type='button';b.textContent='🔄 Semak kemas kini';b.onclick=async()=>{toast('Menyemak kemas kini…');try{if(reg)await reg.update()}catch(e){}if(!await chk())toast('Anda sudah guna versi terkini (v'+APP_VER+').')};dock.append(b)}
 })();
+</script>
+<div id="helper" hidden role="dialog" aria-label="Helper harga" style="position:fixed;inset:0;z-index:90;background:var(--bg);display:grid;place-items:center;padding:18px;overflow:auto"><style>#helper[hidden]{display:none!important}.mht{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}.gb .mht button{font-size:.86rem;padding:9px;background:var(--surface-2);color:var(--muted)}.gb .mht button.on{background:var(--brand);color:#fff}#helper select{width:100%;padding:11px;margin-top:4px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text);font:inherit}</style><div class="gb"><h2>💡 MyHelper</h2><p>Buntu nak buat keputusan? Pilih bantuan.</p><div class="mht"><button type="button" class="on" data-t="0">Harga jualan</button><button type="button" data-t="1">Kapsyen</button><button type="button" data-t="2">Aliran tunai</button><button type="button" data-t="3">Urus duit</button></div><div id="mh0">
+<label class="gl">Nama projek atau produk<input id="hn" placeholder="cth: Kek lapis"></label>
+<label class="gl">Kos seunit (RM), termasuk bahan, bungkusan dan upah<input id="hk" type="number" inputmode="decimal" min="0" step="0.1"></label>
+<label class="gl">Jenis produk<select id="hj"><option value="35,45,55">Kek, kuih atau makanan</option><option value="50,60,70">Minuman</option><option value="30,40,50">Pakaian atau aksesori</option><option value="40,50,60">Kraftangan atau hadiah</option><option value="30,45,60">Perkhidmatan</option><option value="25,35,45">Lain-lain</option></select></label>
+<label class="gl">Harga penjual lain (RM), jika tahu<input id="hp" type="number" inputmode="decimal" min="0" step="0.1"></label>
+<button type="button" id="hgo">Cadangkan harga</button><div id="hr" class="nt" hidden aria-live="polite"></div>
+</div><div id="mh1" hidden><label class="gl">Nama produk<input id="mcn" type="text"></label><label class="gl">Harga (RM)<input id="mcp" type="number" inputmode="decimal" min="0" step="0.1"></label><label class="gl">Kelebihan produk, cth: lembut, dibuat segar<input id="mck" type="text"></label><label class="gl">Tujuan<select id="mct"><option value="0">Kenalkan produk</option><option value="1">Buat promosi</option><option value="2">Ajak pelanggan lama beli lagi</option></select></label><button type="button" id="mcg">Cadangkan kapsyen</button><div id="mcr" class="nt" hidden aria-live="polite" style="white-space:pre-line"></div><button type="button" id="mcs" class="g2" hidden>Salin kapsyen</button></div><div id="mh2" hidden><label class="gl">Duit bisnes di tangan sekarang (RM)<input id="mtd" type="number" inputmode="decimal" min="0" step="0.1"></label><label class="gl">Duit masuk sebulan (RM)<input id="mtm" type="number" inputmode="decimal" min="0" step="0.1"></label><label class="gl">Kos barang atau bahan sebulan (RM)<input id="mtk" type="number" inputmode="decimal" min="0" step="0.1"></label><label class="gl">Belanja lain sebulan: sewa, iklan, gaji (RM)<input id="mtt" type="number" inputmode="decimal" min="0" step="0.1"></label><button type="button" id="mtg">Semak aliran tunai</button><div id="mtr" class="nt" hidden aria-live="polite"></div></div><div id="mh3" hidden><label class="gl">Untung bersih sebulan (RM), selepas semua kos<input id="mdu" type="number" inputmode="decimal" min="0" step="0.1"></label><button type="button" id="mdg">Cadangkan pembahagian</button><div id="mdr" class="nt" hidden aria-live="polite" style="white-space:pre-line"></div></div><p class="gsm"><b>Peringatan:</b> Projek ini dalam perkembangan, mungkin mempunyai kesilapan. Cadangan ialah panduan umum, bukan data pasaran semasa atau nasihat kewangan profesional.</p>
+<button type="button" id="hx" class="g2">Tutup</button></div></div>
+<script>
+(()=>{const g=i=>document.getElementById(i),box=g('helper');
+const show=()=>{box.hidden=location.hash!=='#helper'};
+g('hgo').onclick=()=>{const k=parseFloat(g('hk').value),p=parseFloat(g('hp').value),o=g('hr');o.hidden=false;o.textContent='';
+const line=t=>{const d=document.createElement('div');d.textContent=t;o.append(d)};
+if(!(k>0)){line('Masukkan kos seunit yang lebih daripada 0.');return}
+line('Cadangan untuk '+(g('hn').value.trim()||'produk anda')+':');
+g('hj').value.split(',').forEach((m,i)=>{const h=Math.ceil(k/(1-m/100)*2-1e-9)/2;line(['Jimat','Sederhana','Premium'][i]+': RM'+h.toFixed(2)+' (untung RM'+(h-k).toFixed(2)+' seunit)')});
+if(p>0)line(p<=k?'Harga penjual lain RM'+p.toFixed(2)+' tidak melebihi kos anda. Semak kos atau tonjolkan kelebihan produk.':'Pada harga penjual lain RM'+p.toFixed(2)+', untung anda RM'+(p-k).toFixed(2)+' seunit (margin '+((p-k)/p*100).toFixed(0)+'%).')};
+const tabs=box.querySelectorAll('.mht button');tabs.forEach(b=>b.onclick=()=>tabs.forEach(x=>{x.classList.toggle('on',x===b);g('mh'+x.dataset.t).hidden=x!==b}));
+const num=i=>parseFloat(g(i).value),rm=x=>'RM'+x.toFixed(2),out=(i,t)=>{g(i).hidden=false;g(i).textContent=t};
+g('mcg').onclick=()=>{const n=g('mcn').value.trim(),p=num('mcp'),k=g('mck').value.trim();g('mcs').hidden=true;if(!n){out('mcr','Masukkan nama produk.');return}
+const a=['Dah cuba '+n+' kami?','Promosi untuk '+n+'!','Hai pelanggan setia, '+n+' dah sedia lagi!'][g('mct').value];
+out('mcr',a+(k?'\n✨ '+k:'')+(p>0?'\n💰 Harga: '+rm(p):'')+'\nWhatsApp kami untuk tempah.');g('mcs').hidden=false;g('mcs').textContent='Salin kapsyen'};
+g('mcs').onclick=async()=>{try{await navigator.clipboard.writeText(g('mcr').textContent);g('mcs').textContent='Disalin ✓'}catch(e){g('mcs').textContent='Tak dapat salin, tekan lama pada teks'}};
+g('mtg').onclick=()=>{const v=['mtd','mtm','mtk','mtt'].map(num);if(v.some(x=>!(x>=0))){out('mtr','Isi keempat-empat ruang. Letak 0 jika tiada.');return}
+const[d,m,k,t]=v,b=m-k-t;out('mtr',b>0?'Lebihan '+rm(b)+' sebulan. Simpan sebahagian sebagai tunai kecemasan dan rekod setiap minggu.':b===0?'Duit masuk sama dengan duit keluar. Tiada simpanan untuk kecemasan, jadi cuba kurangkan belanja atau semak harga.':'Kurang '+rm(-b)+' sebulan. Duit di tangan boleh tampung lebih kurang '+Math.floor(d/-b)+' bulan penuh. Kurangkan belanja, elak tambah stok berlebihan dan semak harga jual.')};
+g('mdg').onclick=()=>{const u=num('mdu');if(!(u>0)){out('mdr','Masukkan untung lebih daripada 0. Jika rugi, semak Aliran tunai dahulu.');return}
+const c=Math.round(u*100),a=[40,30,20].map(x=>Math.floor(c*x/100));a.push(c-a[0]-a[1]-a[2]);
+out('mdr',['Pusing modal (40%)','Gaji sendiri (30%)','Simpanan kecemasan (20%)','Kembangkan bisnes (10%)'].map((l,i)=>l+': '+rm(a[i]/100)).join('\n')+'\nIni contoh pembahagian, ubah ikut keperluan anda.')};
+g('hx').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show);show()})();
 </script>
 <div id="audit" hidden style="position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:18px;overflow:auto"><style>#audit[hidden]{display:none!important}</style><div class="gb"><h2>Bilik Audit</h2>
 <div id="au1"><p>Khas untuk pemilik. Masukkan kod akses bagi nombor 010-774 7246 (jana di admin.html).</p><label class="gl">Kod<input id="auk" placeholder="MI-XXXXXXXX" autocapitalize="characters"></label><div id="aue" class="ge" hidden>Kod tidak sepadan.</div><button type="button" id="aum">Masuk</button></div>
