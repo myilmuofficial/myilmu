@@ -1315,7 +1315,25 @@ const sb=document.createElement('button');sb.className='theme-toggle';sb.textCon
  const topBtn=document.createElement('button');topBtn.type='button';topBtn.textContent='↑ Atas';topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
  dock.append(printBtn,focusBtn,topBtn);
  const bkBtn=document.createElement('button');bkBtn.type='button';bkBtn.textContent='💾 Sandaran';bkBtn.onclick=()=>{const d={};try{Object.keys(localStorage).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses').forEach(k=>d[k]=localStorage.getItem(k))}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='myilmu-sandaran.json';a.click()};
- const rsBtn=document.createElement('button');rsBtn.type='button';rsBtn.textContent='📂 Pulihkan';rsBtn.onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const d=JSON.parse(await i.files[0].text());Object.keys(d).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses').forEach(k=>localStorage.setItem(k,d[k]));location.reload()}catch(e){alert('Fail sandaran tidak sah')}};i.click()};
+ const rsBtn=document.createElement('button');rsBtn.type='button';rsBtn.textContent='📂 Pulihkan';
+ const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+ const semak=txt=>{let d;try{d=JSON.parse(txt.replace(/^\uFEFF/,''))}catch(e){return{err:'Fail bukan JSON yang sah.'}}
+  if(!isO(d))return{err:'Struktur fail sandaran tidak betul.'};
+  const keys=Object.keys(d).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses');
+  if(!keys.length)return{err:'Tiada data MyIlmu dalam fail ini.'};
+  for(const k of keys){const x=d[k];let ok=typeof x==='string';
+   if(ok&&/^myilmu-(learn|sim|bdg|plan|myplan-inputs|streak|diag)$/.test(k)){try{const j=JSON.parse(x);ok=k==='myilmu-diag'?Array.isArray(j):isO(j);if(ok&&k==='myilmu-sim'&&j._seen!==undefined)ok=Array.isArray(j._seen)}catch(e){ok=false}}
+   if(!ok)return{err:'Data rosak pada "'+k+'".'}}
+  return{d,keys}};
+ const tulis=(d,keys)=>{const lama=keys.map(k=>[k,localStorage.getItem(k)]);
+  try{keys.forEach(k=>localStorage.setItem(k,d[k]))}
+  catch(e){keys.forEach(k=>localStorage.removeItem(k));lama.forEach(([k,x])=>{if(x!==null)localStorage.setItem(k,x)});throw e}};
+ rsBtn.onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json,application/json';i.onchange=async()=>{const f=i.files[0];if(!f)return;
+  const gagal=m=>alert(m+' Data sedia ada tidak diubah.');
+  try{if(f.size>1048576)return gagal('Fail terlalu besar.');
+   const r=semak(await f.text());if(r.err)return gagal(r.err);
+   if(!confirm('Pulihkan '+r.keys.length+' item daripada "'+f.name+'"? Data semasa untuk item tersebut akan diganti.'))return;
+   tulis(r.d,r.keys);alert('Data berjaya dipulihkan.');location.reload()}catch(e){gagal('Pemulihan gagal.')}};i.click()};
  dock.append(bkBtn,rsBtn);
 
 let dip=null;const isI=/iphone|ipad|ipod/i.test(navigator.userAgent),isS=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -1391,7 +1409,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 </script>
 <script id="updjs">
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.2';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.2.3';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
