@@ -1425,7 +1425,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 let y=0;addEventListener('scroll',()=>{const n=scrollY,end=innerHeight+n>=document.documentElement.scrollHeight-100;document.body.classList.toggle('sorok',n>y&&n>120&&!end);y=n},{passive:true})})();
 
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.8';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.2.9';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
@@ -1437,7 +1437,7 @@ const dock=document.querySelector('.utility-dock');
 if(dock){const b=document.createElement('button');b.type='button';b.textContent='🔄 Semak kemas kini';b.onclick=async()=>{toast('Menyemak kemas kini…');try{if(reg)await reg.update()}catch(e){}if(!await chk())toast('Anda sudah guna versi terkini (v'+APP_VER+').')};dock.append(b)}
 })();
 </script>
-<div id="audit" hidden style="position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:18px;overflow:auto"><div class="gb"><h2>Bilik Audit</h2>
+<div id="audit" hidden style="position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:18px;overflow:auto"><style>#audit[hidden]{display:none!important}</style><div class="gb"><h2>Bilik Audit</h2>
 <div id="au1"><p>Khas untuk pemilik. Masukkan kod akses bagi nombor 010-774 7246 (jana di admin.html).</p><label class="gl">Kod<input id="auk" placeholder="MI-XXXXXXXX" autocapitalize="characters"></label><div id="aue" class="ge" hidden>Kod tidak sepadan.</div><button type="button" id="aum">Masuk</button></div>
 <div id="au2" hidden><p id="aus"></p><button type="button" id="au-baru" class="g2">Jadi pelanggan baharu (tengok pintu masuk)</button><button type="button" id="au-habis" class="g2">Uji percubaan sudah habis</button><button type="button" id="au-bayar" class="g2">Jadi pelanggan berbayar</button>
 <p>Semak halaman: <a href="#utama">Utama</a>, <a href="#myplan">MyPlan</a>, <a href="#ebook">Ebook</a>, <a href="#simulasi">Simulasi</a>, <a href="#akaun">MyAccount</a>, <a href="#tentang">Tentang</a></p></div>
