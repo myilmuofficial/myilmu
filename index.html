@@ -566,7 +566,7 @@ body.focus-mode .utility-dock:hover{opacity:1}
 }
 @media(max-width:620px){.utility-dock{right:10px;bottom:10px}.utility-dock button{padding:9px 11px}}
 
-</style><header class="page-head"><div class="eyebrow">Pusat pembelajaran percuma</div><h1>Ebook <span style="color:var(--brand)">Interaktif</span></h1><p>Belajar bisnes dengan mencuba simulasi dan latihan sendiri.</p></header>
+</style><header class="page-head"><div class="eyebrow">Pusat pembelajaran interaktif</div><h1>Ebook <span style="color:var(--brand)">Interaktif</span></h1><p>Belajar bisnes dengan mencuba simulasi dan latihan sendiri.</p></header>
 <nav id="tabs">
 <button data-t="b1" class="on">1. Untung</button>
 <button data-t="b2">2. Iklan</button>
@@ -1413,8 +1413,12 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 })();
 </script>
 <script id="updjs">
+/* Butang terapung: ruang di bawah, dan sorok semasa skrol ke bawah */
+(()=>{const st=document.createElement('style');st.textContent='.site-footer{padding-bottom:90px!important}.wa,#fab{transition:transform .25s,opacity .25s}body.sorok .wa,body.sorok #fab:not(.on){transform:translateY(90px);opacity:0;pointer-events:none}';document.head.append(st);
+let y=0;addEventListener('scroll',()=>{const n=scrollY,end=innerHeight+n>=document.documentElement.scrollHeight-100;document.body.classList.toggle('sorok',n>y&&n>120&&!end);y=n},{passive:true})})();
+
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.4';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.2.5';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
