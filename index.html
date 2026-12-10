@@ -925,20 +925,21 @@ function sim2(){
 
 $('mode').textContent='Templat siap guna';
 const HT=n=>'#'+n.replace(/[^a-zA-Z0-9]/g,'').toLowerCase();
-function templat(n,h,l,g){
+function templat(n,h,l,g,p){
+ n=String(n||'').trim()||'produk kami';
  const pts=l?l.split(/[,\n]/).map(s=>s.trim()).filter(Boolean).map(s=>'✅ '+s).join('\n')+'\n':'';
- const tg=HT(n)+' #jualanonline #supportlocal #produkmalaysia';
+ const tg=p==='WhatsApp Status'?'':p==='TikTok'?HT(n)+' #fyp #tiktokmalaysia':p==='Instagram'?HT(n)+' #jualanonline #supportlocal #produkmalaysia #bisneskecil':HT(n)+' #jualanonline #supportlocal';
  const o={'Mesra & santai':['Hai semua! Dah cuba '+n+' belum? 😍','Jom cuba '+n+', korang mesti suka! 💚','Rindu '+n+'? Stok baru dah sampai!'],
  'Profesional':[n+': kualiti yang anda boleh percaya.','Pilihan tepat untuk anda: '+n+'.','Kenapa pelanggan memilih '+n+'?'],
  'Lucu':['Dompet: "jangan." Hati: "'+n+' cantik sangat!" 😂','Diet esok je. Hari ni '+n+' dulu. 🤭','Amaran: '+n+' boleh buat anda ketagih. 😆'],
  'Mendesak':['🔥 STOK TERHAD! '+n+' hampir habis!','⏰ Hari ini sahaja: '+n+' pada harga '+h+'!','Jangan menyesal kemudian. '+n+' tinggal sedikit!']}[g];
- const cta=g==='Mendesak'?'Order SEKARANG sebelum kehabisan! 👇':'DM atau WhatsApp untuk order! 📲';
- return o.map(x=>x+'\n\n'+pts+'💰 Harga: '+h+'\n'+cta+'\n\n'+tg);
+ const cta=(g==='Mendesak'?'Order SEKARANG sebelum kehabisan! ':'')+({'Facebook':'Komen atau PM untuk order! 📲','Instagram':'DM untuk order! 📲','TikTok':'Komen "NAK" untuk order! 👇','WhatsApp Status':'Balas status ini untuk order! 📲'}[p]);
+ return o.map(x=>x+'\n\n'+pts+'💰 Harga: '+h+'\n'+cta+(tg?'\n\n'+tg:''));
 }
 $('gen').onclick=async()=>{
  const n=S.nama,h=rm(S.hj),l=$('lb').value.trim(),g=$('nada').value,p=$('plat').value,box=$('caps');
  let list=null;
- if(!list){list=templat(n,h,l,g);}
+ if(!list){list=templat(n,h,l,g,p);}
  box.textContent='';
  list.forEach((t,i)=>{const d=document.createElement('div');const c=document.createElement('div');c.className='cap';c.textContent=t;
   const b=document.createElement('button');b.className='btn alt';b.textContent='Salin versi '+(i+1);
@@ -998,8 +999,10 @@ lambat:"Maaf atas kelewatan ini. Kami sedang semak dengan kurier dan akan maklum
 diskaun:"Terima kasih berminat dengan produk kami! Harga ini mengikut kualiti dan servis yang awak dapat. Kalau ambil lebih daripada satu, kami boleh beri tawaran istimewa. Nak saya kirakan? 😊",
 ulasan:"Terima kasih atas maklum balas. Kami minta maaf jika pengalaman awak tidak menyenangkan. Boleh hubungi kami melalui mesej peribadi supaya kami dapat betulkan perkara ini? 🙏",
 senyap:"Hai! Saya cuma nak pastikan awak dapat semua maklumat tentang produk kami. Kalau ada soalan, tanya sahaja ya. Kalau nak teruskan, saya boleh sediakan order sekarang. 😊"};
+const KW=[['ulasan',/tak berbaloi|jangan beli|penipu|scam|review/i],['komplen',/rosak|pecah|salah|basi|bocor|cacat|koyak/i],['lambat',/lambat|belum sampai|tak sampai|mana barang|tracking/i],['diskaun',/diskaun|murah|kurang(kan)? harga|nego/i],['senyap',/berapa|harga/i]];
+$('msg').oninput=()=>{const k=KW.find(x=>x[1].test($('msg').value));if(k)$('sit').value=k[0]};
 $('rg').onclick=async()=>{
- const sit=$('sit').value,m=$('msg').value.trim(),out=$('rout');let t=null;
+ const sit=$('sit').value,out=$('rout');let t=null;
  if(!t)t=RT[sit];
  out.textContent='';const c=el('div','cap',t);
  const b=el('button','btn alt','Salin balasan');
@@ -1073,9 +1076,11 @@ run(v,cv){const tot=Math.max(1,Math.round(v.o*v.y)),ltv=v.u*tot,r=v.cac?ltv/v.ca
 {id:'stock',as:'Stok tak habis dibuang pada hari sama. Permintaan rawak, setiap hari berasingan.',ic:'📦',t:'Stok Harian',rr:1,d:'Barang tak tahan lama (kuih, roti, bunga) dibuang jika tak habis. Berapa stok sehari yang paling untung?',
 f:[['s','Stok disediakan sehari',0,200,1,40,'u'],['d','Permintaan purata sehari',5,100,1,40,'u'],['vol','Turun naik permintaan (±)',0,90,5,40,'%'],['h','Harga jual',1,100,1,10,'rm'],['c','Kos seunit',1,100,1,4,'rm']],
 run(v,cv){const r30=(s,R)=>{let p=0,w=0,o=0;for(let i=0;i<30;i++){const dd=dm(R,v.d,v.vol),sd=Math.min(s,dd);p+=sd*v.h-s*v.c;w+=s-sd;if(dd>s)o++}return[p,w,o]};
- const me=r30(v.s,rng(seed)),st=Math.max(1,Math.round(v.d*2/40)),xs=[],ys=[];
+ const me=r30(v.s,rng(seed)),key=[v.d,v.vol,v.h,v.c,seed].join();
+ if(this.key!==key){const st=Math.max(1,Math.round(v.d*2/40)),xs=[],ys=[];
  for(let s=0;s<=v.d*2;s+=st){let t=0;const R=rng(seed+s);for(let j=0;j<150;j++)t+=r30(s,R)[0];xs.push(s);ys.push(t/150)}
- let b=0;ys.forEach((y,i)=>{if(y>ys[b])b=i});line(cv,xs,ys,b,['Stok 0','Stok '+xs[xs.length-1]]);
+ let b=0;ys.forEach((y,i)=>{if(y>ys[b])b=i});this.key=key;this.memo={xs,ys,b}}
+ const{xs,ys,b}=this.memo;line(cv,xs,ys,b,['Stok 0','Stok '+xs[xs.length-1]]);
  return{k:[['Untung 30 hari',rm(me[0]),me[0]>0?'good':'bad'],['Hari kehabisan stok',me[2]+' / 30',me[2]<=5?'good':'bad'],['Unit terbuang',me[1]],['Stok terbaik sehari',xs[b]+' unit']],
  tip:v.s<xs[b]*.9?'Stok anda terlalu sedikit, ramai pelanggan terlepas. Cuba tambah menghampiri titik kuning.':v.s>xs[b]*1.1?'Stok terlalu banyak dan banyak terbuang. Kurangkan menghampiri titik kuning.':'Stok anda hampir tepat. Titik kuning ialah purata terbaik daripada 150 percubaan.'}}},
 {id:'fun',as:'Kadar setiap peringkat tetap dan setiap pembeli membuat satu pesanan.',ic:'🧲',t:'Corong Jualan',d:'Dari pelawat sehingga pembeli, di peringkat mana anda paling banyak kehilangan orang?',
@@ -1182,7 +1187,7 @@ function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!==u
 function cert(n){const c=document.createElement('canvas');c.width=800;c.height=560;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,800,560);x.strokeStyle='#147a4b';x.lineWidth=10;x.strokeRect(20,20,760,520);x.strokeStyle='#c69b3c';x.lineWidth=2;x.strokeRect(36,36,728,488);x.textAlign='center';
  x.fillStyle='#147a4b';x.font='700 24px system-ui';x.fillText('MyIlmu',400,100);x.fillStyle='#17231c';x.font='700 44px system-ui';x.fillText('Sijil Penghargaan',400,180);x.font='20px system-ui';x.fillText('Dengan ini mengesahkan bahawa',400,250);x.font='700 38px system-ui';x.fillText(n,400,320);
  x.font='20px system-ui';x.fillText('telah lulus kuiz Asas Bisnes MyIlmu',400,375);x.fillText('dengan skor '+sc+' daripada '+Q.length,400,410);x.fillStyle='#64736a';x.font='16px system-ui';x.fillText(new Date().toLocaleDateString('ms-MY',{day:'numeric',month:'long',year:'numeric'})+' · sijil penghargaan tidak rasmi',400,480);
- c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sijil-myilmu.png';a.click()})}
+ c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sijil-myilmu.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})}
 function quiz(){const q=$('q');q.textContent='';
  if(i>=Q.length){q.append(el('p','',''),el('div','tip','Skor anda: '+sc+' / '+Q.length+(sc>=6?'. Lulus! Taip nama untuk sijil.':'. Cuba lagi untuk lulus (6 ke atas).')));
   if(sc>=6){const l=el('label','','Nama pada sijil');l.setAttribute('for','nm');const n=el('input');n.id='nm';n.type='text';q.append(l,n);const d=el('button','btn','Muat turun sijil');d.onclick=()=>cert(n.value.trim()||'Pelajar MyIlmu');q.append(d);const b=B();b.quiz=Math.max(b.quiz||0,sc);try{localStorage.setItem('myilmu-bdg',JSON.stringify(b))}catch(e){}badges()}
@@ -1241,7 +1246,7 @@ function plan(){const x=$('pc').getContext('2d');x.fillStyle='#fff';x.fillRect(0
  x.fillStyle='#64736a';x.font='14px system-ui';x.fillText('Dibuat dengan MyIlmu',40,970)}
 const pid=['pn'].concat(PF.map(f=>f[1]));let pv={};try{pv=JSON.parse(localStorage.getItem('myilmu-plan')||'{}')}catch(e){}
 pid.forEach(i=>{if(pv[i])$(i).value=pv[i];$(i).oninput=()=>{pv={};pid.forEach(k=>pv[k]=$(k).value);try{localStorage.setItem('myilmu-plan',JSON.stringify(pv))}catch(e){}plan()}});plan();
-$('pd').onclick=()=>$('pc').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pelan-bisnes.png';a.click()});
+$('pd').onclick=()=>$('pc').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='pelan-bisnes.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)});
 $('pw').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Pelan bisnes '+($('pn').value||'saya')+': '+PF.map(f=>f[0]+': '+($(f[1]).value||'-')).join('. ')),'_blank');
 
 });
@@ -1314,7 +1319,7 @@ const sb=document.createElement('button');sb.className='theme-toggle';sb.textCon
  const focusBtn=document.createElement('button');focusBtn.type='button';focusBtn.textContent='Mod fokus';focusBtn.setAttribute('aria-pressed','false');focusBtn.onclick=()=>{const on=document.body.classList.toggle('focus-mode');focusBtn.setAttribute('aria-pressed',String(on));focusBtn.textContent=on?'Keluar fokus':'Mod fokus'};
  const topBtn=document.createElement('button');topBtn.type='button';topBtn.textContent='↑ Atas';topBtn.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
  dock.append(printBtn,focusBtn,topBtn);
- const bkBtn=document.createElement('button');bkBtn.type='button';bkBtn.textContent='💾 Sandaran';bkBtn.onclick=()=>{const d={};try{Object.keys(localStorage).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses').forEach(k=>d[k]=localStorage.getItem(k))}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='myilmu-sandaran.json';a.click()};
+ const bkBtn=document.createElement('button');bkBtn.type='button';bkBtn.textContent='💾 Sandaran';bkBtn.onclick=()=>{const d={};try{Object.keys(localStorage).filter(k=>k.startsWith('myilmu-')&&k!=='myilmu-akses').forEach(k=>d[k]=localStorage.getItem(k))}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='myilmu-sandaran.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
  const rsBtn=document.createElement('button');rsBtn.type='button';rsBtn.textContent='📂 Pulihkan';
  const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
  const semak=txt=>{let d;try{d=JSON.parse(txt.replace(/^\uFEFF/,''))}catch(e){return{err:'Fail bukan JSON yang sah.'}}
@@ -1409,7 +1414,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 </script>
 <script id="updjs">
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.2.3';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.2.4';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:82px;max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--brand);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
