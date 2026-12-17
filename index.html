@@ -1563,22 +1563,8 @@ const c=Math.round(u*100),a=[40,30,20].map(x=>Math.floor(c*x/100));a.push(c-a[0]
 out('mdr',['Pusing modal (40%)','Gaji sendiri (30%)','Simpanan kecemasan (20%)','Kembangkan bisnes (10%)'].map((l,i)=>l+': '+rm(a[i]/100)).join('\n')+'\nIni contoh pembahagian, ubah ikut keperluan anda.')};
 g('hx').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show);show()})();
 </script>
-<div id="audit" hidden style="position:fixed;inset:0;z-index:200;background:var(--bg);display:grid;place-items:center;padding:18px;overflow:auto"><style>#audit[hidden]{display:none!important}</style><div class="gb"><h2>Bilik Audit</h2>
-<div id="au1"><p>Khas untuk pemilik. Masukkan kod akses bagi nombor 010-774 7246.</p><label class="gl">Kod<input id="auk" placeholder="MI-XXXXXXXX" autocapitalize="characters"></label><div id="aue" class="ge" hidden>Kod tidak sepadan.</div><button type="button" id="aum">Masuk</button></div>
-<div id="au2" hidden><p id="aus"></p><button type="button" id="au-baru" class="g2">Jadi pelanggan baharu (tengok pintu masuk)</button><button type="button" id="au-habis" class="g2">Uji percubaan sudah habis</button><button type="button" id="au-bayar" class="g2">Jadi pelanggan berbayar</button>
-<p>Semak halaman: <a href="#utama">Utama</a>, <a href="#myplan">MyPlan</a>, <a href="#ebook">Ebook</a>, <a href="#simulasi">Simulasi</a>, <a href="#akaun">MyAccount</a>, <a href="#tentang">Tentang</a></p></div>
-<button type="button" id="aux" class="g2">Tutup</button></div></div>
-<script>
-(()=>{const g=i=>document.getElementById(i),box=g('audit'),KOD=mk('0107747246');
-const ses=(k,v)=>{try{if(v===undefined)return sessionStorage.getItem(k);v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}};
-let masuk=false;function show(){box.hidden=location.hash!=='#audit';if(box.hidden)return;const ok=masuk||ses('myilmu-audit')===KOD.c;g('au1').hidden=ok;g('au2').hidden=!ok;
- if(ok)g('aus').textContent='Status sekarang: '+(paid()?'pelanggan berbayar':'belum bayar, percubaan diguna '+(LS('myilmu-cuba')||0)+'/2');
- if(ok){try{localStorage.setItem('myilmu-uji','1');localStorage.removeItem('myilmu-uji')}catch(e){g('aus').textContent='Pelayar ini menyekat simpanan, jadi butang ujian tidak berfungsi. Buka pautan rasmi dalam Chrome.'}}}
-g('aum').onclick=()=>{const ok=g('auk').value.trim().toUpperCase()===KOD.c;g('aue').hidden=ok;if(ok){masuk=true;ses('myilmu-audit',KOD.c);show()}};
-const set=(cuba,bayar)=>{try{localStorage.removeItem('myilmu-akses');localStorage.removeItem('myilmu-setuju');localStorage.setItem('myilmu-cuba',cuba);if(bayar)localStorage.setItem('myilmu-akses',KOD.p+'|'+KOD.c)}catch(e){}ses('myilmu-sesi',null);location.reload()};
-g('au-baru').onclick=()=>set('0');g('au-habis').onclick=()=>set('2');g('au-bayar').onclick=()=>set('0',true);
-g('aux').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show);show()})();
-</script>
+
+
 <style id="mi-brand">
 /* ===== MyIlmu v2.5: header, logo, navigasi ===== */
 :root{--bnav-h:0px}
@@ -1614,5 +1600,31 @@ g('aux').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show
 body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
 </style>
-</body>
+<script>
+(()=>{
+  const nav = document.querySelector('.site-nav');
+  if (nav && !nav.querySelector('a[href="bayar.html"]')) {
+    const a = document.createElement('a');
+    a.href = 'bayar.html';
+    a.textContent = '🔑 Beli Akses';
+    a.style.cssText = 'font-weight:800;background:var(--brand);color:#fff;padding:8px 12px;border-radius:10px;text-decoration:none';
+    nav.prepend(a);
+  }
+  const bnav = document.querySelector('.bnav');
+  if (bnav && !bnav.querySelector('a[href="bayar.html"]')) {
+    const a = document.createElement('a');
+    a.href = 'bayar.html';
+    a.innerHTML = '<span>🔑</span><b>Beli Akses</b>';
+    bnav.prepend(a);
+  }
+  const main = document.getElementById('main');
+  if (main && !document.getElementById('ctaBayar')) {
+    const box = document.createElement('div');
+    box.id = 'ctaBayar';
+    box.style.cssText = 'max-width:960px;margin:16px auto 0;padding:0 16px';
+    box.innerHTML = '<a href="bayar.html" style="display:block;text-align:center;background:var(--brand);color:#fff;font-weight:800;padding:14px 18px;border-radius:12px;text-decoration:none">🔑 Beli Akses / Semak Kod Akses MyIlmu</a>';
+    main.prepend(box);
+  }
+})();
+</script></body>
 </html>
