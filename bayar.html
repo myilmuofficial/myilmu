@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MyIlmu · Beli Akses & Semak Kod</title>
+<style>
+:root{color-scheme:dark;--bg:#071710;--panel:#10251b;--panel2:#0b1d15;--line:#254536;--text:#effaf3;--muted:#9db6a7;--green:#27c780;--green2:#123d2a;--gold:#e9b85c;--red:#ff8178}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;padding:20px}
+.wrap{max-width:640px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px;flex-wrap:wrap}
+.brand{color:var(--green);font-weight:900;letter-spacing:.1em;font-size:13px}
+a.back{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);padding:6px 10px;border-radius:8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin:14px 0}
+h1{margin:4px 0 6px;font-size:24px}h2{margin:0 0 12px;font-size:18px}
+p,.muted{color:var(--muted)}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);color:var(--text);outline:none}
+input:focus{border-color:var(--green)}
+button{border:0;border-radius:10px;background:var(--green);color:#062015;font-weight:800;padding:12px 16px;cursor:pointer;font-size:14px}
+button.secondary{background:var(--green2);color:var(--text);border:1px solid var(--line)}
+button.small{padding:8px 12px;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notice{padding:12px 14px;border-radius:12px;border:1px solid #80652c;background:#332910;color:#f6d88f;margin:0 0 14px;font-size:13px}
+.msg{min-height:20px;margin:10px 0;font-size:13px}
+.msg.error{color:var(--red)}.msg.success{color:var(--green)}
+.paybox{border:1px dashed var(--green);background:var(--panel2);border-radius:14px;padding:16px;margin-top:14px;display:none}
+.payrow{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.qr{max-width:180px;width:100%;border-radius:12px;border:1px solid var(--line);background:#fff;padding:6px}
+.kv{margin:6px 0;font-size:14px}
+.kv b{color:var(--green);word-break:break-all}
+.codebox{background:var(--panel2);border:1px solid var(--green);border-radius:12px;padding:14px;margin-top:12px;display:none}
+.codeval{font:800 22px ui-monospace,monospace;color:var(--green);letter-spacing:.06em;word-break:break-all}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">MYILMU · AKSES RASMI</div>
+    <a class="back" href="index.html">← Laman Utama</a>
+  </div>
+
+  <h1>Beli Akses MyIlmu</h1>
+  <p class="muted">Bayaran sekali, akses kekal. Tiada pembayaran sah dalam sistem, tiada kod akses.</p>
+
+  <div class="notice">
+    Semua pembayaran wajib melalui saluran rasmi di bawah. Masukkan <b>Rujukan Pembayaran</b> dalam catatan bank/TNG anda.
+  </div>
+
+  <section class="card" id="stepCreate">
+    <h2>1. Maklumat Pembeli</h2>
+    <label>Nama penuh</label>
+    <input id="full_name" placeholder="Nama anda">
+    <label>E-mel</label>
+    <input id="email" type="email" placeholder="nama@email.com">
+    <label>Kod Ejen Rujukan (jika ada)</label>
+    <input id="ref_code" placeholder="Kod / e-mel ejen (auto jika guna pautan ejen)">
+    <div class="btnrow">
+      <button id="btnCreate">Teruskan ke Pembayaran</button>
+    </div>
+    <div id="msgCreate" class="msg"></div>
+
+    <div id="payBox" class="paybox">
+      <div class="payrow">
+        <img id="qrImg" class="qr" alt="QR DuitNow MyIlmu">
+        <div style="flex:1;min-width:200px">
+          <div class="kv">Jumlah: <b id="payAmount">RM 10.00</b></div>
+          <div class="kv">Rujukan: <b id="payRef">—</b></div>
+          <div class="kv">Nombor Wallet: <b id="walletNumber">—</b></div>
+          <div class="btnrow">
+            <button class="small secondary" id="btnCopyRef" type="button">Salin Rujukan</button>
+            <button class="small secondary" id="btnCopyWallet" type="button">Salin Nombor Wallet</button>
+            <a id="qrDownload" href="#" target="_blank" rel="noopener" style="text-decoration:none">
+              <button class="small secondary" type="button">Buka / Muat Turun QR</button>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="stepReceipt">
+    <h2>2. Muat Naik Resit Pembayaran</h2>
+    <p class="muted" style="font-size:13px">Gambar/PDF resit bank atau TNG anda (maks 3MB).</p>
+    <label>E-mel</label>
+    <input id="uploadEmail" type="email" placeholder="nama@email.com">
+    <label>Rujukan Pembayaran</label>
+    <input id="uploadRef" placeholder="MI-YYMMDD-XXXX">
+    <label>Fail Resit</label>
+    <input id="receiptFile" type="file" accept="image/*,application/pdf">
+    <div class="btnrow">
+      <button id="btnUpload">Muat Naik Resit</button>
+    </div>
+    <div id="msgUpload" class="msg"></div>
+  </section>
+
+  <section class="card" id="stepCheck">
+    <h2>3. Semak Kod Akses</h2>
+    <p class="muted" style="font-size:13px">Kod hanya keluar selepas pembayaran anda disahkan oleh Owner/Staff.</p>
+    <label>E-mel</label>
+    <input id="checkEmail" type="email" placeholder="nama@email.com">
+    <label>Rujukan Pembayaran</label>
+    <input id="checkRef" placeholder="MI-YYMMDD-XXXX">
+    <div class="btnrow">
+      <button id="btnCheck">Semak Kod Akses</button>
+    </div>
+    <div id="msgCheck" class="msg"></div>
+
+    <div id="codeBox" class="codebox">
+      <div class="muted" style="font-size:12px">Kod Akses MyIlmu Anda:</div>
+      <div id="codeVal" class="codeval">—</div>
+      <div class="btnrow">
+        <button class="small" id="btnCopyCode" type="button">Salin Kod</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+const SUPABASE_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
+
+const $ = id => document.getElementById(id);
+function setMsg(id, text, type='error'){ const el=$(id); if(!el) return; el.textContent=text; el.className='msg '+type; }
+
+const urlParams = new URLSearchParams(window.location.search);
+const refFromUrl = urlParams.get('ref') || '';
+if (refFromUrl) $('ref_code').value = refFromUrl;
+
+function syncEmailRef(email, ref){
+  if(email){
+    $('uploadEmail').value = email;
+    $('checkEmail').value = email;
+  }
+  if(ref){
+    $('uploadRef').value = ref;
+    $('checkRef').value = ref;
+  }
+}
+
+$('btnCreate').onclick = async () => {
+  setMsg('msgCreate','');
+  const full_name = $('full_name').value.trim();
+  const email = $('email').value.trim().toLowerCase();
+  const ref_code = $('ref_code').value.trim();
+  if (!full_name || !email) { setMsg('msgCreate','Sila isi nama penuh dan e-mel.'); return; }
+
+  const btn = $('btnCreate');
+  btn.disabled = true;
+  btn.textContent = 'Menjana rujukan...';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/create-payment`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+      body: JSON.stringify({ full_name, email, ref_code })
+    });
+    const data = await res.json().catch(()=>({}));
+    if (!res.ok) throw new Error(data.error || data.message || `Ralat ${res.status}`);
+
+    const ref = data.payment_ref || '';
+    syncEmailRef(email, ref);
+
+    if (data.already_approved) {
+      setMsg('msgCreate', data.message || 'Pembayaran anda sudah disahkan. Sila semak kod akses di bahagian 3.', 'success');
+      $('payBox').style.display = 'none';
+      return;
+    }
+
+    $('payAmount').textContent = `${data.currency || 'RM'} ${Number(data.amount || 0).toFixed(2)}`;
+    $('payRef').textContent = ref || '—';
+    $('walletNumber').textContent = data.wallet_number || '—';
+    if (data.qr_url) {
+      $('qrImg').src = data.qr_url;
+      $('qrDownload').href = data.qr_url;
+    }
+    $('payBox').style.display = 'block';
+    setMsg('msgCreate', data.reused_pending
+      ? 'Anda masih ada bayaran pending. Sila guna rujukan yang sama di bawah.'
+      : 'Rujukan berjaya dijana. Sila buat bayaran dan masukkan rujukan dalam catatan bank.', 'success');
+  } catch (e) {
+    setMsg('msgCreate', e.message || 'Gagal menjana rujukan pembayaran.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Teruskan ke Pembayaran';
+  }
+};
+
+$('btnCopyRef').onclick = async () => {
+  try { await navigator.clipboard.writeText($('payRef').textContent); setMsg('msgCreate','Rujukan disalin.','success'); }
+  catch { setMsg('msgCreate','Gagal menyalin secara automatik.'); }
+};
+$('btnCopyWallet').onclick = async () => {
+  try { await navigator.clipboard.writeText($('walletNumber').textContent); setMsg('msgCreate','Nombor wallet disalin.','success'); }
+  catch { setMsg('msgCreate','Gagal menyalin secara automatik.'); }
+};
+
+$('btnUpload').onclick = async () => {
+  setMsg('msgUpload','');
+  const email = $('uploadEmail').value.trim().toLowerCase();
+  const payment_ref = $('uploadRef').value.trim();
+  const fileInput = $('receiptFile');
+  if (!email || !payment_ref) { setMsg('msgUpload','Sila isi e-mel dan rujukan pembayaran.'); return; }
+  if (!fileInput.files.length) { setMsg('msgUpload','Sila pilih fail resit.'); return; }
+
+  const btn = $('btnUpload');
+  btn.disabled = true;
+  btn.textContent = 'Memuat naik...';
+
+  try {
+    const fd = new FormData();
+    fd.append('payment_ref', payment_ref);
+    fd.append('email', email);
+    fd.append('file', fileInput.files[0]);
+
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/upload-receipt`, {
+      method: 'POST',
+      headers: { 'apikey': SUPABASE_ANON_KEY },
+      body: fd
+    });
+    const data = await res.json().catch(()=>({}));
+    if (!res.ok) throw new Error(data.error || data.message || `Ralat ${res.status}`);
+    setMsg('msgUpload', data.message || 'Resit berjaya dimuat naik. Sila tunggu pengesahan.', 'success');
+    fileInput.value = '';
+  } catch (e) {
+    setMsg('msgUpload', e.message || 'Gagal memuat naik resit.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Muat Naik Resit';
+  }
+};
+
+$('btnCheck').onclick = async () => {
+  setMsg('msgCheck','');
+  $('codeBox').style.display = 'none';
+  const email = $('checkEmail').value.trim().toLowerCase();
+  const payment_ref = $('checkRef').value.trim();
+  if (!email || !payment_ref) { setMsg('msgCheck','Sila isi e-mel dan rujukan pembayaran.'); return; }
+
+  const btn = $('btnCheck');
+  btn.disabled = true;
+  btn.textContent = 'Menyemak...';
+
+  try {
+    const res = await fetch(`${SUPABASE_URL}/functions/v1/check-access`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
+      body: JSON.stringify({ email, payment_ref })
+    });
+    const data = await res.json().catch(()=>({}));
+    if (!res.ok) throw new Error(data.error || data.message || `Ralat ${res.status}`);
+
+    if (data.success === true && data.generated_code) {
+      $('codeVal').textContent = data.generated_code;
+      $('codeBox').style.display = 'block';
+      setMsg('msgCheck', data.message || 'Pembayaran disahkan. Kod akses berjaya dipadankan.', 'success');
+    } else {
+      setMsg('msgCheck', data.message || data.error || 'Pembayaran belum disahkan. Kod akses tidak dapat dipadankan.', 'error');
+    }
+  } catch (e) {
+    setMsg('msgCheck', e.message || 'Gagal menyemak kod akses.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Semak Kod Akses';
+  }
+};
+
+$('btnCopyCode').onclick = async () => {
+  try { await navigator.clipboard.writeText($('codeVal').textContent); setMsg('msgCheck','Kod akses disalin.','success'); }
+  catch { setMsg('msgCheck','Gagal menyalin secara automatik.'); }
+};
+</script>
+</body>
+</html>
