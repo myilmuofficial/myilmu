@@ -1600,72 +1600,18 @@ g('hx').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show)
 body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
 </style>
-<script>
-(()=>{
-  function addBayarButtons(){
-    const btnStyle = 'display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;background:var(--brand);color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-size:.88rem;white-space:nowrap';
 
-    // 1) Butang utama dalam kad hero
-    const hero = document.querySelector('.hero-panel, .hero, main');
-    if (hero && !document.getElementById('ctaBayar')) {
-      const box = document.createElement('div');
-      box.id = 'ctaBayar';
-      box.style.cssText = 'margin:14px 0 6px';
-      box.innerHTML = '<a href="bayar.html" style="display:block;text-align:center;background:var(--brand);color:#fff;font-weight:800;padding:14px 16px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px #0003">🔑 Beli Akses / Semak Kod Akses MyIlmu</a>';
-      hero.prepend(box);
-    }
-
-    // 2) Butang dalam header atas
-    const headerInner = document.querySelector('.site-header-inner, .site-header');
-    if (headerInner && !headerInner.querySelector('a[href="bayar.html"]')) {
-      const a = document.createElement('a');
-      a.href = 'bayar.html';
-      a.textContent = '🔑 Beli';
-      a.style.cssText = btnStyle + ';margin-left:6px;padding:8px 11px;font-size:.8rem';
-      headerInner.appendChild(a);
-    }
-
-    // 3) Butang ke-6 dalam menu bawah #bnav
-    const bnav = document.getElementById('bnav');
-    if (bnav && !bnav.querySelector('a[href="bayar.html"]')) {
-      const a = document.createElement('a');
-      a.href = 'bayar.html';
-      a.innerHTML = '<span>🔑</span><b>Beli</b>';
-      bnav.appendChild(a);
-      bnav.style.gridTemplateColumns = 'repeat(6,1fr)';
-    }
-
-    // 4) Butang terapung
-    if (!document.getElementById('floatBayar')) {
-      const f = document.createElement('a');
-      f.id = 'floatBayar';
-      f.href = 'bayar.html';
-      f.textContent = '🔑 Beli Akses';
-      f.style.cssText = 'position:fixed;right:14px;bottom:calc(138px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--brand);color:#fff;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0006;font-size:.82rem';
-      document.body.appendChild(f);
-    }
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', addBayarButtons);
-  } else {
-    addBayarButtons();
-  }
-  setTimeout(addBayarButtons, 500);
-})();
-</script>
 <script>
 (()=>{
   const SUPABASE_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
 
   function tambahButangBeli() {
-    const gate = document.getElementById('gate');
-    const gb = gate?.querySelector('.gb');
-    if (!gb || document.getElementById('btnBeliAksesGate')) return;
+    const gv0 = document.getElementById('gv0');
+    if (!gv0 || document.getElementById('btnBeliAksesGate')) return;
 
     const box = document.createElement('div');
-    box.style.cssText = 'margin:12px 0;display:grid;gap:8px';
+    box.style.cssText = 'margin:14px 0;display:grid;gap:8px';
     box.innerHTML = `
       <a href="bayar.html" id="btnBeliAksesGate"
          style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:800;padding:13px 16px;border-radius:12px;text-decoration:none">
@@ -1675,9 +1621,7 @@ body.focus-mode #bnav{display:none}
         Sudah bayar? Tekan butang di atas untuk jana/semak kod akses.
       </div>
     `;
-    const eyebrow = gb.querySelector('.eyebrow');
-    if (eyebrow && eyebrow.nextSibling) gb.insertBefore(box, eyebrow.nextSibling);
-    else gb.prepend(box);
+    gv0.parentNode.insertBefore(box, gv0.nextSibling);
   }
 
   function bukaKandungan() {
