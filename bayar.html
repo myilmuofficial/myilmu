@@ -273,5 +273,44 @@ $('btnCopyCode').onclick = async () => {
   catch { setMsg('msgCheck','Gagal menyalin secara automatik.'); }
 };
 </script>
-</body>
+<script>
+(()=>{
+  // Simpan bukti akses & tambah butang "Buka MyIlmu" apabila kod akses berjaya keluar
+  const codeVal = document.getElementById('codeVal');
+  const codeBox = document.getElementById('codeBox');
+  const emailInput = document.getElementById('checkEmail');
+  const refInput = document.getElementById('checkRef');
+
+  function simpanAkses() {
+    const code = (codeVal?.textContent || '').trim();
+    const email = (emailInput?.value || '').trim().toLowerCase();
+    const ref = (refInput?.value || '').trim();
+    if (!code || code === '—' || !email || !ref) return;
+    try {
+      localStorage.setItem('myilmu_access_email', email);
+      localStorage.setItem('myilmu_access_ref', ref);
+      localStorage.setItem('myilmu_access_code', code);
+    } catch(e){}
+  }
+
+  function tambahButangBuka() {
+    if (!codeBox || !codeBox.querySelector('.codeval')) return;
+    if (document.getElementById('btnBukaMyIlmu')) return;
+    const wrap = document.createElement('div');
+    wrap.className = 'btnrow';
+    wrap.style.marginTop = '10px';
+    wrap.innerHTML = `<a href="index.html" id="btnBukaMyIlmu" style="display:inline-block;background:#27c780;color:#062015;font-weight:800;padding:12px 16px;border-radius:10px;text-decoration:none">✅ Buka MyIlmu (Akses Sah)</a>`;
+    wrap.querySelector('a').addEventListener('click', simpanAkses);
+    codeBox.appendChild(wrap);
+  }
+
+  // Pantau bila kotak kod akses muncul / berubah
+  if (codeBox) {
+    new MutationObserver(() => {
+      const code = (codeVal?.textContent || '').trim();
+      if (code && code !== '—') { simpanAkses(); tambahButangBuka(); }
+    }).observe(codeBox, { attributes: true, childList: true, subtree: true, characterData: true });
+  }
+})();
+</script></body>
 </html>
