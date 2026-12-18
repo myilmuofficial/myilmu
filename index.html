@@ -1654,5 +1654,79 @@ body.focus-mode #bnav{display:none}
   setTimeout(addBayarButtons, 500);
 })();
 </script>
-</body>
+<script>
+(()=>{
+  const SUPABASE_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
+
+  function tambahButangBeli() {
+    const gate = document.getElementById('gate');
+    const gb = gate?.querySelector('.gb');
+    if (!gb || document.getElementById('btnBeliAksesGate')) return;
+
+    const box = document.createElement('div');
+    box.style.cssText = 'margin:12px 0;display:grid;gap:8px';
+    box.innerHTML = `
+      <a href="bayar.html" id="btnBeliAksesGate"
+         style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:800;padding:13px 16px;border-radius:12px;text-decoration:none">
+         🔑 Beli Akses / Semak Kod Akses
+      </a>
+      <div style="font-size:11px;color:var(--muted);text-align:center">
+        Sudah bayar? Tekan butang di atas untuk jana/semak kod akses.
+      </div>
+    `;
+    const eyebrow = gb.querySelector('.eyebrow');
+    if (eyebrow && eyebrow.nextSibling) gb.insertBefore(box, eyebrow.nextSibling);
+    else gb.prepend(box);
+  }
+
+  function bukaKandungan() {
+    const gate = document.getElementById('gate');
+    if (gate) {
+      gate.hidden = true;
+      gate.style.display = 'none';
+    }
+    document.getElementById('btnBeliAksesGate')?.remove();
+    document.body.classList.remove('locked','modal-open','has-gate','focus-mode','noscroll');
+    document.documentElement.classList.remove('locked','modal-open','has-gate');
+    document.body.style.overflow = 'auto';
+    document.documentElement.style.overflow = 'auto';
+  }
+
+  async function semakAkses() {
+    const email = localStorage.getItem('myilmu_access_email') || '';
+    const ref = localStorage.getItem('myilmu_access_ref') || '';
+    if (!email || !ref) return;
+
+    try {
+      const res = await fetch(`${SUPABASE_URL}/functions/v1/check-access`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': SUPABASE_ANON_KEY
+        },
+        body: JSON.stringify({ email, payment_ref: ref })
+      });
+      const data = await res.json().catch(()=>({}));
+      if (res.ok && data.success === true && data.generated_code) {
+        bukaKandungan();
+      }
+    } catch (e) {
+      // gagal senyap — gate kekal
+    }
+  }
+
+  function init() {
+    tambahButangBeli();
+    semakAkses();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+  setTimeout(init, 500);
+})();
+</script></body>
 </html>
