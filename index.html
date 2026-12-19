@@ -1620,57 +1620,62 @@ body.focus-mode #bnav{display:none}
     });
   }
 
-  function hideLegacyGateUI() {
-    const gb = document.querySelector('#gate .gb');
-    if (!gb) return;
-    [...gb.children].forEach(el => {
-      if (el.id !== 'newGate') el.style.setProperty('display', 'none', 'important');
+  function hideLegacyManualUI() {
+    // Kekalkan #gv0 (nota asal) dan .nota. Hanya sorok aliran manual lama.
+    ['gv1','gv2','g0','gc'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.setProperty('display', 'none', 'important');
     });
+    // Sorok butang/teks lama dalam .gb yang bukan #gv0 / #newGate / .eyebrow
+    const gb = document.querySelector('#gate .gb');
+    if (gb) {
+      [...gb.children].forEach(el => {
+        if (el.id === 'gv0' || el.id === 'newGate' || el.classList.contains('eyebrow')) return;
+        if (el.tagName === 'BUTTON' || el.tagName === 'P' || el.tagName === 'DIV') {
+          if (!el.querySelector('.nota') && el.id !== 'gv0') {
+            el.style.setProperty('display', 'none', 'important');
+          }
+        }
+      });
+    }
   }
 
   function renderNewGate() {
     const gb = document.querySelector('#gate .gb');
     if (!gb) return;
     hideWhatsApp();
-    hideLegacyGateUI();
+    hideLegacyManualUI();
+
+    // Pastikan #gv0 (nota asal) kekal kelihatan
+    const gv0 = document.getElementById('gv0');
+    if (gv0) {
+      gv0.hidden = false;
+      gv0.style.display = 'block';
+    }
+
     if (document.getElementById('newGate')) return;
 
     const wrap = document.createElement('div');
     wrap.id = 'newGate';
+    wrap.style.marginTop = '14px';
     wrap.innerHTML = `
-      <div style="padding:6px 2px 2px">
-        <div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold,#e9b85c);text-transform:uppercase">MYILMU · AKSES RASMI</div>
-        <h2 style="margin:8px 0 6px;font-size:22px;line-height:1.25">Buka Akses MyIlmu</h2>
-        <p style="margin:0 0 12px;color:var(--muted,#9db6a7);font-size:13.5px;line-height:1.55">
-          MyIlmu ialah platform pembelajaran bisnes praktikal: <b>Ebook, MyPlan, Makmal Simulasi &amp; MyHelper</b>.
-        </p>
+      <div style="display:grid;gap:8px;margin:12px 0 14px;font-size:12.5px;color:var(--muted,#9db6a7)">
+        <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
+        <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
+        <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses anda.</div>
+      </div>
 
-        <div style="padding:12px 14px;border:1px solid var(--line,#254536);background:var(--brand-soft,#123d2a);border-radius:14px;margin:12px 0;font-size:13px;line-height:1.55">
-          <b>Sila baca sebelum membeli:</b><br>
-          • Bayaran sekali, akses kekal.<br>
-          • Semua pembayaran melalui saluran rasmi <b>DuitNow QR / TNG rasmi</b> di halaman pembayaran.<br>
-          • <b>Tiada pembayaran sah dalam sistem, tiada kod akses.</b><br>
-          • Kod akses dijana automatik selepas pembayaran disahkan.
-        </div>
+      <label id="gateReadAckWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;line-height:1.45;cursor:pointer">
+        <input type="checkbox" id="gateReadAck" style="width:auto;min-height:auto;margin-top:3px;flex:none">
+        <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
+      </label>
 
-        <div style="display:grid;gap:8px;margin:14px 0 16px;font-size:12.5px;color:var(--muted,#9db6a7)">
-          <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
-          <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
-          <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses anda.</div>
-        </div>
-
-        <label id="gateReadAckWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;line-height:1.45;cursor:pointer">
-          <input type="checkbox" id="gateReadAck" style="width:auto;min-height:auto;margin-top:3px;flex:none">
-          <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
-        </label>
-
-        <a href="${getBayarUrl()}" id="btnBeliAksesGate" aria-disabled="true"
-           style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px 16px;border-radius:14px;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25);pointer-events:none;opacity:.45;transition:opacity .15s">
-          🔑 Beli Akses / Semak Kod Akses
-        </a>
-        <div style="font-size:11.5px;color:var(--muted,#9db6a7);text-align:center;margin-top:10px">
-          Sudah ada kod akses? Semak di halaman pembayaran.
-        </div>
+      <a href="${getBayarUrl()}" id="btnBeliAksesGate" aria-disabled="true"
+         style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px 16px;border-radius:14px;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25);pointer-events:none;opacity:.45;transition:opacity .15s">
+        🔑 Beli Akses / Semak Kod Akses
+      </a>
+      <div style="font-size:11.5px;color:var(--muted,#9db6a7);text-align:center;margin-top:10px">
+        Sudah ada kod akses? Semak di halaman pembayaran.
       </div>
     `;
     gb.appendChild(wrap);
@@ -1720,10 +1725,7 @@ body.focus-mode #bnav{display:none}
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/check-access`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'apikey': SUPABASE_ANON_KEY
-        },
+        headers: { 'Content-Type': 'application/json', 'apikey': SUPABASE_ANON_KEY },
         body: JSON.stringify({ email, payment_ref: ref })
       });
       const data = await res.json().catch(() => ({}));
@@ -1754,6 +1756,7 @@ body.focus-mode #bnav{display:none}
     if (e.key === 'myilmu_access_ref' || e.key === 'myilmu_access_email') semakAkses();
   });
 })();
-</script></body>
+</script>
+</body>
 </html>
 
