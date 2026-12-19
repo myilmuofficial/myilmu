@@ -1602,26 +1602,75 @@ body.focus-mode #bnav{display:none}
 </style>
 
 <script>
-(()=>{
+(() => {
   const SUPABASE_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
 
-  function tambahButangBeli() {
-    const gv0 = document.getElementById('gv0');
-    if (!gv0 || document.getElementById('btnBeliAksesGate')) return;
+  // Buang kunci lama supaya tiada bypass manual
+  ['mi_access','mi-access','myilmu-access','mi_access_valid','mi-access-ok'].forEach(k => {
+    try { localStorage.removeItem(k); } catch(e){}
+  });
 
-    const box = document.createElement('div');
-    box.style.cssText = 'margin:14px 0;display:grid;gap:8px';
-    box.innerHTML = `
-      <a href="bayar.html" id="btnBeliAksesGate"
-         style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:800;padding:13px 16px;border-radius:12px;text-decoration:none">
-         🔑 Beli Akses / Semak Kod Akses
-      </a>
-      <div style="font-size:11px;color:var(--muted);text-align:center">
-        Sudah bayar? Tekan butang di atas untuk jana/semak kod akses.
+  function getBayarUrl() {
+    const ref = new URLSearchParams(location.search).get('ref') || '';
+    return 'bayar.html' + (ref ? ('?ref=' + encodeURIComponent(ref)) : '');
+  }
+
+  function hideWhatsApp() {
+    document.querySelectorAll('#wa, .wa, a[href*="wa.me"], a[href*="whatsapp"]').forEach(el => {
+      el.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  function hideLegacyGateUI() {
+    const gb = document.querySelector('#gate .gb');
+    if (!gb) return;
+    [...gb.children].forEach(el => {
+      if (el.id !== 'newGate') el.style.setProperty('display', 'none', 'important');
+    });
+  }
+
+  function renderNewGate() {
+    const gb = document.querySelector('#gate .gb');
+    if (!gb) return;
+    hideWhatsApp();
+    hideLegacyGateUI();
+    if (document.getElementById('newGate')) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'newGate';
+    wrap.innerHTML = `
+      <div style="padding:6px 2px 2px">
+        <div style="font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--gold,#e9b85c);text-transform:uppercase">MYILMU · AKSES RASMI</div>
+        <h2 style="margin:8px 0 6px;font-size:22px;line-height:1.25">Buka Akses MyIlmu</h2>
+        <p style="margin:0 0 12px;color:var(--muted,#9db6a7);font-size:13.5px;line-height:1.55">
+          MyIlmu ialah platform pembelajaran bisnes praktikal: <b>Ebook, MyPlan, Makmal Simulasi &amp; MyHelper</b>.
+        </p>
+
+        <div style="padding:12px 14px;border:1px solid var(--line,#254536);background:var(--brand-soft,#123d2a);border-radius:14px;margin:12px 0;font-size:13px;line-height:1.55">
+          <b>Sila baca sebelum membeli:</b><br>
+          • Bayaran sekali, akses kekal.<br>
+          • Semua pembayaran melalui saluran rasmi <b>DuitNow QR / TNG rasmi</b> di halaman pembayaran.<br>
+          • <b>Tiada pembayaran sah dalam sistem, tiada kod akses.</b><br>
+          • Kod akses dijana automatik selepas pembayaran disahkan.
+        </div>
+
+        <div style="display:grid;gap:8px;margin:14px 0 16px;font-size:12.5px;color:var(--muted,#9db6a7)">
+          <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
+          <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
+          <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses anda.</div>
+        </div>
+
+        <a href="${getBayarUrl()}" id="btnBeliAksesGate"
+           style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px 16px;border-radius:14px;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25)">
+          🔑 Beli Akses / Semak Kod Akses
+        </a>
+        <div style="font-size:11.5px;color:var(--muted,#9db6a7);text-align:center;margin-top:10px">
+          Sudah ada kod akses? Semak di halaman pembayaran.
+        </div>
       </div>
     `;
-    gv0.parentNode.insertBefore(box, gv0.nextSibling);
+    gb.appendChild(wrap);
   }
 
   function bukaKandungan() {
@@ -1629,6 +1678,7 @@ body.focus-mode #bnav{display:none}
     if (gate) {
       gate.hidden = true;
       gate.style.display = 'none';
+      gate.classList.add('hidden');
     }
     document.getElementById('btnBeliAksesGate')?.remove();
     document.body.classList.remove('locked','modal-open','has-gate','focus-mode','noscroll');
@@ -1638,9 +1688,16 @@ body.focus-mode #bnav{display:none}
   }
 
   async function semakAkses() {
-    const email = localStorage.getItem('myilmu_access_email') || '';
-    const ref = localStorage.getItem('myilmu_access_ref') || '';
-    if (!email || !ref) return;
+    let email = '', ref = '';
+    try {
+      email = localStorage.getItem('myilmu_access_email') || '';
+      ref = localStorage.getItem('myilmu_access_ref') || '';
+    } catch(e){}
+    if (!email || !ref) {
+      const gate = document.getElementById('gate');
+      if (gate) { gate.hidden = false; gate.style.display = 'block'; }
+      return false;
+    }
 
     try {
       const res = await fetch(`${SUPABASE_URL}/functions/v1/check-access`, {
@@ -1651,17 +1708,20 @@ body.focus-mode #bnav{display:none}
         },
         body: JSON.stringify({ email, payment_ref: ref })
       });
-      const data = await res.json().catch(()=>({}));
+      const data = await res.json().catch(() => ({}));
       if (res.ok && data.success === true && data.generated_code) {
         bukaKandungan();
+        return true;
       }
-    } catch (e) {
-      // gagal senyap — gate kekal
-    }
+    } catch (e) {}
+
+    const gate = document.getElementById('gate');
+    if (gate) { gate.hidden = false; gate.style.display = 'block'; }
+    return false;
   }
 
   function init() {
-    tambahButangBeli();
+    renderNewGate();
     semakAkses();
   }
 
@@ -1670,7 +1730,11 @@ body.focus-mode #bnav{display:none}
   } else {
     init();
   }
-  setTimeout(init, 500);
+  setTimeout(init, 600);
+  window.addEventListener('pageshow', () => { renderNewGate(); semakAkses(); });
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'myilmu_access_ref' || e.key === 'myilmu_access_email') semakAkses();
+  });
 })();
 </script></body>
 </html>
