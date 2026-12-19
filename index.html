@@ -1757,6 +1757,16 @@ body.focus-mode #bnav{display:none}
   });
 })();
 </script>
+<script>
+(() => {
+  const st = document.createElement('style');
+  st.textContent = `
+    #gate button { display: none !important; }
+    #gate a:not(#btnBeliAksesGate) { display: none !important; }
+  `;
+  document.head.appendChild(st);
+})();
+</script>
 </body>
 </html>
 
