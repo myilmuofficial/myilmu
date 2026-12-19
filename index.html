@@ -1599,14 +1599,12 @@ g('hx').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show)
 #gtt:focus{outline:none}
 body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
-</style>
-
-<script>
+</style> 
+  <script>
 (() => {
   const SUPABASE_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
   const SUPABASE_ANON_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
 
-  // Buang kunci lama supaya tiada bypass manual
   ['mi_access','mi-access','myilmu-access','mi_access_valid','mi-access-ok'].forEach(k => {
     try { localStorage.removeItem(k); } catch(e){}
   });
@@ -1661,8 +1659,13 @@ body.focus-mode #bnav{display:none}
           <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses anda.</div>
         </div>
 
-        <a href="${getBayarUrl()}" id="btnBeliAksesGate"
-           style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px 16px;border-radius:14px;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25)">
+        <label id="gateReadAckWrap" style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;line-height:1.45;cursor:pointer">
+          <input type="checkbox" id="gateReadAck" style="width:auto;min-height:auto;margin-top:3px;flex:none">
+          <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
+        </label>
+
+        <a href="${getBayarUrl()}" id="btnBeliAksesGate" aria-disabled="true"
+           style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px 16px;border-radius:14px;text-decoration:none;font-size:15px;box-shadow:0 10px 24px rgba(0,0,0,.25);pointer-events:none;opacity:.45;transition:opacity .15s">
           🔑 Beli Akses / Semak Kod Akses
         </a>
         <div style="font-size:11.5px;color:var(--muted,#9db6a7);text-align:center;margin-top:10px">
@@ -1671,6 +1674,20 @@ body.focus-mode #bnav{display:none}
       </div>
     `;
     gb.appendChild(wrap);
+
+    const ack = document.getElementById('gateReadAck');
+    const btn = document.getElementById('btnBeliAksesGate');
+    const sync = () => {
+      const ok = !!ack.checked;
+      btn.style.pointerEvents = ok ? 'auto' : 'none';
+      btn.style.opacity = ok ? '1' : '.45';
+      btn.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    };
+    sync();
+    ack.addEventListener('change', sync);
+    btn.addEventListener('click', (e) => {
+      if (!ack.checked) e.preventDefault();
+    });
   }
 
   function bukaKandungan() {
@@ -1681,6 +1698,7 @@ body.focus-mode #bnav{display:none}
       gate.classList.add('hidden');
     }
     document.getElementById('btnBeliAksesGate')?.remove();
+    document.getElementById('newGate')?.remove();
     document.body.classList.remove('locked','modal-open','has-gate','focus-mode','noscroll');
     document.documentElement.classList.remove('locked','modal-open','has-gate');
     document.body.style.overflow = 'auto';
@@ -1738,3 +1756,4 @@ body.focus-mode #bnav{display:none}
 })();
 </script></body>
 </html>
+
