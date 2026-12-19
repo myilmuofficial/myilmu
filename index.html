@@ -1602,21 +1602,15 @@ body.focus-mode #bnav{display:none}
 </style> 
 <script>
 (() => {
-  const URL_SB = 'https://bqfqhdgikxupbrncpdev.supabase.co';
-  const KEY_SB = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
+  const SB_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
+  const SB_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
 
   ['mi_access','mi-access','myilmu-access','mi_access_valid','mi-access-ok'].forEach(k => {
     try { localStorage.removeItem(k); } catch(e){}
   });
 
   const css = document.createElement('style');
-  css.textContent = `
-    #gate #gv1, #gate #gv2, #gate #g0, #gate #gc,
-    #gate #auBtn, #gate .wa, #wa, a[href*="wa.me"], a[href*="whatsapp"] { display:none !important; }
-    #gate button:not(#btnBeliAksesGate),
-    #gate a:not(#btnBeliAksesGate) { display:none !important; }
-    #gate #gv0 { display:block !important; }
-  `;
+  css.textContent = `#wa, .wa, a[href*="wa.me"], a[href*="whatsapp"] { display:none !important; }`;
   document.head.appendChild(css);
 
   function bayarUrl() {
@@ -1624,35 +1618,33 @@ body.focus-mode #bnav{display:none}
     return 'bayar.html' + (ref ? '?ref=' + encodeURIComponent(ref) : '');
   }
 
-  function pasangGate() {
+  function buildGate() {
     const gb = document.querySelector('#gate .gb');
     if (!gb) return;
-    const gv0 = document.getElementById('gv0');
-    if (gv0) gv0.hidden = false;
-
     if (document.getElementById('newGateUi')) return;
 
-    const ui = document.createElement('div');
-    ui.id = 'newGateUi';
-    ui.style.marginTop = '14px';
-    ui.innerHTML = `
-      <div style="display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;color:var(--muted,#9db6a7)">
-        <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
-        <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
-        <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses.</div>
+    const orig = document.getElementById('gv0');
+    const noteHTML = orig ? orig.innerHTML : '<p>Sila baca sebelum membuat bayaran.</p>';
+
+    gb.innerHTML = `
+      <div class="eyebrow">MYILMU · AKSES RASMI</div>
+      <div id="gv0">${noteHTML}</div>
+      <div id="newGateUi" style="margin-top:14px">
+        <div style="display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;color:var(--muted,#9db6a7)">
+          <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
+          <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
+          <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses.</div>
+        </div>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;cursor:pointer">
+          <input type="checkbox" id="gateAck" style="width:auto;min-height:auto;margin-top:3px">
+          <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
+        </label>
+        <a href="${bayarUrl()}" id="btnBeliAksesGate"
+           style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px;border-radius:14px;text-decoration:none;font-size:15px;pointer-events:none;opacity:.45">
+          🔑 Beli Akses / Semak Kod Akses
+        </a>
       </div>
-
-      <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;cursor:pointer">
-        <input type="checkbox" id="gateAck" style="width:auto;min-height:auto;margin-top:3px">
-        <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
-      </label>
-
-      <a href="${bayarUrl()}" id="btnBeliAksesGate"
-         style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px;border-radius:14px;text-decoration:none;font-size:15px;pointer-events:none;opacity:.45">
-        🔑 Beli Akses / Semak Kod Akses
-      </a>
     `;
-    gb.appendChild(ui);
 
     const ack = document.getElementById('gateAck');
     const btn = document.getElementById('btnBeliAksesGate');
@@ -1660,6 +1652,7 @@ body.focus-mode #bnav{display:none}
       btn.style.pointerEvents = ack.checked ? 'auto' : 'none';
       btn.style.opacity = ack.checked ? '1' : '.45';
     };
+    sync();
     ack.addEventListener('change', sync);
     btn.addEventListener('click', e => { if (!ack.checked) e.preventDefault(); });
   }
@@ -1677,9 +1670,9 @@ body.focus-mode #bnav{display:none}
     const ref = localStorage.getItem('myilmu_access_ref') || '';
     if (!email || !ref) return;
     try {
-      const r = await fetch(`${URL_SB}/functions/v1/check-access`, {
+      const r = await fetch(`${SB_URL}/functions/v1/check-access`, {
         method: 'POST',
-        headers: {'Content-Type':'application/json','apikey':KEY_SB},
+        headers: {'Content-Type':'application/json','apikey':SB_KEY},
         body: JSON.stringify({ email, payment_ref: ref })
       });
       const d = await r.json();
@@ -1687,11 +1680,10 @@ body.focus-mode #bnav{display:none}
     } catch(e){}
   }
 
-  function init() { pasangGate(); semak(); }
+  function init() { buildGate(); semak(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
   setTimeout(init, 600);
-  window.addEventListener('pageshow', init);
 })();
 </script>
 </body>
