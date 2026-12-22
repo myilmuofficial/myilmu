@@ -8,11 +8,10 @@ window.MYILMU={
 harga:29,
 promo:true,
 hargaPromo:10,
-tamat:'2027-01-01',
-tajuk:'Harga pengenalan',
-tng:'160652284023'
+tamat:'',
+tajuk:'Harga pengenalan'
 };
-/* promo:true = hidupkan promosi. tamat = tarikh akhir (2027-01-01), kosongkan '' jika tiada tarikh. */
+/* promo:true = hidupkan promosi. tamat = tarikh akhir (TTTT-BB-HH), kosongkan '' jika tiada tarikh. */
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="MyIlmu"><meta name="theme-color" content="#147a4b">
@@ -126,11 +125,8 @@ body.focus-mode .utility-dock:hover{opacity:1}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Selamat datang ke MyIlmu</h2><div class="gtabs"><button type="button" id="gt0" class="on">1. Nota</button><button type="button" id="gt1">2. Bayar</button><button type="button" id="gt2">3. Kod</button></div>
-<div id="gv0"><p>Sila baca sebelum membuat bayaran.</p><div class="nota" tabindex="0"><h3>1. Pengenalan</h3><p>MyIlmu ialah platform pembelajaran perniagaan dalam bentuk ringkasan, simulasi dan latihan supaya lebih menarik dan mudah difahami.</p><h3>2. Tujuan MyIlmu</h3><p>Memudahkan peniaga baru bermula dan mengenali dunia perniagaan: cara ia berjalan, risiko, tanggungjawab, disiplin dan ilmu yang perlu ada sebelum bisnes berkembang.</p><h3>3. Penerbit</h3><p>MyIlmu dihasilkan oleh seorang individu, bukan syarikat.</p><h3>4. Tanggungjawab pengguna</h3><p>MyIlmu tidak menjamin keuntungan atau kejayaan, dan tidak membantu keusahawanan anda 100%. Simulasi dan kiraan hanyalah panduan. Keputusan perniagaan ialah tanggungjawab anda.</p><h3>5. Bukan pengganti</h3><p>MyIlmu bukan pengganti buku teks, kelas atau ilmu di media sosial.</p><h3>6. Dalam perkembangan</h3><p>MyIlmu masih dibangunkan dan mungkin ada kekurangan. Kami sentiasa berusaha memberikan yang terbaik.</p><h3>7. Larangan jual semula</h3><p>Akses dan kandungan untuk pembelajaran anda sahaja, dilarang dijual semula atau diedarkan.</p><p><b>Terima kasih</b> kerana mempercayai dan menggunakan MyIlmu.</p></div><label><input type="checkbox" id="gok"><span>Saya telah membaca, faham dan bersetuju dengan nota di atas.</span></label><button type="button" id="ggo" disabled>Teruskan</button></div>
-<div id="gv1" hidden><p>Bayar sekali sahaja (<b id="gpr"></b>), guna selagi platform MyIlmu beroperasi.</p><div id="gpm" class="nt" hidden></div><div class="nt"><b>TNG eWallet:</b> <span id="gac">160652284023</span> <button type="button" id="gcp" class="gs">Salin</button></div><ol class="gst"><li>Bayar ke nombor TNG eWallet di atas.</li><li>Tekan butang di bawah dan hantar resit melalui WhatsApp.</li><li>Tunggu kod daripada kami, kemudian tekan <b>"Saya dah ada kod"</b>.</li></ol><a id="gwa" class="ga" href="#" target="_blank" rel="noopener">Hantar resit di WhatsApp</a><button type="button" id="gnx" class="g2">Saya dah ada kod →</button></div>
-<div id="gv2" hidden><p>Masukkan nombor telefon yang anda beri semasa bayar, bersama kod yang kami hantar.</p><label class="gl">Nombor telefon<input id="gph" type="tel" inputmode="tel" placeholder="cth: 0123456789"></label><label class="gl">Kod akses<input id="gcd" placeholder="MI-XXXXXXXX" autocapitalize="characters"></label><div id="gerr" class="ge" hidden></div><button id="gbn">Buka akses</button><button type="button" id="gbk" class="g2">← Belum bayar? Lihat cara bayar</button></div>
-<button type="button" id="gpv" class="g2">Cuba dahulu</button><p class="gsm">Tak boleh masuk? Buka laman ini terus dalam Chrome (bukan dari dalam WhatsApp atau aplikasi lain).</p><p class="gsm">Dilarang menjual semula atau mengedarkan. Soalan: <b>010-774 7246</b></p></div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Selamat datang ke MyIlmu</h2><div id="gv0"><p>Sila baca sebelum membuat bayaran.</p><div class="nota" tabindex="0"><h3>1. Pengenalan</h3><p>MyIlmu ialah platform pembelajaran perniagaan dalam bentuk ringkasan, simulasi dan latihan supaya lebih menarik dan mudah difahami.</p><h3>2. Tujuan MyIlmu</h3><p>Memudahkan peniaga baru bermula dan mengenali dunia perniagaan: cara ia berjalan, risiko, tanggungjawab, disiplin dan ilmu yang perlu ada sebelum bisnes berkembang.</p><h3>3. Penerbit</h3><p>MyIlmu dihasilkan oleh seorang individu, bukan syarikat.</p><h3>4. Tanggungjawab pengguna</h3><p>MyIlmu tidak menjamin keuntungan atau kejayaan, dan tidak membantu keusahawanan anda 100%. Simulasi dan kiraan hanyalah panduan. Keputusan perniagaan ialah tanggungjawab anda.</p><h3>5. Bukan pengganti</h3><p>MyIlmu bukan pengganti buku teks, kelas atau ilmu di media sosial.</p><h3>6. Dalam perkembangan</h3><p>MyIlmu masih dibangunkan dan mungkin ada kekurangan. Kami sentiasa berusaha memberikan yang terbaik.</p><h3>7. Larangan jual semula</h3><p>Akses dan kandungan untuk pembelajaran anda sahaja, dilarang dijual semula atau diedarkan.</p><p><b>Terima kasih</b> kerana mempercayai dan menggunakan MyIlmu.</p></div><label><input type="checkbox" id="gateAck" autocomplete="off"><span>Saya sudah baca dan faham</span></label><button type="button" id="btnBeliAksesGate" class="g2" disabled>🔑 Beli Akses / Semak Kod Akses</button><p class="gsm" id="gateMsg" role="status" hidden></p></div>
+<p class="gsm">Tak boleh masuk? Buka laman ini terus dalam Chrome (bukan dari dalam WhatsApp atau aplikasi lain).</p><p class="gsm">Dilarang menjual semula atau mengedarkan. Soalan: <b>010-774 7246</b></p></div></div>
 <div id="sr" hidden><div class="gb sr"><input id="si" type="search" placeholder="Cari alat atau halaman..." aria-label="Cari"><div id="sl" style="margin-top:10px"></div></div></div>
 <header class="site-header"><div class="site-header-inner">
 <a class="brand" href="#utama">My<span>Ilmu</span></a>
@@ -814,6 +810,75 @@ canvas{width:100%;height:160px;display:block;margin:8px 0 12px}
 <div id="panels"></div>
 <div class="notice"><strong>Nota:</strong> Simulasi ini untuk belajar. Model sebenar lebih rumit, jadi ujilah dalam skala kecil dahulu. Pilihan slider disimpan pada peranti ini sahaja.</div>
 </main></template>
+<script id="gatejs">
+/* ===== Gate akses (satu-satunya kod gate) ===== */
+(()=>{
+const G=i=>document.getElementById(i),gate=G('gate'),ack=G('gateAck'),btn=G('btnBeliAksesGate'),msg=G('gateMsg');
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:''},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat);
+window.MI_PRICE={on:ON,price:'RM'+(ON?C.hargaPromo:C.harga),full:'RM'+C.harga,tajuk:C.tajuk||'',tamat:C.tamat||''};
+
+/* Kod rujukan ejen */
+const ref=new URLSearchParams(location.search).get('ref');
+try{if(ref)sessionStorage.setItem('myilmu-ref',ref)}catch(e){}
+const payUrl=()=>{let r=ref;try{r=r||sessionStorage.getItem('myilmu-ref')}catch(e){}return 'bayar.html'+(r?'?ref='+encodeURIComponent(r):'')};
+
+/* Pelanggan lama (kod manual yang sudah disimpan di peranti) kekal boleh masuk */
+const lama=()=>{const x=LS.get('myilmu-akses');if(!x)return false;const p=x.split('|'),s=p[0]+'|MyIlmu-Rahsia-2026';let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return p[1]==='MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)};
+const creds=()=>{const email=LS.get('myilmu_access_email'),payment_ref=LS.get('myilmu_access_ref');return email&&payment_ref?{email,payment_ref}:null};
+const tanda=c=>c.email+'|'+c.payment_ref;
+let ok=false;
+window.paid=()=>ok;
+
+const INERT='#app,.site-header,.site-footer,#bnav,#mnav,#fab,.utility-dock,#upd,#floatBayar';
+function paint(){
+  gate.hidden=ok;document.body.classList.toggle('gated',!ok);
+  document.querySelectorAll(INERT).forEach(e=>{e.inert=!ok});
+  document.querySelectorAll('#ctaBayar,#floatBayar,#bnav a[href^="bayar.html"],.site-header a[href^="bayar.html"]').forEach(e=>{e.style.display=ok?'none':(e.id==='ctaBayar'?'block':'')});
+  const b=G('bnav');if(b&&b.querySelector('a[href^="bayar.html"]'))b.style.gridTemplateColumns='repeat('+(ok?5:6)+',1fr)';
+}
+function setOk(v){const t=ok!==v;ok=v;paint();if(t&&typeof window.route==='function')try{window.route()}catch(e){}}
+window.lockGate=()=>{if(ok)return false;paint();return true};
+
+/* URL & kunci anon dibaca daripada bayar.html (laman sama), jadi tetapan Supabase tidak diubah */
+async function config(){
+  const t=await (await fetch('bayar.html',{cache:'no-cache'})).text();
+  const url=(t.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i)||[])[0];
+  const key=(t.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]+/g)||[]).find(k=>{if(k.startsWith('sb_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}});
+  if(!url||!key)throw new Error('Tetapan Supabase tidak ditemui dalam bayar.html');
+  return{url,key};
+}
+const say=t=>{msg.textContent=t;msg.hidden=!t};
+let busy=false;
+async function semak(){
+  if(lama()){setOk(true);return}
+  const c=creds();
+  if(!c){setOk(false);return}
+  if(LS.get('myilmu-sah')===tanda(c))setOk(true); /* buka segera, termasuk luar talian */
+  else say('Menyemak akses…');
+  if(busy)return;busy=true;
+  try{
+    const{url,key}=await config();
+    const r=await fetch(url+'/functions/v1/check-access',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(c)});
+    const d=await r.json();
+    if(r.ok&&d.success===true&&d.generated_code){LS.set('myilmu-sah',tanda(c));say('');setOk(true)}
+    else if([200,400,403,404].includes(r.status)&&d.success===false){LS.del('myilmu-sah');say('Akses belum disahkan. Tekan butang di atas untuk semak.');setOk(false)}
+    else say('Semakan akses gagal. Cuba semula sebentar lagi.');
+  }catch(e){console.warn('check-access:',e);say('Tidak dapat menyemak akses. Periksa internet, kemudian muat semula.')}
+  finally{busy=false}
+}
+
+ack.checked=false;btn.disabled=true;
+ack.addEventListener('change',()=>{btn.disabled=!ack.checked});
+btn.addEventListener('click',()=>{if(ack.checked)location.href=payUrl()});
+/* Semua pautan bayar.html membawa ?ref= */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="bayar.html"]');if(a)a.href=payUrl()},true);
+addEventListener('pageshow',e=>{ack.checked=false;btn.disabled=true;if(e.persisted)semak()});
+addEventListener('storage',e=>{if(/^myilmu[_-]/.test(e.key||''))semak()});
+addEventListener('load',()=>{paint();setTimeout(paint,600)});
+paint();semak();
+})();
+</script>
 <script>
 const WA="60107747246";const H={};
 function mount(n,fn){
@@ -1328,7 +1393,7 @@ function route(){
 }
 const TP=['Kira kos seunit dahulu, baru tetapkan harga.','Rekod jualan walaupun kecil: data hari ini jadi keputusan esok.','Pelanggan lama ialah pasaran termurah. Hubungi mereka semula.','Satu kandungan, satu mesej, satu ajakan bertindak.','Jangan beri diskaun besar tanpa kira berapa jualan tambahan yang diperlukan.','Asingkan wang bisnes dan wang peribadi.','Balas pertanyaan pelanggan dalam sejam jika boleh.','Uji satu perubahan kecil pada satu masa supaya tahu apa yang berkesan.','Untung atas kertas belum tentu ada tunai. Semak aliran tunai setiap minggu.','Tanya 5 pelanggan: apa yang mereka suka dan apa yang menyusahkan?','Jual sebelum buat banyak: terima tempahan awal untuk menguji minat.','Tetapkan satu sasaran mingguan yang boleh diukur.'];
 const MI_ICO={layers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg>',calc:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>',medal:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg>',info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'};
-function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.getElementById('dash');if(!c){c=document.createElement('section');c.id='dash';c.className='section';m.insertBefore(c,r.getElementById('mula'));c.addEventListener('click',e=>{const b=e.target.closest('[data-act="gate"]');if(b&&typeof openG==='function')openG()})}
+function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.getElementById('dash');if(!c){c=document.createElement('section');c.id='dash';c.className='section';m.insertBefore(c,r.getElementById('mula'));c.addEventListener('click',e=>{const b=e.target.closest('[data-act="gate"]');if(b&&window.lockGate)window.lockGate()})}
  const E=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
  const t=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');let s={};try{s=JSON.parse(localStorage.getItem('myilmu-streak')||'{}')}catch(e){}
  if(s.d!==t){s={d:t,n:s.d===y?(s.n||0)+1:1};try{localStorage.setItem('myilmu-streak',JSON.stringify(s))}catch(e){}}
@@ -1347,7 +1412,7 @@ function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.get
  c.innerHTML=h}
 window.addEventListener('hashchange',()=>{window.__pg=null;route()});route();
 document.addEventListener('click',e=>{const a=(e.composedPath?e.composedPath():[]).find(x=>x&&x.tagName==='A'&&(x.getAttribute('href')||'').charAt(0)==='#'&&(x.getAttribute('href')||'').length>1);if(!a||a.getAttribute('href')==='#helper')return;e.preventDefault();const n=a.getAttribute('href').slice(1);if(!H[n])return;window.__pg=n;try{location.hash=n}catch(x){}route()});
-const wb=document.createElement('a');wb.className='wa';wb.href='https://wa.me/'+WA;wb.target='_blank';wb.rel='noopener';wb.textContent='WhatsApp';wb.setAttribute('aria-label','Hubungi melalui WhatsApp');document.body.append(wb);
+
 const L={nav:['Home','MyAccount','MyPlan','Ebook Hub','Simulation Lab','Tools','Challenge','Learn','About'],foot:'MyIlmu · Business learning hub · ',eyebrow:'Learn. Plan & Grow.',h1:'Business knowledge that is easier to understand.',lead:'MyIlmu is a practical learning platform to understand business basics, calculate costs, plan profit, market products and manage a business better.'};
 let BM=null;const lb=document.createElement('button');lb.className='theme-toggle';lb.setAttribute('aria-label','Tukar bahasa / Switch language');
 function setLang(l){const nv=[...document.querySelectorAll('.site-nav a')],r=H.utama.shadowRoot,h1=r.querySelector('.hero h1'),ld=r.querySelector('.hero .lead'),ey=r.querySelector('.hero .eyebrow'),ft=document.querySelector('.site-footer');
@@ -1357,30 +1422,6 @@ function setLang(l){const nv=[...document.querySelectorAll('.site-nav a')],r=H.u
 lb.onclick=()=>setLang(lb.dataset.l==='en'?'ms':'en');lb.dataset.l='ms';lb.textContent='EN';document.querySelector('.site-nav').append(lb);
 try{if(localStorage.getItem('myilmu-lang')==='en')setLang('en')}catch(e){}
 
-function mk(p){p=String(p).replace(/\D/g,'');if(p.startsWith('60'))p='0'+p.slice(2);const s=p+'|'+SECRET;let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return{p:p,c:'MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)}}
-const SECRET='MyIlmu-Rahsia-2026',C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:'',tng:'160652284023'},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat),PRICE='RM'+(ON?C.hargaPromo:C.harga),gt=document.getElementById('gate'),G=i=>document.getElementById(i);
-window.MI_PRICE={on:ON,price:PRICE,full:'RM'+C.harga,tajuk:C.tajuk||'',tamat:C.tamat||''};
-const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){}};
-G('gpr').innerHTML=ON?'<s style="opacity:.6">RM'+C.harga+'</s> <span style="color:var(--brand)">'+PRICE+'</span>':PRICE;G('gac').textContent=C.tng;if(ON){const m=G('gpm');m.hidden=false;const t=C.tamat?C.tamat.split('-').reverse().join('/'):'';m.textContent='🔥 '+(C.tajuk||'Promosi')+(t?' Tamat '+t:'')}
-function paid(){if(window.__ok)return true;const x=LS('myilmu-akses');if(!x)return false;const p=x.split('|');return mk(p[0]).c===p[1]}
-const GINERT='#app,.site-header,.site-footer,#bnav,#mnav,.wa,#fab,.utility-dock,#upd';
-function gInert(v){document.querySelectorAll(GINERT).forEach(e=>{e.inert=v})}
-function openG(){cubaBtn();gt.hidden=false;document.body.classList.add('gated');gInert(true);const h=document.getElementById('gtt');if(h){h.tabIndex=-1;try{h.focus({preventScroll:true})}catch(e){}}}
-function closeG(){gt.hidden=true;document.body.classList.remove('gated');gInert(false)}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!gt.hidden&&CB&&!paid())closeG()});
-const MAKS=2,guna=()=>Math.min(MAKS,parseInt(LS('myilmu-cuba'),10)||0);let CB=false;try{CB=sessionStorage.getItem('myilmu-sesi')==='1'}catch(e){}
-function cubaBtn(){const b=G('gpv'),n=MAKS-guna();b.disabled=!CB&&n<1;b.textContent=CB?'Kembali ke percubaan':n>0?'Cuba dahulu (baki '+n+' kali)':'Percubaan sudah habis'}
-window.lockGate=()=>{if(paid())return false;if(CB){openG();return true}return false};
-function pvBtn(){if(paid()||!CB||document.getElementById('pvb'))return;const b=document.createElement('button');b.id='pvb';b.className='theme-toggle pvb';b.setAttribute('aria-label','Buka akses penuh');b.title='Buka akses penuh';b.innerHTML='<span aria-hidden="true">🔓</span><span class="pvt"> Buka akses penuh</span>';b.onclick=openG;const n=document.querySelector('.site-nav');n&&n.appendChild(b)}
-if(paid())closeG();else if(CB){closeG();pvBtn()}else openG();route();
-G('gcp').onclick=async()=>{try{await navigator.clipboard.writeText(C.tng);G('gcp').textContent='Disalin ✓'}catch(e){G('gcp').textContent='Tak dapat salin'}};
-const vw=n=>{if(n===1&&!G('gok').checked)n=0;[0,1,2].forEach(i=>{G('gv'+i).hidden=n!==i;G('gt'+i).classList.toggle('on',n===i)})};
-G('gok').checked=LS('myilmu-setuju')==='1';G('ggo').disabled=!G('gok').checked;
-G('gok').onchange=()=>{G('ggo').disabled=!G('gok').checked;LS('myilmu-setuju',G('gok').checked?'1':'0')};
-G('gt0').onclick=()=>vw(0);G('gt1').onclick=G('ggo').onclick=G('gbk').onclick=()=>vw(1);G('gt2').onclick=G('gnx').onclick=()=>vw(2);
-G('gwa').href='https://wa.me/'+WA+'?text='+encodeURIComponent('Hai MyIlmu, saya dah bayar '+PRICE+' ke TNG eWallet. Resit dilampirkan. Mohon kod akses, nombor telefon saya ialah: (taip nombor anda di sini).');
-G('gpv').onclick=()=>{if(!CB){if(guna()>=MAKS)return;LS('myilmu-cuba',String(guna()+1));CB=true;try{sessionStorage.setItem('myilmu-sesi','1')}catch(e){}}closeG();pvBtn();location.hash='#utama'};
-G('gbn').onclick=()=>{const r=mk(G('gph').value),c=G('gcd').value.trim().toUpperCase(),e=G('gerr');if(r.p.length<9||c!==r.c){e.hidden=false;e.textContent='Nombor telefon atau kod tidak sepadan. Semak semula atau hubungi 010-774 7246.';return}e.hidden=true;LS('myilmu-akses',r.p+'|'+r.c);window.__ok=true;closeG();const v=document.getElementById('pvb');v&&v.remove();route()};
 const SR=[['Utama','#utama'],['MyPlan: kira kos seunit','#myplan'],['MyPlan: plan jangka panjang','#myplan'],['Ebook: simulasi untung','#ebook'],['Ebook: simulasi iklan','#ebook'],['Ebook: penjana kapsyen','#ebook'],['Ebook: komunikasi pelanggan','#ebook'],['Simulasi: risiko jualan','#simulasi'],['Simulasi: aliran tunai','#simulasi'],['Simulasi: diskaun','#simulasi'],['Simulasi: harga terbaik','#simulasi'],['Simulasi: pelanggan setia','#simulasi'],['Simulasi: stok harian','#simulasi'],['Simulasi: corong jualan','#simulasi'],['Alat: kalkulator platform','#alat'],['Alat: kad ringkasan','#alat'],['Alat: templat percuma','#alat'],['Cabaran: hari perniagaan','#cabaran'],['Cabaran: diagnosis bisnes','#cabaran'],['Cabaran: pelan bisnes 1 halaman','#cabaran'],['Kuiz dan lencana','#belajar'],['Sijil','#belajar'],['Tentang, soalan lazim, hubungi','#tentang']];
 const sr=document.getElementById('sr'),si=document.getElementById('si'),sl=document.getElementById('sl');
 function sRender(){const q=si.value.toLowerCase();sl.innerHTML=SR.filter(x=>x[0].toLowerCase().includes(q)).slice(0,8).map(x=>'<a href="'+x[1]+'">'+x[0]+'</a>').join('')||'<p>Tiada padanan.</p>'}
@@ -1516,7 +1557,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 let y=0;addEventListener('scroll',()=>{const n=scrollY,end=innerHeight+n>=document.documentElement.scrollHeight-100;document.body.classList.toggle('sorok',n>y&&n>120&&!end);y=n},{passive:true})})();
 
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.5.0';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.6.0';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:calc(var(--bnav-h,0px) + 82px);max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--fill);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
@@ -1599,219 +1640,59 @@ g('hx').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show)
 #gtt:focus{outline:none}
 body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
-</style> 
+</style>
 <script>
-(() => {
-  const SB_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
-  const SB_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
+(()=>{
+  function addBayarButtons(){
+    const btnStyle = 'display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;background:var(--brand);color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-size:.88rem;white-space:nowrap';
 
-  ['mi_access','mi-access','myilmu-access','mi_access_valid','mi-access-ok'].forEach(k => {
-    try { localStorage.removeItem(k); } catch(e){}
-  });
+    // 1) Butang utama dalam kad hero
+    const hero = document.querySelector('.hero-panel, .hero, main');
+    if (hero && !document.getElementById('ctaBayar')) {
+      const box = document.createElement('div');
+      box.id = 'ctaBayar';
+      box.style.cssText = 'margin:14px 0 6px';
+      box.innerHTML = '<a href="bayar.html" style="display:block;text-align:center;background:var(--brand);color:#fff;font-weight:800;padding:14px 16px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px #0003">🔑 Beli Akses / Semak Kod Akses MyIlmu</a>';
+      hero.prepend(box);
+    }
 
-  const css = document.createElement('style');
-  css.textContent = `#wa, .wa, a[href*="wa.me"], a[href*="whatsapp"] { display:none !important; }`;
-  document.head.appendChild(css);
+    // 2) Butang dalam header atas
+    const headerInner = document.querySelector('.site-header-inner, .site-header');
+    if (headerInner && !headerInner.querySelector('a[href="bayar.html"]')) {
+      const a = document.createElement('a');
+      a.href = 'bayar.html';
+      a.textContent = '🔑 Beli';
+      a.style.cssText = btnStyle + ';margin-left:6px;padding:8px 11px;font-size:.8rem';
+      headerInner.appendChild(a);
+    }
 
-  function bayarUrl() {
-    const ref = new URLSearchParams(location.search).get('ref') || '';
-    return 'bayar.html' + (ref ? '?ref=' + encodeURIComponent(ref) : '');
+    // 3) Butang ke-6 dalam menu bawah #bnav
+    const bnav = document.getElementById('bnav');
+    if (bnav && !bnav.querySelector('a[href="bayar.html"]')) {
+      const a = document.createElement('a');
+      a.href = 'bayar.html';
+      a.innerHTML = '<span>🔑</span><b>Beli</b>';
+      bnav.appendChild(a);
+      bnav.style.gridTemplateColumns = 'repeat(6,1fr)';
+    }
+
+    // 4) Butang terapung
+    if (!document.getElementById('floatBayar')) {
+      const f = document.createElement('a');
+      f.id = 'floatBayar';
+      f.href = 'bayar.html';
+      f.textContent = '🔑 Beli Akses';
+      f.style.cssText = 'position:fixed;right:14px;bottom:calc(138px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--brand);color:#fff;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0006;font-size:.82rem';
+      document.body.appendChild(f);
+    }
   }
 
-  function buildGate() {
-    const gb = document.querySelector('#gate .gb');
-    if (!gb) return;
-    if (document.getElementById('newGateUi')) return;
-
-    const orig = document.getElementById('gv0');
-    const noteHTML = orig ? orig.innerHTML : '<p>Sila baca sebelum membuat bayaran.</p>';
-
-    gb.innerHTML = `
-      <div class="eyebrow">MYILMU · AKSES RASMI</div>
-      <div id="gv0">${noteHTML}</div>
-      <div id="newGateUi" style="margin-top:14px">
-        <div style="display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;color:var(--muted,#9db6a7)">
-          <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
-          <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
-          <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses.</div>
-        </div>
-        <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;cursor:pointer">
-          <input type="checkbox" id="gateAck" style="width:auto;min-height:auto;margin-top:3px">
-          <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
-        </label>
-        <a href="${bayarUrl()}" id="btnBeliAksesGate"
-           style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px;border-radius:14px;text-decoration:none;font-size:15px;pointer-events:none;opacity:.45">
-          🔑 Beli Akses / Semak Kod Akses
-        </a>
-      </div>
-    `;
-
-    const ack = document.getElementById('gateAck');
-    const btn = document.getElementById('btnBeliAksesGate');
-    const sync = () => {
-      btn.style.pointerEvents = ack.checked ? 'auto' : 'none';
-      btn.style.opacity = ack.checked ? '1' : '.45';
-    };
-    sync();
-    ack.addEventListener('change', sync);
-    btn.addEventListener('click', e => { if (!ack.checked) e.preventDefault(); });
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', addBayarButtons);
+  } else {
+    addBayarButtons();
   }
-
-  function buka() {
-    const g = document.getElementById('gate');
-    if (g) { g.hidden = true; g.style.display = 'none'; }
-    document.body.classList.remove('locked','modal-open','has-gate','focus-mode','noscroll');
-    document.documentElement.classList.remove('locked','modal-open','has-gate');
-    document.body.style.overflow = 'auto';
-  }
-
-  async function semak() {
-    const email = localStorage.getItem('myilmu_access_email') || '';
-    const ref = localStorage.getItem('myilmu_access_ref') || '';
-    if (!email || !ref) return;
-    try {
-      const r = await fetch(`${SB_URL}/functions/v1/check-access`, {
-        method: 'POST',
-        headers: {'Content-Type':'application/json','apikey':SB_KEY},
-        body: JSON.stringify({ email, payment_ref: ref })
-      });
-      const d = await r.json();
-      if (r.ok && d.success && d.generated_code) buka();
-    } catch(e){}
-  }
-
-  function init() { buildGate(); semak(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-  setTimeout(init, 600);
-})();
-</script>
-<script>
-(() => {
-  const SB_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
-  const SB_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
-
-  ['mi_access','mi-access','myilmu-access','mi_access_valid','mi-access-ok'].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
-
-  const style = document.createElement('style');
-  style.textContent = `#wa, .wa, a[href*="wa.me"], a[href*="whatsapp"] { display:none !important; }`;
-  document.head.appendChild(style);
-
-  function bayarUrl() {
-    const ref = new URLSearchParams(location.search).get('ref') || '';
-    return 'bayar.html' + (ref ? '?ref=' + encodeURIComponent(ref) : '');
-  }
-
-  function ensureNewUI(gb) {
-    const existing = document.getElementById('newGateUi');
-    if (existing && !existing.querySelector('#gateAckNew')) existing.remove();
-    if (document.getElementById('newGateUi')) return;
-
-    const ui = document.createElement('div');
-    ui.id = 'newGateUi';
-    ui.style.marginTop = '14px';
-    ui.innerHTML = `
-      <div style="display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;color:var(--muted,#9db6a7)">
-        <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
-        <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
-        <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses.</div>
-      </div>
-      <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;cursor:pointer">
-        <input type="checkbox" id="gateAckNew" style="width:auto;min-height:auto;margin-top:3px">
-        <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
-      </label>
-      <a href="${bayarUrl()}" id="btnBeliAksesGateNew"
-         style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px;border-radius:14px;text-decoration:none;font-size:15px;pointer-events:none;opacity:.45">
-        🔑 Beli Akses / Semak Kod Akses
-      </a>
-    `;
-    gb.appendChild(ui);
-
-    const ack = document.getElementById('gateAckNew');
-    const btn = document.getElementById('btnBeliAksesGateNew');
-    const sync = () => { btn.style.pointerEvents = ack.checked ? 'auto' : 'none'; btn.style.opacity = ack.checked ? '1' : '.45'; };
-    sync();
-    ack.addEventListener('change', sync);
-    btn.addEventListener('click', e => { if (!ack.checked) e.preventDefault(); });
-  }
-
-  function cleanGate() {
-    const gate = document.getElementById('gate');
-    if (!gate) return;
-    const gb = gate.querySelector('.gb');
-    if (!gb) return;
-
-    // Buang checkbox lama (bukan gateAckNew)
-    gb.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-      if (cb.id === 'gateAckNew') return;
-      const label = cb.closest('label') || cb.parentElement;
-      if (label) label.remove();
-    });
-
-    // Buang semua butang/pautan lama kecuali butang baharu
-    gb.querySelectorAll('button, a').forEach(el => {
-      if (el.id === 'btnBeliAksesGateNew') return;
-      el.remove();
-    });
-
-    // Buang elemen dengan teks lama
-    gb.querySelectorAll('label, p, div, span').forEach(el => {
-      if (el.id === 'gv0' || el.closest('#gv0')) return;
-      if (el.querySelector('#gateAckNew') || el.id === 'newGateUi') return;
-      const t = (el.textContent || '').toLowerCase();
-      if (t.includes('saya telah membaca') && t.length < 250) el.remove();
-      if (t.trim() === 'teruskan' || t.includes('tekan untuk teruskan')) el.remove();
-      if (t.includes('160652284023')) el.remove();
-    });
-
-    ['gv1','gv2','g0','gc'].forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.remove();
-    });
-
-    const gv0 = document.getElementById('gv0');
-    if (gv0) { gv0.hidden = false; gv0.style.display = 'block'; }
-
-    ensureNewUI(gb);
-  }
-
-  let scheduled = false;
-  function scheduleClean() {
-    if (scheduled) return;
-    scheduled = true;
-    setTimeout(() => { scheduled = false; cleanGate(); }, 80);
-  }
-
-  const mo = new MutationObserver(scheduleClean);
-  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden','style','class'] });
-
-  async function checkAccess() {
-    const email = localStorage.getItem('myilmu_access_email') || '';
-    const ref = localStorage.getItem('myilmu_access_ref') || '';
-    if (!email || !ref) return;
-    try {
-      const r = await fetch(`${SB_URL}/functions/v1/check-access`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY },
-        body: JSON.stringify({ email, payment_ref: ref })
-      });
-      const d = await r.json();
-      if (r.ok && d.success && d.generated_code) {
-        const gate = document.getElementById('gate');
-        if (gate) { gate.hidden = true; gate.style.display = 'none'; }
-        document.body.classList.remove('locked','modal-open','has-gate','focus-mode','noscroll');
-        document.documentElement.classList.remove('locked','modal-open','has-gate');
-        document.body.style.overflow = 'auto';
-      }
-    } catch(e){}
-  }
-
-  function init() { cleanGate(); checkAccess(); }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
-  else init();
-  setTimeout(init, 500);
-  setTimeout(init, 1500);
-  window.addEventListener('pageshow', init);
+  setTimeout(addBayarButtons, 500);
 })();
 </script>
 </body>
