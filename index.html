@@ -1686,5 +1686,133 @@ body.focus-mode #bnav{display:none}
   setTimeout(init, 600);
 })();
 </script>
+<script>
+(() => {
+  const SB_URL = 'https://bqfqhdgikxupbrncpdev.supabase.co';
+  const SB_KEY = 'sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH';
+
+  ['mi_access','mi-access','myilmu-access','mi_access_valid','mi-access-ok'].forEach(k => { try { localStorage.removeItem(k); } catch(e){} });
+
+  const style = document.createElement('style');
+  style.textContent = `#wa, .wa, a[href*="wa.me"], a[href*="whatsapp"] { display:none !important; }`;
+  document.head.appendChild(style);
+
+  function bayarUrl() {
+    const ref = new URLSearchParams(location.search).get('ref') || '';
+    return 'bayar.html' + (ref ? '?ref=' + encodeURIComponent(ref) : '');
+  }
+
+  function ensureNewUI(gb) {
+    const existing = document.getElementById('newGateUi');
+    if (existing && !existing.querySelector('#gateAckNew')) existing.remove();
+    if (document.getElementById('newGateUi')) return;
+
+    const ui = document.createElement('div');
+    ui.id = 'newGateUi';
+    ui.style.marginTop = '14px';
+    ui.innerHTML = `
+      <div style="display:grid;gap:6px;margin-bottom:12px;font-size:12.5px;color:var(--muted,#9db6a7)">
+        <div><b style="color:var(--text,#effaf3)">1.</b> Tekan butang di bawah untuk buka halaman bayaran.</div>
+        <div><b style="color:var(--text,#effaf3)">2.</b> Isi nama &amp; e-mel, buat bayaran QR/TNG, muat naik resit.</div>
+        <div><b style="color:var(--text,#effaf3)">3.</b> Tunggu pengesahan Owner/Staff, kemudian semak kod akses.</div>
+      </div>
+      <label style="display:flex;gap:10px;align-items:flex-start;margin:12px 0;padding:10px 12px;border:1px solid var(--line,#254536);border-radius:12px;background:var(--brand-soft,#123d2a);font-size:13px;cursor:pointer">
+        <input type="checkbox" id="gateAckNew" style="width:auto;min-height:auto;margin-top:3px">
+        <span><b>Saya sudah baca dan faham</b> nota serta polisi pembayaran MyIlmu.</span>
+      </label>
+      <a href="${bayarUrl()}" id="btnBeliAksesGateNew"
+         style="display:block;text-align:center;background:#27c780;color:#062015;font-weight:900;padding:14px;border-radius:14px;text-decoration:none;font-size:15px;pointer-events:none;opacity:.45">
+        🔑 Beli Akses / Semak Kod Akses
+      </a>
+    `;
+    gb.appendChild(ui);
+
+    const ack = document.getElementById('gateAckNew');
+    const btn = document.getElementById('btnBeliAksesGateNew');
+    const sync = () => { btn.style.pointerEvents = ack.checked ? 'auto' : 'none'; btn.style.opacity = ack.checked ? '1' : '.45'; };
+    sync();
+    ack.addEventListener('change', sync);
+    btn.addEventListener('click', e => { if (!ack.checked) e.preventDefault(); });
+  }
+
+  function cleanGate() {
+    const gate = document.getElementById('gate');
+    if (!gate) return;
+    const gb = gate.querySelector('.gb');
+    if (!gb) return;
+
+    // Buang checkbox lama (bukan gateAckNew)
+    gb.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+      if (cb.id === 'gateAckNew') return;
+      const label = cb.closest('label') || cb.parentElement;
+      if (label) label.remove();
+    });
+
+    // Buang semua butang/pautan lama kecuali butang baharu
+    gb.querySelectorAll('button, a').forEach(el => {
+      if (el.id === 'btnBeliAksesGateNew') return;
+      el.remove();
+    });
+
+    // Buang elemen dengan teks lama
+    gb.querySelectorAll('label, p, div, span').forEach(el => {
+      if (el.id === 'gv0' || el.closest('#gv0')) return;
+      if (el.querySelector('#gateAckNew') || el.id === 'newGateUi') return;
+      const t = (el.textContent || '').toLowerCase();
+      if (t.includes('saya telah membaca') && t.length < 250) el.remove();
+      if (t.trim() === 'teruskan' || t.includes('tekan untuk teruskan')) el.remove();
+      if (t.includes('160652284023')) el.remove();
+    });
+
+    ['gv1','gv2','g0','gc'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    });
+
+    const gv0 = document.getElementById('gv0');
+    if (gv0) { gv0.hidden = false; gv0.style.display = 'block'; }
+
+    ensureNewUI(gb);
+  }
+
+  let scheduled = false;
+  function scheduleClean() {
+    if (scheduled) return;
+    scheduled = true;
+    setTimeout(() => { scheduled = false; cleanGate(); }, 80);
+  }
+
+  const mo = new MutationObserver(scheduleClean);
+  mo.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden','style','class'] });
+
+  async function checkAccess() {
+    const email = localStorage.getItem('myilmu_access_email') || '';
+    const ref = localStorage.getItem('myilmu_access_ref') || '';
+    if (!email || !ref) return;
+    try {
+      const r = await fetch(`${SB_URL}/functions/v1/check-access`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY },
+        body: JSON.stringify({ email, payment_ref: ref })
+      });
+      const d = await r.json();
+      if (r.ok && d.success && d.generated_code) {
+        const gate = document.getElementById('gate');
+        if (gate) { gate.hidden = true; gate.style.display = 'none'; }
+        document.body.classList.remove('locked','modal-open','has-gate','focus-mode','noscroll');
+        document.documentElement.classList.remove('locked','modal-open','has-gate');
+        document.body.style.overflow = 'auto';
+      }
+    } catch(e){}
+  }
+
+  function init() { cleanGate(); checkAccess(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+  setTimeout(init, 500);
+  setTimeout(init, 1500);
+  window.addEventListener('pageshow', init);
+})();
+</script>
 </body>
 </html>
