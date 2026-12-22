@@ -1641,59 +1641,171 @@ g('hx').onclick=()=>{location.hash='#utama'};addEventListener('hashchange',show)
 body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
 </style>
-<script>
+<script id="gatejs">
+/* ===== Gate akses + Cuba dahulu (4x) ===== */
 (()=>{
-  function addBayarButtons(){
-    const btnStyle = 'display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;background:var(--brand);color:#fff;padding:10px 14px;border-radius:12px;text-decoration:none;font-size:.88rem;white-space:nowrap';
+const G=i=>document.getElementById(i),gate=G('gate'),ack=G('gateAck'),btn=G('btnBeliAksesGate'),msg=G('gateMsg');
+const simpan=s=>({get:k=>{try{return window[s].getItem(k)}catch(e){return null}},set:(k,v)=>{try{window[s].setItem(k,v)}catch(e){}},del:k=>{try{window[s].removeItem(k)}catch(e){}}});
+const LS=simpan('localStorage'),SS=simpan('sessionStorage');
+const C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:''},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat);
+window.MI_PRICE={on:ON,price:'RM'+(ON?C.hargaPromo:C.harga),full:'RM'+C.harga,tajuk:C.tajuk||'',tamat:C.tamat||''};
 
-    // 1) Butang utama dalam kad hero
-    const hero = document.querySelector('.hero-panel, .hero, main');
-    if (hero && !document.getElementById('ctaBayar')) {
-      const box = document.createElement('div');
-      box.id = 'ctaBayar';
-      box.style.cssText = 'margin:14px 0 6px';
-      box.innerHTML = '<a href="bayar.html" style="display:block;text-align:center;background:var(--brand);color:#fff;font-weight:800;padding:14px 16px;border-radius:14px;text-decoration:none;box-shadow:0 6px 18px #0003">🔑 Beli Akses / Semak Kod Akses MyIlmu</a>';
-      hero.prepend(box);
-    }
+const ref=new URLSearchParams(location.search).get('ref');
+if(ref)SS.set('myilmu-ref',ref);
+const payUrl=()=>{const r=ref||SS.get('myilmu-ref');return 'bayar.html'+(r?'?ref='+encodeURIComponent(r):'')};
 
-    // 2) Butang dalam header atas
-    const headerInner = document.querySelector('.site-header-inner, .site-header');
-    if (headerInner && !headerInner.querySelector('a[href="bayar.html"]')) {
-      const a = document.createElement('a');
-      a.href = 'bayar.html';
-      a.textContent = '🔑 Beli';
-      a.style.cssText = btnStyle + ';margin-left:6px;padding:8px 11px;font-size:.8rem';
-      headerInner.appendChild(a);
-    }
+const lama=()=>{const x=LS.get('myilmu-akses');if(!x)return false;const p=x.split('|'),s=p[0]+'|MyIlmu-Rahsia-2026';let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return p[1]==='MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)};
+const creds=()=>{const email=LS.get('myilmu_access_email'),payment_ref=LS.get('myilmu_access_ref');return email&&payment_ref?{email,payment_ref}:null};
+const tanda=c=>c.email+'|'+c.payment_ref;
 
-    // 3) Butang ke-6 dalam menu bawah #bnav
-    const bnav = document.getElementById('bnav');
-    if (bnav && !bnav.querySelector('a[href="bayar.html"]')) {
-      const a = document.createElement('a');
-      a.href = 'bayar.html';
-      a.innerHTML = '<span>🔑</span><b>Beli</b>';
-      bnav.appendChild(a);
-      bnav.style.gridTemplateColumns = 'repeat(6,1fr)';
-    }
+/* Cuba dahulu */
+const MAKS=4;
+const getCuba=()=>Math.min(MAKS,Math.max(0,parseInt(LS.get('myilmu-cuba'),10)||0));
+const isPreview=()=>SS.get('myilmu-preview')==='1'&&getCuba()>0;
+const cuba=document.createElement('button');cuba.type='button';cuba.id='btnCubaGate';cuba.className='g2';
+const had=document.createElement('p');had.className='gsm';had.textContent='Sila beli akses untuk teruskan.';
+btn.before(cuba,had);
+function lukisCuba(){
+  const ada=!!(creds()||lama()),n=getCuba(),habis=n>=MAKS;
+  cuba.hidden=ada;had.hidden=ada||!habis;cuba.disabled=habis;
+  cuba.textContent=habis?'⏳ Had percubaan tamat (4/4)':'👁️ Cuba dahulu ('+(MAKS-n)+'/4 percuma)';
+}
 
-    // 4) Butang terapung
-    if (!document.getElementById('floatBayar')) {
-      const f = document.createElement('a');
-      f.id = 'floatBayar';
-      f.href = 'bayar.html';
-      f.textContent = '🔑 Beli Akses';
-      f.style.cssText = 'position:fixed;right:14px;bottom:calc(138px + env(safe-area-inset-bottom,0px));z-index:70;background:var(--brand);color:#fff;font-weight:800;padding:10px 14px;border-radius:999px;text-decoration:none;box-shadow:0 8px 24px #0006;font-size:.82rem';
-      document.body.appendChild(f);
-    }
-  }
+let ok=false,penuh=false;
+window.paid=()=>ok;
+const INERT='#app,.site-header,.site-footer,#bnav,#mnav,#fab,.utility-dock,#upd,#floatBayar';
+function paint(){
+  gate.hidden=ok;document.body.classList.toggle('gated',!ok);
+  document.querySelectorAll(INERT).forEach(e=>{e.inert=!ok});
+  /* butang Beli hanya disorok untuk pelanggan sebenar, bukan semasa percubaan */
+  document.querySelectorAll('#ctaBayar,#floatBayar,#bnav a[href^="bayar.html"],.site-header a[href^="bayar.html"]').forEach(e=>{e.style.display=penuh?'none':(e.id==='ctaBayar'?'block':'')});
+  const b=G('bnav');if(b&&b.querySelector('a[href^="bayar.html"]'))b.style.gridTemplateColumns='repeat('+(penuh?5:6)+',1fr)';
+  lukisCuba();
+}
+function setOk(v,sebenar){const t=ok!==v||penuh!==!!sebenar;ok=v;penuh=!!sebenar;paint();if(t&&typeof window.route==='function')try{window.route()}catch(e){}return v}
+window.lockGate=()=>{if(ok)return false;paint();return true};
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', addBayarButtons);
-  } else {
-    addBayarButtons();
-  }
-  setTimeout(addBayarButtons, 500);
+async function config(){
+  const t=await (await fetch('bayar.html',{cache:'no-cache'})).text();
+  const url=(t.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i)||[])[0];
+  const key=(t.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]+/g)||[]).find(k=>{if(k.startsWith('sb_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}});
+  if(!url||!key)throw new Error('Tetapan Supabase tidak ditemui dalam bayar.html');
+  return{url,key};
+}
+const say=t=>{msg.textContent=t;msg.hidden=!t};
+let busy=false;
+async function semak(){
+  if(lama())return setOk(true,true);
+  const c=creds();
+  if(!c)return setOk(isPreview());
+  if(LS.get('myilmu-sah')===tanda(c))setOk(true,true);
+  else{if(isPreview())setOk(true);say('Menyemak akses…')}
+  if(busy)return ok;busy=true;
+  try{
+    const{url,key}=await config();
+    const r=await fetch(url+'/functions/v1/check-access',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(c)});
+    const d=await r.json();
+    if(r.ok&&d.success===true&&d.generated_code){LS.set('myilmu-sah',tanda(c));say('');setOk(true,true)}
+    else if([200,400,403,404].includes(r.status)&&d.success===false){LS.del('myilmu-sah');say('Akses belum disahkan. Tekan butang di atas untuk semak.');setOk(isPreview())}
+    else say('Semakan akses gagal. Cuba semula sebentar lagi.');
+  }catch(e){console.warn('check-access:',e);say('Tidak dapat menyemak akses. Periksa internet, kemudian muat semula.')}
+  finally{busy=false}
+  return ok;
+}
+
+cuba.addEventListener('click',()=>{const n=getCuba();if(n>=MAKS||creds()||lama())return;LS.set('myilmu-cuba',String(n+1));SS.set('myilmu-preview','1');setOk(true);location.hash='#utama'});
+ack.checked=false;btn.disabled=true;
+ack.addEventListener('change',()=>{btn.disabled=!ack.checked});
+btn.addEventListener('click',()=>{if(ack.checked)location.href=payUrl()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="bayar.html"]');if(a)a.href=payUrl()},true);
+addEventListener('pageshow',e=>{ack.checked=false;btn.disabled=true;if(e.persisted)semak()});
+addEventListener('storage',e=>{if(/^myilmu[_-]/.test(e.key||''))semak()});
+addEventListener('load',()=>{paint();setTimeout(paint,600)});
+paint();semak();
+})();
+                                                                                                                                                                        </script>
+ <script id="gatejs">
+/* ===== Gate akses + Cuba dahulu (4x) ===== */
+(()=>{
+const G=i=>document.getElementById(i),gate=G('gate'),ack=G('gateAck'),btn=G('btnBeliAksesGate'),msg=G('gateMsg');
+const simpan=s=>({get:k=>{try{return window[s].getItem(k)}catch(e){return null}},set:(k,v)=>{try{window[s].setItem(k,v)}catch(e){}},del:k=>{try{window[s].removeItem(k)}catch(e){}}});
+const LS=simpan('localStorage'),SS=simpan('sessionStorage');
+const C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:''},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat);
+window.MI_PRICE={on:ON,price:'RM'+(ON?C.hargaPromo:C.harga),full:'RM'+C.harga,tajuk:C.tajuk||'',tamat:C.tamat||''};
+
+const ref=new URLSearchParams(location.search).get('ref');
+if(ref)SS.set('myilmu-ref',ref);
+const payUrl=()=>{const r=ref||SS.get('myilmu-ref');return 'bayar.html'+(r?'?ref='+encodeURIComponent(r):'')};
+
+const lama=()=>{const x=LS.get('myilmu-akses');if(!x)return false;const p=x.split('|'),s=p[0]+'|MyIlmu-Rahsia-2026';let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return p[1]==='MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)};
+const creds=()=>{const email=LS.get('myilmu_access_email'),payment_ref=LS.get('myilmu_access_ref');return email&&payment_ref?{email,payment_ref}:null};
+const tanda=c=>c.email+'|'+c.payment_ref;
+
+/* Cuba dahulu */
+const MAKS=4;
+const getCuba=()=>Math.min(MAKS,Math.max(0,parseInt(LS.get('myilmu-cuba'),10)||0));
+const isPreview=()=>SS.get('myilmu-preview')==='1'&&getCuba()>0;
+const cuba=document.createElement('button');cuba.type='button';cuba.id='btnCubaGate';cuba.className='g2';
+const had=document.createElement('p');had.className='gsm';had.textContent='Sila beli akses untuk teruskan.';
+btn.before(cuba,had);
+function lukisCuba(){
+  const ada=!!(creds()||lama()),n=getCuba(),habis=n>=MAKS;
+  cuba.hidden=ada;had.hidden=ada||!habis;cuba.disabled=habis;
+  cuba.textContent=habis?'⏳ Had percubaan tamat (4/4)':'👁️ Cuba dahulu ('+(MAKS-n)+'/4 percuma)';
+}
+
+let ok=false,penuh=false;
+window.paid=()=>ok;
+const INERT='#app,.site-header,.site-footer,#bnav,#mnav,#fab,.utility-dock,#upd,#floatBayar';
+function paint(){
+  gate.hidden=ok;document.body.classList.toggle('gated',!ok);
+  document.querySelectorAll(INERT).forEach(e=>{e.inert=!ok});
+  /* butang Beli hanya disorok untuk pelanggan sebenar, bukan semasa percubaan */
+  document.querySelectorAll('#ctaBayar,#floatBayar,#bnav a[href^="bayar.html"],.site-header a[href^="bayar.html"]').forEach(e=>{e.style.display=penuh?'none':(e.id==='ctaBayar'?'block':'')});
+  const b=G('bnav');if(b&&b.querySelector('a[href^="bayar.html"]'))b.style.gridTemplateColumns='repeat('+(penuh?5:6)+',1fr)';
+  lukisCuba();
+}
+function setOk(v,sebenar){const t=ok!==v||penuh!==!!sebenar;ok=v;penuh=!!sebenar;paint();if(t&&typeof window.route==='function')try{window.route()}catch(e){}return v}
+window.lockGate=()=>{if(ok)return false;paint();return true};
+
+async function config(){
+  const t=await (await fetch('bayar.html',{cache:'no-cache'})).text();
+  const url=(t.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i)||[])[0];
+  const key=(t.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]+/g)||[]).find(k=>{if(k.startsWith('sb_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}});
+  if(!url||!key)throw new Error('Tetapan Supabase tidak ditemui dalam bayar.html');
+  return{url,key};
+}
+const say=t=>{msg.textContent=t;msg.hidden=!t};
+let busy=false;
+async function semak(){
+  if(lama())return setOk(true,true);
+  const c=creds();
+  if(!c)return setOk(isPreview());
+  if(LS.get('myilmu-sah')===tanda(c))setOk(true,true);
+  else{if(isPreview())setOk(true);say('Menyemak akses…')}
+  if(busy)return ok;busy=true;
+  try{
+    const{url,key}=await config();
+    const r=await fetch(url+'/functions/v1/check-access',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(c)});
+    const d=await r.json();
+    if(r.ok&&d.success===true&&d.generated_code){LS.set('myilmu-sah',tanda(c));say('');setOk(true,true)}
+    else if([200,400,403,404].includes(r.status)&&d.success===false){LS.del('myilmu-sah');say('Akses belum disahkan. Tekan butang di atas untuk semak.');setOk(isPreview())}
+    else say('Semakan akses gagal. Cuba semula sebentar lagi.');
+  }catch(e){console.warn('check-access:',e);say('Tidak dapat menyemak akses. Periksa internet, kemudian muat semula.')}
+  finally{busy=false}
+  return ok;
+}
+
+cuba.addEventListener('click',()=>{const n=getCuba();if(n>=MAKS||creds()||lama())return;LS.set('myilmu-cuba',String(n+1));SS.set('myilmu-preview','1');setOk(true);location.hash='#utama'});
+ack.checked=false;btn.disabled=true;
+ack.addEventListener('change',()=>{btn.disabled=!ack.checked});
+btn.addEventListener('click',()=>{if(ack.checked)location.href=payUrl()});
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="bayar.html"]');if(a)a.href=payUrl()},true);
+addEventListener('pageshow',e=>{ack.checked=false;btn.disabled=true;if(e.persisted)semak()});
+addEventListener('storage',e=>{if(/^myilmu[_-]/.test(e.key||''))semak()});
+addEventListener('load',()=>{paint();setTimeout(paint,600)});
+paint();semak();
 })();
 </script>
-</body>
+  </body>
 </html>
