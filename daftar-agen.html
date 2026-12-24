@@ -1,0 +1,28 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daftar Ejen MyIlmu</title>
+<style>body{margin:0;background:#07130d;color:#effaf3;font:16px system-ui;display:grid;place-items:center;min-height:100vh}
+main{width:min(90vw,400px);border:1px solid #c9a227;border-radius:16px;padding:22px;margin:20px 0;background:#0f1a14}
+input,select,textarea,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border-radius:10px;font:inherit;background:#0f1a14;color:inherit;border:1px solid #8886}
+button{border:0;background:#c9a227;color:#14241b;font-weight:700}label{font-size:14px}label input{width:auto}a{color:#e8b95b}</style></head><body><main>
+<h2>Berminat jadi ejen MyIlmu?</h2>
+<p>1. Isi borang. 2. Pasukan MyIlmu semak. 3. Jika diterima, anda dihubungi melalui e-mel.</p>
+<p>Tiada yuran pendaftaran. Komisen ikut jualan sah dan tidak dijamin.</p>
+<form id="f"><input name="full_name" placeholder="Nama penuh" required minlength="2" maxlength="100">
+<input name="email" type="email" placeholder="E-mel" required maxlength="150">
+<select name="country" required><option value="">Negara</option><option>Malaysia</option><option>Indonesia</option><option>Lain-lain</option></select>
+<textarea name="note" placeholder="Kenapa anda berminat? (pilihan)" maxlength="300"></textarea>
+<label><input type="checkbox" required> Saya berumur 18 tahun ke atas, atau ada kebenaran ibu bapa, dan setuju maklumat ini disemak oleh MyIlmu.</label>
+<button>Hantar permohonan</button></form><p id="msg" role="status"></p><a href="./">Kembali</a></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://bqfqhdgikxupbrncpdev.supabase.co','sb_publishable_yYNbAuFKLi25BtvcIV5QCQ_93aNsfxH',{auth:{persistSession:false}});
+const f=document.getElementById('f'),msg=document.getElementById('msg'),btn=f.querySelector('button');
+f.onsubmit=async e=>{
+  e.preventDefault();btn.disabled=true;msg.textContent='Menghantar...';
+  const d=Object.fromEntries(new FormData(f));
+  const {error}=await db.from('agent_applications').insert({full_name:d.full_name.trim(),email:d.email.trim().toLowerCase(),country:d.country,note:d.note.trim()});
+  btn.disabled=false;
+  if(error&&error.code!=='23505'){msg.textContent='Gagal dihantar. Cuba lagi.';return}
+  f.hidden=true;msg.textContent='Permohonan diterima untuk semakan. Terima kasih!';
+};
+</script></body></html>
