@@ -1723,5 +1723,32 @@ addEventListener('storage',e=>{if(/^myilmu[_-]/.test(e.key||''))semak()});
 addEventListener('load',()=>{paint();setTimeout(paint,600)});
 paint();semak();
 })();                                                                                                                                                                     </script>
+<style>
+#miEmas{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;margin-left:10px;vertical-align:middle;border-radius:50%;background:linear-gradient(135deg,#f6dc8b,#c9a227);font-size:17px;line-height:1;text-decoration:none;box-shadow:0 3px 10px #c9a22766;transform-origin:50% 0;animation:miAyun 3.5s ease-in-out infinite}
+#miEmas.apung{position:fixed;right:12px;top:12px;z-index:99}
+#miEmasTip{position:fixed;left:16px;right:16px;margin:auto;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;z-index:100;padding:11px 18px;border-radius:30px;background:linear-gradient(135deg,#f6dc8b,#c9a227);color:#14241b;font:800 14px system-ui;text-align:center;text-decoration:none;box-shadow:0 6px 20px #0005}
+#miEmasTip[hidden]{display:none}
+@keyframes miAyun{0%,60%,100%{transform:rotate(0)}68%{transform:rotate(12deg)}76%{transform:rotate(-9deg)}84%{transform:rotate(5deg)}92%{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){#miEmas{animation:none}}
+</style>
+<a id="miEmas" class="apung" href="daftar-agen.html" aria-label="Daftar ejen MyIlmu">💰</a>
+<a id="miEmasTip" href="daftar-agen.html" hidden>Nak jana pendapatan? Tekan di sini ✨</a>
+<script>
+(()=>{
+  const a=document.getElementById('miEmas'),tip=document.getElementById('miEmasTip');let t;
+  // cari tajuk "MyIlmu" di bahagian atas
+  const tajuk=[...document.querySelectorAll('header .brand,header .logo,.brand,.logo,header h1,header a,header strong,nav a,h1')]
+    .find(e=>/my\s*ilmu/i.test(e.textContent)&&e.textContent.trim().length<40&&e.offsetParent);
+  if(tajuk){tajuk.after(a);a.classList.remove('apung')}
+  const tutup=()=>tip.hidden=true;
+  a.addEventListener('click',e=>{
+    if(!tip.hidden)return;
+    e.preventDefault();tip.style.top=(a.getBoundingClientRect().bottom+8)+'px';tip.hidden=false;
+    clearTimeout(t);t=setTimeout(tutup,6000);
+  });
+  addEventListener('scroll',tutup,{passive:true});
+  addEventListener('pageshow',tutup);
+})();
+</script>
  </body>
 </html>
