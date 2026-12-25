@@ -905,7 +905,83 @@ const isP=()=>typeof paid==='function'&&paid();
 const done=t=>{const p=PG[t.id]||{};return !!(p.l&&p.p&&(p.q||0)>=.6)};
 const card=(k,v,c)=>'<div class="k"><small>'+k+'</small><b class="'+(c||'')+'">'+v+'</b></div>';
 const vals=t=>V[t.id]=V[t.id]||Object.fromEntries(t.calc.inputs.map(i=>[i[0],i[2]]));
-async function load(){if(M)return M;if(!window.MYACC){const r=await fetch('myaccount.html',{cache:'no-cache'});if(!r.ok)throw 0;const m=(await r.text()).match(/<script>([\s\S]*?)<\/script>/);const s=window.document.createElement('script');s.textContent=m[1];window.document.head.append(s)}return M=window.MYACC}
+async function load(){
+ if(M&&Array.isArray(M.topics))return M;
+ if(window.MYACC&&Array.isArray(window.MYACC.topics))return M=window.MYACC;
+ // Cuba muat modul lama jika fail berasingan tersedia. Jika tidak, gunakan modul terbina dalam.
+ try{
+  const r=await fetch('myaccount.html',{cache:'no-cache'});
+  if(r.ok){
+   const txt=await r.text(),m=txt.match(/<script[^>]*>([\s\S]*?)<\/script>/i);
+   if(m&&m[1]){
+    const s=window.document.createElement('script');s.textContent=m[1];window.document.head.append(s);
+    if(window.MYACC&&Array.isArray(window.MYACC.topics))return M=window.MYACC;
+   }
+  }
+ }catch(e){console.warn('MyAccount: modul luaran tidak tersedia, guna modul terbina dalam.',e)}
+ const make=(id,level,ic,title,sub,intro,terms,formulas,example,mistakes,inputs,calcFn,quiz)=>({
+  id,level,ic,title,sub,free:true,
+  learn:{intro,terms,formulas,example,mistakes},
+  calc:{
+   inputs,
+   calc:calcFn,
+   show:(o)=>o.cards,
+   chart:(o)=>({l:o.labels,v:o.values}),
+   analyze:(o)=>o.analysis,
+   actions:(o)=>o.actions
+  },
+  quiz
+ });
+ const q=(question,options,answer,why)=>({q:question,o:options,a:answer,w:why});
+ const T=[
+  make('kos-unit','Beginner','🧾','Kos Seunit','Kenal pasti kos sebenar sebelum menetapkan harga.',
+   'Kos seunit ialah jumlah kos untuk menghasilkan satu unit produk. Jika kos tidak dikira dengan betul, harga jual mungkin nampak menguntungkan tetapi sebenarnya merugikan.',
+   [['Kos berubah','Kos yang berubah mengikut jumlah unit, seperti bahan dan pembungkusan.'],['Kos tetap','Kos yang biasanya kekal dalam tempoh tertentu, seperti sewa.'],['Kos seunit','Jumlah kos dibahagikan dengan jumlah unit yang dihasilkan.']],
+   [['Kos seunit','Jumlah kos ÷ unit dihasilkan','Pastikan semua kos berkaitan dimasukkan.']],
+   'Kos bahan RM80 + pembungkusan RM20 untuk 20 unit = RM5 kos seunit.',
+   ['Terlupa memasukkan pembungkusan.','Tidak mengira produk rosak atau pembaziran.','Menganggap upah sendiri tiada nilai.'],
+   [['b','Kos bahan (RM)',80,0,100000,1],['p','Pembungkusan & kos lain (RM)',20,0,100000,1],['u','Unit dihasilkan',20,1,100000,1]],
+   v=>{const total=v.b+v.p,unit=total/Math.max(1,v.u);return {cards:[['Jumlah kos','RM'+total.toFixed(2)],['Kos seunit','RM'+unit.toFixed(2),'good']],labels:['Jumlah kos','Unit'],values:[total,v.u],analysis:[['info','Masukkan semua kos yang berkaitan, termasuk upah dan pembaziran.']],actions:['Semak resit bahan dan pembungkusan.','Kira semula apabila harga pembekal berubah.']}},
+   [q('Formula kos seunit yang betul?', ['Jumlah kos ÷ unit','Harga jual × unit','Untung ÷ kos'],0,'Kos seunit ialah jumlah kos dibahagi unit yang dihasilkan.'),q('Contoh kos tetap ialah…',['Bahan mentah','Sewa bulanan','Pembungkusan setiap unit'],1,'Sewa bulanan biasanya kos tetap.'),q('Mengapa pembaziran perlu diambil kira?',['Ia menambah kos sebenar','Ia menaikkan jualan','Ia mengurangkan masa'],0,'Produk rosak atau bahan terbuang tetap menggunakan wang.'),q('Bila kos seunit patut dikira semula?',['Apabila kos berubah','Hanya hujung tahun','Tidak perlu'],0,'Harga bahan, upah dan pembungkusan boleh berubah.')]),
+  make('margin-untung','Beginner','📈','Margin Untung','Bezakan nilai untung dengan peratus margin.',
+   'Margin untung menunjukkan bahagian harga jual yang tinggal selepas kos produk ditolak. Ia membantu anda menilai sama ada harga jual memberi ruang yang munasabah.',
+   [['Untung kasar','Harga jual ditolak kos produk.'],['Margin','Untung kasar dibahagi harga jual, kemudian didarab 100%.'],['Markup','Tambahan harga berbanding kos; bukan perkara yang sama dengan margin.']],
+   [['Margin (%)','Untung kasar ÷ harga jual × 100','Gunakan harga jual sebagai pembahagi.']],
+   'Harga RM20 dan kos RM12 menghasilkan untung kasar RM8, iaitu margin 40%.',
+   ['Keliru antara margin dan markup.','Tidak memasukkan kos tambahan seperti yuran platform.'],
+   [['h','Harga jual (RM)',20,0,100000,0.5],['c','Kos produk (RM)',12,0,100000,0.5]],
+   v=>{const p=v.h-v.c,m=v.h>0?p/v.h*100:0;return {cards:[['Untung kasar','RM'+p.toFixed(2),p>=0?'good':'bad'],['Margin untung',m.toFixed(1)+'%',m>=0?'good':'bad']],labels:['Kos','Untung'],values:[v.c,p],analysis:[[p<0?'bad':'info',p<0?'Harga jual lebih rendah daripada kos produk.':'Semak juga kos operasi sebelum menganggap angka ini sebagai untung bersih.']],actions:['Masukkan yuran, penghantaran dan diskaun jika berkaitan.','Bandingkan margin beberapa produk.']}},
+   [q('Margin dikira menggunakan…',['Untung ÷ harga jual','Untung ÷ kos','Kos ÷ unit'],0,'Margin menggunakan harga jual sebagai asas.'),q('Untung kasar RM8 daripada jualan RM20 memberi margin…',['20%','40%','60%'],1,'RM8 ÷ RM20 × 100 = 40%.'),q('Yuran platform perlu diambil kira?',['Ya, jika ditanggung penjual','Tidak pernah','Hanya untuk kedai besar'],0,'Yuran mengurangkan jumlah yang diterima penjual.'),q('Margin negatif bermaksud…',['Kos melebihi harga jual','Untung terlalu tinggi','Jualan terlalu banyak'],0,'Jika kos lebih tinggi daripada harga jual, jualan unit itu rugi.')]),
+  make('pulangan-modal','Intermediate','⚖️','Titik Pulang Modal','Ketahui jumlah minimum jualan untuk menampung kos.',
+   'Titik pulang modal ialah keadaan apabila jumlah hasil jualan sama dengan jumlah kos. Pada tahap ini, perniagaan belum mencatat untung atau rugi.',
+   [['Kos tetap','Kos yang tidak berubah mengikut unit dalam julat tertentu.'],['Sumbangan seunit','Harga jual ditolak kos berubah seunit.'],['Pulang modal','Jumlah unit apabila hasil menampung semua kos.']],
+   [['Unit pulang modal','Kos tetap ÷ (harga jual − kos berubah seunit)','Bulatkan ke atas kepada unit penuh.']],
+   'Kos tetap RM300, harga RM20 dan kos berubah RM8: RM300 ÷ RM12 = 25 unit.',
+   ['Menggunakan jumlah kos seunit sebagai kos berubah tanpa semak.','Tidak membulatkan unit ke atas.','Menganggap jualan melebihi pulang modal pasti untung besar.'],
+   [['f','Kos tetap (RM)',300,0,100000,1],['h','Harga jual seunit (RM)',20,0,100000,0.5],['v','Kos berubah seunit (RM)',8,0,100000,0.5]],
+   v=>{const s=v.h-v.v,n=s>0?Math.ceil(v.f/s):0;return {cards:[['Sumbangan seunit','RM'+s.toFixed(2)],['Unit pulang modal',s>0?String(n):'Tidak tercapai',s>0?'good':'bad']],labels:['Kos tetap','Sumbangan seunit'],values:[v.f,s],analysis:[[s<=0?'bad':'info',s<=0?'Harga jual mesti melebihi kos berubah seunit.':'Sasaran ini anggaran; jualan sebenar mungkin berubah.']],actions:['Sahkan kos tetap bulanan.','Uji beberapa harga dan kos berubah.']}},
+   [q('Pulang modal bermaksud…',['Hasil sama dengan jumlah kos','Untung maksimum','Stok habis'],0,'Hasil jualan sama dengan jumlah kos.'),q('Jika sumbangan seunit sifar, apa berlaku?',['Pulang modal tidak dapat dicapai melalui jualan unit itu','Untung meningkat','Kos tetap hilang'],0,'Setiap unit tidak menyumbang untuk menampung kos tetap.'),q('Unit pulang modal perlu…',['Dibundarkan ke atas','Dibundarkan ke bawah','Dibiarkan perpuluhan'],0,'Anda perlu menjual sekurang-kurangnya unit penuh.'),q('Kos tetap contoh…',['Sewa','Bahan seunit','Komisen setiap jualan'],0,'Sewa lazimnya kos tetap.')]),
+  make('aliran-tunai','Intermediate','💧','Aliran Tunai Asas','Fahami beza wang masuk, wang keluar dan baki tunai.',
+   'Aliran tunai merekod pergerakan wang sebenar. Perniagaan boleh mencatat untung tetapi masih menghadapi kekurangan tunai jika pelanggan lambat membayar atau stok dibeli terlalu awal.',
+   [['Tunai masuk','Wang yang benar-benar diterima.'],['Tunai keluar','Bayaran yang benar-benar dibuat.'],['Baki akhir','Baki awal + tunai masuk − tunai keluar.']],
+   [['Baki akhir','Baki awal + tunai masuk − tunai keluar','Gunakan tempoh yang sama, contohnya sebulan.']],
+   'Baki awal RM500 + masuk RM1,200 − keluar RM1,000 = baki RM700.',
+   ['Menyamakan jualan kredit dengan tunai diterima.','Terlupa bayaran kecil yang berulang.','Menggunakan wang bisnes untuk belanja peribadi tanpa rekod.'],
+   [['a','Baki awal (RM)',500,0,100000,1],['i','Tunai masuk (RM)',1200,0,100000,1],['o','Tunai keluar (RM)',1000,0,100000,1]],
+   v=>{const end=v.a+v.i-v.o;return {cards:[['Baki akhir','RM'+end.toFixed(2),end>=0?'good':'bad'],['Perubahan tunai','RM'+(v.i-v.o).toFixed(2)]],labels:['Tunai masuk','Tunai keluar'],values:[v.i,v.o],analysis:[[end<0?'bad':'info',end<0?'Baki tunai negatif: semak masa kutipan dan pembayaran.':'Pastikan baki ini mencukupi untuk komitmen akan datang.']],actions:['Rekod transaksi setiap hari.','Asingkan akaun perniagaan dan peribadi.','Rancang tarikh bil dan kutipan pelanggan.']}},
+   [q('Aliran tunai merekod…',['Wang masuk dan keluar','Jumlah pengikut','Nilai stok sahaja'],0,'Aliran tunai menjejak pergerakan wang sebenar.'),q('Jualan kredit belum dibayar ialah…',['Belum menjadi tunai diterima','Tunai masuk penuh','Untung bersih'],0,'Wang belum diterima tidak menambah baki tunai.'),q('Formula baki akhir…',['Baki awal + masuk − keluar','Baki awal − masuk + keluar','Masuk × keluar'],0,'Ini formula asas baki tunai.'),q('Mengapa akaun bisnes diasingkan?',['Supaya rekod lebih jelas','Supaya kos hilang','Supaya tiada cukai'],0,'Pengasingan membantu pemantauan dan disiplin rekod.')]),
+  make('stok-asas','Advanced','📦','Pengurusan Stok Asas','Elakkan modal terlalu lama terikat pada stok.',
+   'Stok ialah barang yang disimpan untuk dijual atau digunakan dalam pengeluaran. Stok terlalu banyak mengikat modal; stok terlalu sedikit pula boleh menyebabkan jualan terlepas.',
+   [['Stok awal','Kuantiti yang ada pada permulaan tempoh.'],['Stok masuk','Barang yang dibeli atau dihasilkan.'],['Stok akhir','Barang yang masih ada selepas jualan atau penggunaan.']],
+   [['Stok akhir','Stok awal + stok masuk − unit terjual','Pastikan unit ukuran konsisten.']],
+   'Stok awal 30 unit + stok masuk 50 − jualan 45 = 35 unit baki.',
+   ['Membeli stok tanpa melihat kadar jualan.','Tidak merekod barang rosak atau hilang.','Tidak menetapkan paras stok minimum.'],
+   [['a','Stok awal (unit)',30,0,100000,1],['i','Stok masuk (unit)',50,0,100000,1],['s','Unit terjual / digunakan',45,0,100000,1]],
+   v=>{const end=v.a+v.i-v.s;return {cards:[['Anggaran stok akhir',Math.max(0,end)+' unit',end>=0?'good':'bad'],['Perubahan stok',((v.i-v.s)>=0?'+':'')+(v.i-v.s)+' unit']],labels:['Stok awal','Stok masuk','Unit keluar'],values:[v.a,v.i,v.s],analysis:[[end<0?'bad':'info',end<0?'Unit keluar melebihi stok tersedia. Semak rekod.':'Bandingkan baki dengan permintaan dan paras minimum.']],actions:['Kira stok fizikal secara berkala.','Rekod barang rosak dan pulangan.','Tetapkan paras stok minimum berdasarkan kadar jualan.']}},
+   [q('Stok terlalu banyak boleh…',['Mengikat modal','Menghapuskan semua kos','Menjamin untung'],0,'Modal tersimpan dalam stok belum tentu bertukar menjadi tunai.'),q('Formula stok akhir…',['Awal + masuk − keluar','Awal − masuk + keluar','Masuk × jualan'],0,'Stok akhir dikira daripada baki awal dan pergerakan.'),q('Stok rosak perlu…',['Direkodkan','Disembunyikan','Dikira sebagai jualan'],0,'Rekod tepat membantu mengetahui kos sebenar.'),q('Paras stok minimum membantu…',['Mengelakkan kehabisan stok','Menambah sewa','Menentukan gaji'],0,'Paras minimum memberi amaran bila stok perlu ditambah.')])
+ ];
+ return M={topics:T,soon:['Pemasaran digital','Khidmat pelanggan','Pengurusan pekerja'],nota:'Contoh dan simulasi ini untuk pembelajaran. Gunakan angka sebenar perniagaan anda dan semak keputusan sebelum membuat komitmen.'};
+}
 function home(){const T=M.topics,n=T.filter(done).length;
  let h='<div class="card"><h2>Kemajuan anda</h2><div class="pb"><i style="width:'+n/T.length*100+'%"></i></div><p class="note" style="margin:0">'+n+' / '+T.length+' topik selesai. Satu topik selesai bila anda membaca Learn, mencuba Practice dan mendapat sekurang-kurangnya 60% dalam kuiz.</p></div>';
  ['Beginner','Intermediate','Advanced'].forEach(l=>{const ts=T.filter(t=>t.level===l);if(!ts.length)return;h+='<h2 style="margin:18px 0 8px">'+l+'</h2>'+ts.map(t=>{const p=PG[t.id]||{},lock=!t.free&&!isP();return '<button type="button" class="tc" data-a="open" data-id="'+t.id+'"><span class="ic">'+t.ic+'</span><span style="flex:1"><b>'+t.title+'</b>'+(t.free?' <span class="pill">Percuma</span>':'')+'<small>'+(p.l?'📖 ':'▫️ ')+(p.p?'🧮 ':'▫️ ')+(p.q>=.6?'✅ ':'▫️ ')+t.sub+'</small></span><span>'+(lock?'🔒':done(t)?'✅':'›')+'</span></button>'}).join('')});
@@ -1383,6 +1459,70 @@ $('pw').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Pelan
 
 });
 const T={akaun:'MyAccount | MyIlmu',cabaran:"Cabaran | MyIlmu",alat:"Alat Peniaga | MyIlmu",belajar:"Kuiz dan Pencapaian | MyIlmu",tentang:"Tentang | MyIlmu",utama:'MyIlmu | Belajar Bisnes, Simulasi & Kalkulator Untung untuk Peniaga',myplan:'MyPlan | MyIlmu',ebook:'Pusat Ebook | MyIlmu',simulasi:'Makmal Simulasi | MyIlmu'};
+
+/* MyIlmu Learning Boost: ilmu ringkas tambahan pada setiap ruang navigasi. */
+(()=>{
+ const lessons={
+  utama:{tag:'Mula dengan asas',title:'3 perkara sebelum mula berniaga',items:[
+   ['Kenal pelanggan','Siapa yang benar-benar memerlukan produk anda? Nyatakan satu kumpulan pelanggan yang jelas.'],
+   ['Kira kos dahulu','Masukkan bahan, pembungkusan, upah, yuran dan kos penghantaran yang ditanggung.'],
+   ['Uji secara kecil','Uji permintaan dalam kuantiti kecil sebelum menambah modal atau stok.'] ],
+   links:[['Bina pelan','#myplan'],['Belajar topik','#akaun']]},
+  myplan:{tag:'Ilmu perancangan',title:'Jangan keliru antara jualan dan untung',items:[
+   ['Jualan','Jumlah nilai produk yang terjual. Ia belum menolak semua kos.'],
+   ['Untung','Baki selepas kos yang berkaitan ditolak. Kira kos tetap dan kos berubah.'],
+   ['Sasaran realistik','Tetapkan sasaran unit, hasil dan untung yang boleh disemak setiap minggu.']],
+   links:[['Cuba simulasi','#simulasi'],['Buka alat peniaga','#alat']]},
+  ebook:{tag:'Ilmu daripada bacaan',title:'Cara membaca ilmu bisnes supaya boleh digunakan',items:[
+   ['Cari satu idea utama','Jangan cuba menghafal semuanya. Pilih satu konsep yang boleh diuji.'],
+   ['Tulis contoh sendiri','Gunakan produk dan angka contoh yang dekat dengan situasi anda.'],
+   ['Buat tindakan kecil','Selepas membaca, tetapkan satu tindakan dan semak hasilnya.']],
+   links:[['Bina kemahiran','#belajar'],['Semak cabaran','#cabaran']]},
+  simulasi:{tag:'Ilmu membuat keputusan',title:'Simulasi bukan ramalan',items:[
+   ['Uji beberapa senario','Bandingkan keadaan jualan rendah, sederhana dan tinggi.'],
+   ['Ubah satu perkara','Ubah harga atau kos satu demi satu supaya kesannya jelas.'],
+   ['Semak andaian','Angka simulasi ialah contoh. Gantikan dengan data sebenar sebelum membuat keputusan.']],
+   links:[['Kira kos seunit','#myplan'],['Cuba alat peniaga','#alat']]},
+  alat:{tag:'Ilmu operasi',title:'Rekod kecil yang menyelamatkan modal',items:[
+   ['Rekod setiap jualan','Catat tarikh, produk, kuantiti dan jumlah diterima.'],
+   ['Simpan bukti kos','Simpan resit pembelian, pembungkusan, yuran dan penghantaran.'],
+   ['Semak mingguan','Bandingkan jualan, kos, stok dan baki tunai setiap minggu.']],
+   links:[['Semak MyPlan','#myplan'],['Uji ilmu','#akaun']]},
+  cabaran:{tag:'Ilmu praktikal',title:'Belajar daripada ujian kecil',items:[
+   ['Tetapkan hipotesis','Contoh: gambar produk yang lebih jelas mungkin meningkatkan pertanyaan.'],
+   ['Tetapkan tempoh','Uji dalam tempoh yang sama supaya perbandingan lebih adil.'],
+   ['Catat hasil','Bandingkan pertanyaan, jualan dan kos. Teruskan hanya jika hasilnya munasabah.']],
+   links:[['Buka cabaran','#cabaran'],['Semak kuiz','#belajar']]},
+  belajar:{tag:'Ilmu pengukuhan',title:'Cara menguasai satu konsep',items:[
+   ['Faham istilah','Terangkan konsep dengan ayat sendiri, bukan sekadar menghafal formula.'],
+   ['Buat latihan','Gunakan contoh angka yang berbeza untuk menguji kefahaman.'],
+   ['Ajar semula','Cuba terangkan konsep itu kepada orang lain dalam masa satu minit.']],
+   links:[['Buka MyAccount','#akaun'],['Cuba simulasi','#simulasi']]},
+  tentang:{tag:'Panduan pengguna',title:'Gunakan MyIlmu dengan bijak',items:[
+   ['Belajar dahulu','Gunakan nota dan simulasi untuk memahami asas sebelum bertindak.'],
+   ['Semak data sendiri','Kadar yuran, harga pembekal dan keadaan pasaran boleh berubah.'],
+   ['Jaga rekod dan privasi','Jangan masukkan kata laluan atau maklumat sensitif dalam latihan.']],
+   links:[['Mula belajar','#akaun'],['Lihat alat','#alat']]},
+  akaun:{tag:'Panduan MyAccount',title:'Belajar, cuba dan nilai kemajuan',items:[
+   ['Learn','Baca pengenalan, istilah, formula dan kesilapan biasa.'],
+   ['Practice','Masukkan angka contoh dan lihat perubahan keputusan.'],
+   ['Analyze','Baca analisis dan tindakan dicadangkan sebelum mencuba kuiz.']],
+   links:[['Ke MyPlan','#myplan'],['Ke Makmal Simulasi','#simulasi']]}
+ };
+ const style=document.createElement('style');
+ style.textContent='.mi-learn-extra{margin:22px 0 8px;padding:18px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,var(--surface-2),var(--surface));}.mi-learn-extra .mi-learn-tag{display:inline-flex;padding:4px 9px;border-radius:99px;background:var(--brand-soft);color:var(--brand);font-size:.74rem;font-weight:800;letter-spacing:.04em}.mi-learn-extra h2{margin:9px 0 12px;font-size:1.25rem;line-height:1.3}.mi-learn-extra details{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin:8px 0;background:var(--surface)}.mi-learn-extra summary{font-weight:750;cursor:pointer}.mi-learn-extra details p{margin:7px 0 0;color:var(--muted);font-size:.92rem}.mi-learn-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}.mi-learn-actions a{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:11px;background:var(--fill);color:#fff;text-decoration:none;font-weight:750;font-size:.86rem;border:1px solid var(--fill)}.mi-learn-actions a.alt{background:transparent;color:var(--brand);border-color:var(--line)}.mi-learn-actions a:focus-visible,.mi-learn-extra summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}';
+ document.head.append(style);
+ Object.entries(lessons).forEach(([name,data])=>{
+  const host=H[name],root=host&&host.shadowRoot;if(!root||root.getElementById('mi-learn-extra'))return;
+  const main=root.querySelector('main')||root;
+  const section=document.createElement('section');section.className='mi-learn-extra';section.id='mi-learn-extra';
+  section.innerHTML='<span class="mi-learn-tag">'+data.tag+'</span><h2>💡 '+data.title+'</h2>'+
+   data.items.map((x,i)=>'<details><summary>'+String(i+1)+'. '+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+
+   '<div class="mi-learn-actions">'+data.links.map((x,i)=>'<a class="'+(i?'alt':'')+'" href="'+x[1]+'">'+x[0]+' →</a>').join('')+'</div>';
+  main.append(section);
+ });
+})();
+
 function route(){
  let h=window.__pg||location.hash.slice(1);if(!H[h])h='utama';if(!['utama','simulasi','tentang','akaun'].includes(h)&&window.lockGate&&window.lockGate()){h='utama'}
  Object.keys(H).forEach(n=>H[n].hidden=n!==h);
