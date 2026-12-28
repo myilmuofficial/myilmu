@@ -1873,7 +1873,7 @@ body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
 </style>
 <script id="gatejs">
-/* MyIlmu v2.6.0 — akses berbayar disahkan server; percubaan 4 kali disediakan sebagai preview peranti. */
+/* MyIlmu v2.7.0 — akses berbayar disahkan server; percubaan 4 kali disediakan sebagai preview peranti. */
 (()=>{
 const G=i=>document.getElementById(i),gate=G('gate'),ack=G('gateAck'),btn=G('btnBeliAksesGate'),msg=G('gateMsg');
 const store=n=>({get:k=>{try{return window[n].getItem(k)}catch(e){return null}},set:(k,v)=>{try{window[n].setItem(k,v)}catch(e){}},del:k=>{try{window[n].removeItem(k)}catch(e){}}});
@@ -2013,6 +2013,31 @@ if($){const r=H.pelaburan.shadowRoot,f=()=>{const w=[...r.querySelectorAll('.v .
 }
 /* Menu Lagi: akses ke lima pusat */
 const mn=document.getElementById('mnav');if(mn)new MutationObserver(()=>{if(!mn.classList.contains('open')||mn.querySelector('[href="#solusi"]'))return;[['pelaburan','Pelaburan'],['pengiraan','Pengiraan'],['wang','Money Management'],['roadmap','Roadmap'],['solusi','Solusi']].forEach(([h,t])=>{const a=document.createElement('a');a.href='#'+h;a.textContent=t;mn.append(a)})}).observe(mn,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+<script id="v270">
+/* MyIlmu v2.7.0: hero baharu, kajian kes, kamus */
+(()=>{
+const root=n=>H[n]&&H[n].shadowRoot,el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d};
+const u=root('utama'),p=u&&u.querySelector('.mi-hero-panel');
+if(p){const act=p.querySelector('.mi-hero-actions'),s=document.createElement('style');
+s.textContent='.mi-hero-panel.n{background:#0d3326;color:#fff;border:0;display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));align-items:center}.n h1{margin:0 0 12px;font-size:clamp(2rem,6vw,3.4rem);line-height:1.08;letter-spacing:-.04em}.n .t{color:#d5e8de;line-height:1.6}.n .r{background:#fffdf4;color:#14261e;border-radius:4px;padding:18px;border-top:6px solid #c9a227}.n .r label{display:block;margin:10px 0;font-weight:600}.n .r input{width:100%;accent-color:#12875a}.n .r output{float:right}.n .z{border-top:2px dashed #9aa89f;margin-top:14px;padding-top:12px;font-size:1.8rem;font-weight:800}.n .mi-hero-actions a{color:#fff}.n .mi-hero-cta{background:#c9a227;color:#14261e!important}';
+const f=[['h','Harga jual seunit (RM)',1,30,.5,6],['k','Kos seunit (RM)',.5,25,.5,3.5],['q','Unit terjual sehari',0,200,5,40]];
+p.textContent='';p.classList.add('n');
+const l=el('<h1>Kira dulu untungnya, baru mula berniaga.</h1><p class="t">Belajar kos, harga dan aliran tunai melalui latihan, simulasi dan contoh peniaga Malaysia.</p>');if(act)l.append(act);
+const r=el('<b>Cuba sekarang: gerai contoh</b>'+f.map(x=>'<label>'+x[1]+'<output></output><input id="'+x[0]+'" type="range" min="'+x[2]+'" max="'+x[3]+'" step="'+x[4]+'" value="'+x[5]+'"></label>').join('')+'<div class="z" aria-live="polite"></div><small>Untung kasar sehari, sebelum sewa, upah dan belanja lain.</small>');r.className='r';p.append(s,l,r);
+const calc=()=>{const v=f.map((x,i)=>{const n=+r.querySelectorAll('input')[i].value;r.querySelectorAll('output')[i].textContent=n;return n}),g=(v[0]-v[1])*v[2];r.querySelector('.z').textContent=(g<0?'Rugi RM':'Untung RM')+Math.abs(g).toFixed(2)};r.addEventListener('input',calc);calc()}
+
+/* Kajian kes dan kamus pada halaman Pembelajaran */
+const b=root('belajar');if(!b)return;
+const K=[['Gerai nasi lemak: jualan jatuh','Jualan turun daripada 80 ke 50 bungkus selama dua minggu.',[['Potong harga serta-merta','Margin mengecil dan punca sebenar belum diketahui.'],['Tanya pelanggan dan semak waktu jualan','Langkah terbaik untuk mula: murah dan mencari punca.'],['Tambah lima menu baharu','Kos dan pembaziran boleh naik.']]],
+['Kedai dalam talian: stok tersadai','Tudung bernilai RM900 tidak bergerak selama tiga bulan.',[['Pesan warna baharu dahulu','Lebih banyak modal terikat.'],['Uji set gabungan selepas kira margin','Munasabah: melepaskan stok sambil menjaga margin.'],['Simpan sahaja','Tunai kekal terikat dalam stok.']]],
+['Servis cetak: untung tapi tiada tunai','Pelanggan korporat membayar selepas 60 hari, pembekal mahu bayaran dalam 14 hari.',[['Terima lebih banyak pesanan kredit','Jurang tunai makin besar.'],['Minta deposit dan runding tarikh bayaran','Munasabah: merapatkan jurang tunai.'],['Guna wang peribadi tanpa rekod','Kedudukan sebenar perniagaan jadi kabur.']]]];
+const G={'Aliran tunai':'Wang yang benar-benar masuk dan keluar.','Modal pusingan':'Wang untuk operasi harian.','Margin':'Untung sebagai peratus harga jual.','Markup':'Tambahan harga atas kos.','Kos tetap':'Kos yang tidak berubah mengikut jualan, contohnya sewa.','Kos berubah':'Kos yang naik mengikut jumlah unit.','Titik pulang modal':'Jualan yang cukup untuk menampung semua kos.','Susut nilai':'Penurunan nilai aset dari masa ke masa.','Dividen':'Bahagian keuntungan syarikat kepada pemegang saham.','Likuiditi':'Sejauh mana aset mudah ditukar kepada tunai.'};
+const w=el('<style>.x{margin:18px 0}.x details{border-bottom:1px solid var(--line);padding:10px 0}.x summary{font-weight:700;cursor:pointer}.x button,.x input{display:block;width:100%;box-sizing:border-box;text-align:left;font:inherit;padding:11px;margin:6px 0;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--text)}</style><h2>Anda peniaganya: apa tindakan anda?</h2>'+K.map((k,i)=>'<details><summary>'+k[0]+'</summary><p>'+k[1]+'</p>'+k[2].map((o,j)=>'<button data-k="'+i+'" data-o="'+j+'">'+o[0]+'</button>').join('')+'<p role="status"></p></details>').join('')+'<h2>Kamus perniagaan</h2><input type="search" placeholder="Cari istilah" aria-label="Cari istilah"><dl></dl>');w.className='x wrap';
+(b.querySelector('main')||b).prepend(w);
+w.addEventListener('click',e=>{const t=e.target.closest('[data-k]');if(t)t.parentNode.querySelector('[role=status]').textContent=K[t.dataset.k][2][t.dataset.o][1]});
+const q=w.querySelector('input'),dl=w.querySelector('dl'),list=()=>{const a=Object.entries(G).filter(x=>x.join(' ').toLowerCase().includes(q.value.toLowerCase()));dl.innerHTML=a.map(x=>'<dt><b>'+x[0]+'</b></dt><dd>'+x[1]+'</dd>').join('')||'<dt>Tiada istilah sepadan. Cuba perkataan lain.</dt>'};q.oninput=list;list();
 })();
 </script>
 </body>
