@@ -15,9 +15,10 @@ tajuk:'Harga pengenalan'
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="MyIlmu"><meta name="theme-color" content="#147a4b">
-<meta name="description" content="MyIlmu ialah ruang pembelajaran perniagaan dengan nota, kalkulator kos, simulasi dan latihan praktikal.">
+<meta name="description" content="MyIlmu ialah ruang pembelajaran perniagaan dengan nota, kalkulator, pendidikan pelaburan, pengurusan wang, perancangan dan latihan praktikal.">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="icon" href="icon-192.png" type="image/png">
+<meta name="application-version" content="2.5.0">
 <title>MyIlmu | Belajar Perniagaan, Simulasi &amp; Kalkulator Untung untuk Peniaga</title>
 <link rel="canonical" href="https://myilmuofficial.github.io/myilmu/">
 <meta name="robots" content="index,follow">
@@ -60,6 +61,36 @@ a{color:inherit}
 .wrap{width:min(100% - 36px,960px);margin:0 auto}
 .eyebrow{color:var(--brand);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
 .hero{padding:54px 0 38px}
+.mi-hero-panel{position:relative;overflow:hidden;padding:clamp(22px,5vw,46px);border:1px solid var(--line);border-radius:28px;background:radial-gradient(ellipse at 88% 8%,rgba(75,196,135,.18),transparent 38%),linear-gradient(135deg,var(--surface),var(--surface-2));box-shadow:0 22px 60px rgba(0,0,0,.10)}
+.mi-hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mi-live{display:inline-flex;align-items:center;gap:8px;padding:7px 11px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:.76rem;font-weight:700}
+.mi-live i{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.mi-hero h1{max-width:790px;margin:24px 0 14px;font-size:clamp(2.25rem,7vw,4.5rem);letter-spacing:-.065em;line-height:1.02}
+.mi-hero h1 em{display:inline;color:var(--brand);font-style:normal}
+.mi-hero .lead{max-width:680px;font-size:clamp(1rem,2vw,1.12rem)}
+.mi-hero-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:25px}
+.mi-hero-cta{display:inline-flex;align-items:center;gap:16px;padding:13px 17px;border-radius:12px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;box-shadow:0 8px 24px rgba(20,122,75,.2)}
+.mi-hero-cta:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.mi-hero-link{color:var(--brand);font-weight:750;text-decoration:none}
+.mi-hero-proof{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:28px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:.83rem}
+.mi-hero-proof b{color:var(--brand);margin-right:6px}
+.mi-use-section{padding-top:12px}
+.mi-use-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:12px}
+.mi-use-card{display:flex;flex-direction:column;gap:9px;min-height:190px;padding:19px;border:1px solid var(--line);border-radius:17px;background:var(--surface);text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}
+.mi-use-card:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.mi-use-no{color:var(--brand);font-size:.75rem;font-weight:850;letter-spacing:.12em}
+.mi-use-card strong{font-size:1.05rem;letter-spacing:-.02em}
+.mi-use-card span:not(.mi-use-no){color:var(--muted);font-size:.9rem;line-height:1.5}
+.mi-use-card i{margin-top:auto;color:var(--brand);font-size:.83rem;font-style:normal;font-weight:800}
+
+.mi-check-section{padding-top:8px}
+.mi-check-list{display:grid;gap:10px}
+.mi-check-list article{display:grid;grid-template-columns:42px 1fr;gap:13px;padding:16px 18px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}
+.mi-check-list article>b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--brand-soft);color:var(--brand);font-size:.78rem}
+.mi-check-list strong{display:block;margin:1px 0 3px}
+.mi-check-list p{margin:0;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){.mi-hero-panel{border-radius:20px}.mi-hero{padding-top:25px}.mi-hero-proof{gap:9px 14px}}
+
 .hero h1{font-size:clamp(2rem,7vw,3.6rem);line-height:1.08;letter-spacing:-.055em;margin:9px 0 15px;max-width:780px}
 .hero h1 em{font-style:normal;color:var(--brand)}
 .lead{color:var(--muted);font-size:1.04rem;max-width:680px;margin:0}
@@ -125,7 +156,7 @@ body.focus-mode .utility-dock:hover{opacity:1}
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Selamat datang ke MyIlmu</h2><div id="gv0"><p>Sila baca sebelum membuat bayaran.</p><div class="nota" tabindex="0"><h3>1. Pengenalan</h3><p>MyIlmu ialah platform pembelajaran perniagaan dalam bentuk ringkasan, simulasi dan latihan supaya lebih menarik dan mudah difahami.</p><h3>2. Tujuan MyIlmu</h3><p>Memudahkan peniaga baru bermula dan mengenali dunia perniagaan: cara ia berjalan, risiko, tanggungjawab, disiplin dan ilmu yang perlu ada sebelum perniagaan berkembang.</p><h3>3. Penerbit</h3><p>MyIlmu dihasilkan oleh seorang individu, bukan syarikat.</p><h3>4. Tanggungjawab pengguna</h3><p>MyIlmu tidak menjamin keuntungan atau kejayaan, dan tidak membantu keusahawanan anda 100%. Simulasi dan kiraan hanyalah panduan. Keputusan perniagaan ialah tanggungjawab anda.</p><h3>5. Bukan pengganti</h3><p>MyIlmu bukan pengganti buku teks, kelas atau ilmu di media sosial.</p><h3>6. Dalam perkembangan</h3><p>MyIlmu masih dibangunkan dan mungkin ada kekurangan. Kami sentiasa berusaha memberikan yang terbaik.</p><h3>7. Larangan jual semula</h3><p>Akses dan kandungan untuk pembelajaran anda sahaja, dilarang dijual semula atau diedarkan.</p><p><b>Terima kasih</b> kerana mempercayai dan menggunakan MyIlmu.</p></div><label><input type="checkbox" id="gateAck" autocomplete="off"><span>Saya sudah baca dan faham</span></label><button type="button" id="btnBeliAksesGate" class="g2" disabled>🔑 Beli Akses / Semak Kod Akses</button><p class="gsm" id="gateMsg" role="status" hidden></p></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Selamat datang ke MyIlmu</h2><div id="gv0"><p>Sila baca sebelum membuat bayaran.</p><div class="nota" tabindex="0"><h3>1. Pengenalan</h3><p>MyIlmu ialah platform pembelajaran perniagaan dalam bentuk ringkasan, simulasi dan latihan supaya lebih menarik dan mudah difahami.</p><h3>2. Tujuan MyIlmu</h3><p>Memudahkan peniaga baru bermula dan mengenali dunia perniagaan: cara ia berjalan, risiko, tanggungjawab, disiplin dan ilmu yang perlu ada sebelum perniagaan berkembang.</p><h3>3. Penerbit</h3><p>MyIlmu dihasilkan oleh seorang individu, bukan syarikat.</p><h3>4. Tanggungjawab pengguna</h3><p>MyIlmu tidak menjamin keuntungan atau kejayaan, dan tidak membantu keusahawanan anda 100%. Simulasi dan kiraan hanyalah panduan. Keputusan perniagaan ialah tanggungjawab anda.</p><h3>5. Bukan pengganti</h3><p>MyIlmu bukan pengganti buku teks, kelas atau ilmu di media sosial.</p><h3>6. Dalam perkembangan</h3><p>MyIlmu masih dibangunkan dan mungkin ada kekurangan. Kami sentiasa berusaha memberikan yang terbaik.</p><h3>7. Larangan jual semula</h3><p>Akses dan kandungan untuk pembelajaran peribadi anda sahaja. Dilarang menjual semula, berkongsi kod akses, menyalin atau mengedarkan kandungan tanpa kebenaran bertulis.</p><h3>8. Akaun dan kod akses</h3><p>Pengguna bertanggungjawab menjaga e-mel, kod akses dan maklumat pembayaran sendiri. Jangan berkongsi kod akses. MyIlmu boleh menyemak, mengehadkan atau menggantung akses jika terdapat bukti penyalahgunaan, perkongsian tidak dibenarkan atau penipuan.</p><h3>9. Pembayaran dan pengesahan</h3><p>Akses berbayar hanya diberikan selepas pembayaran disahkan melalui sistem rasmi MyIlmu. Resit atau bukti pindahan sahaja tidak bermaksud akses telah diluluskan. Jangan membuat bayaran ke akaun peribadi ejen atau petugas di luar saluran rasmi.</p><h3>10. Percubaan percuma</h3><p>MyIlmu menyediakan sehingga empat pengaktifan percubaan pada pelayar atau peranti yang sama. Percubaan ialah akses pratonton, bukan lesen berbayar. Had pada peranti boleh dipadam melalui tetapan pelayar dan tidak menjamin pencegahan penyalahgunaan merentas peranti.</p><h3>11. Privasi dan data</h3><p>Maklumat yang diperlukan untuk pembayaran, pengesahan akses dan sokongan hendaklah digunakan bagi tujuan operasi MyIlmu. Jangan masukkan kata laluan, nombor kad bank atau maklumat peribadi sensitif ke dalam ruangan latihan atau simulasi.</p><h3>12. Perubahan dan ketersediaan</h3><p>Kandungan, ciri dan harga promosi boleh dikemas kini dari semasa ke semasa. Kami akan berusaha mengekalkan ketersediaan platform, namun gangguan penyelenggaraan, rangkaian atau penyedia perkhidmatan mungkin berlaku.</p><p><b>Terima kasih</b> kerana mempercayai dan menggunakan MyIlmu.</p></div><label><input type="checkbox" id="gateAck" autocomplete="off"><span>Saya sudah baca dan faham</span></label><button type="button" id="btnBeliAksesGate" class="g2" disabled>🔑 Beli Akses / Semak Kod Akses</button><p class="gsm" id="gateMsg" role="status" hidden></p></div>
 <p class="gsm">Tak boleh masuk? Buka laman ini terus dalam Chrome (bukan dari dalam WhatsApp atau aplikasi lain).</p><p class="gsm">Dilarang menjual semula atau mengedarkan. Soalan: <b>010-774 7246</b></p></div></div>
 <div id="sr" hidden><div class="gb sr"><input id="si" type="search" placeholder="Cari alat atau halaman..." aria-label="Cari"><div id="sl" style="margin-top:10px"></div></div></div>
 <header class="site-header"><div class="site-header-inner">
@@ -311,48 +342,63 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold-fill);outline-
 .mi-steps h3{margin:0 0 4px;font-size:1.02rem}
 .mi-steps p{margin:0;color:var(--muted)}
 @media(max-width:620px){.hero{padding:18px 0 6px}.mi-dash{padding:16px}.mi-promo-in{padding:16px}}
+
+.mi-dash{margin:12px auto 46px;padding:22px;border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 96%,var(--brand-soft)),var(--surface));box-shadow:0 18px 48px #071b1010}
+.mi-dash-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}.mi-dash-head h2,.mi-principles h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.15;letter-spacing:-.04em;margin:5px 0 8px}.mi-dash-head .section-intro{margin:0;max-width:600px}.mi-live{white-space:nowrap;border:1px solid var(--line);border-radius:99px;padding:7px 11px;font-size:.76rem;font-weight:750;color:var(--muted)}.mi-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:6px;box-shadow:0 0 0 4px color-mix(in srgb,var(--success) 15%,transparent)}
+.mi-dash-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.mi-dash-card{min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:7px;padding:17px;border-radius:18px;text-decoration:none;background:var(--surface);border:1px solid var(--line);transition:transform .18s,border-color .18s,box-shadow .18s}.mi-dash-card:hover{transform:translateY(-3px);border-color:var(--brand);box-shadow:0 12px 28px #071b1014}.mi-dash-card strong{font-size:1.08rem;letter-spacing:-.02em}.mi-dash-card>span:not(.mi-dash-icon){font-size:.86rem;color:var(--muted);line-height:1.48}.mi-dash-card>b{font-size:.82rem;color:var(--brand);margin-top:auto;padding-top:5px}.mi-dash-icon{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);font-size:1.25rem;font-weight:900}.mi-dash-kicker{font-size:.68rem!important;text-transform:uppercase;letter-spacing:.1em;font-weight:850;color:var(--brand)!important}.mi-dash-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;margin-top:13px;border-radius:16px;background:var(--surface-2)}.mi-dash-foot p{margin:4px 0 0;color:var(--muted);font-size:.88rem}.mi-dash-foot a{font-weight:800;color:var(--brand);text-decoration:none;white-space:nowrap}.mi-principles{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;padding:10px 0 48px}.mi-principles>div:first-child>p{color:var(--muted);max-width:38em}.mi-principle-list{display:grid;gap:9px}.mi-principle-list article{display:flex;gap:14px;align-items:flex-start;padding:13px 15px;border:1px solid var(--line);border-radius:15px;background:var(--surface)}.mi-principle-list article>b{color:var(--gold);font-size:.83rem;letter-spacing:.06em}.mi-principle-list article div{display:grid;gap:2px}.mi-principle-list article span{font-size:.86rem;color:var(--muted)}
+@media(max-width:700px){.mi-dash{padding:16px;margin-top:8px;border-radius:20px}.mi-dash-head{display:block}.mi-live{display:inline-block;margin-top:12px}.mi-dash-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mi-dash-card{padding:13px;border-radius:15px}.mi-dash-foot{display:block}.mi-dash-foot a{display:inline-block;margin-top:10px}.mi-principles{grid-template-columns:1fr;gap:15px;padding-bottom:34px}}
+@media(max-width:380px){.mi-dash-grid{grid-template-columns:1fr}}
+
+.mi-learning-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.mi-learning-grid .mi-dash-card{min-height:205px;padding:19px;background:linear-gradient(155deg,var(--surface),color-mix(in srgb,var(--surface-2) 75%,transparent));}
+.mi-learning-grid .mi-dash-card:nth-child(1) .mi-dash-icon{color:#d9b45e;background:#302918}
+.mi-learning-grid .mi-dash-card:nth-child(2) .mi-dash-icon{color:#69c9f0;background:#142b35}
+.mi-learning-grid .mi-dash-card:nth-child(3) .mi-dash-icon{color:#4bd69b;background:#103324}
+.mi-learning-grid .mi-dash-card:nth-child(4) .mi-dash-icon{color:#b8a2ff;background:#27203b}
+.mi-learning-grid .mi-dash-card:nth-child(5) .mi-dash-icon{color:#f0a38d;background:#38231e}
+.mi-learning-grid .mi-dash-card>b{margin-top:auto}
+@media(max-width:359px){.mi-learning-grid{grid-template-columns:1fr}.mi-learning-grid .mi-dash-card{min-height:0}}
+.mi-learning-grid .mi-dash-card:nth-child(5){grid-column:1/-1}
+
 </style><main class="wrap">
- <section class="hero">
-  <div class="hero-panel">
-   <div class="eyebrow">Learn. Plan &amp; Grow.</div>
-   <h1>Ilmu perniagaan yang lebih mudah difahami.</h1>
-   <p class="lead">MyIlmu ialah platform pembelajaran praktikal untuk memahami asas perniagaan, mengira kos, merancang keuntungan, memasarkan produk dan mengurus perniagaan dengan lebih baik.</p>
-   <nav class="mi-quick" aria-label="Pintasan utama">
-    <a class="mi-cap primary" href="#myplan"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span><span>MyPlan</span></a>
-    <a class="mi-cap" href="#ebook"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span><span>Pusat Ebook</span></a>
-    <a class="mi-cap" href="#simulasi"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></span><span>Makmal Simulasi</span></a>
-    <a class="mi-cap" href="#helper"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.2 1 2.1h5c0-.9.3-1.5 1-2.1A6 6 0 0 0 12 3z"/></svg></span><span>MyHelper</span></a>
-   </nav>
+ <section class="hero mi-hero">
+  <div class="hero-panel mi-hero-panel">
+   <div class="mi-hero-top"><span class="eyebrow">MYILMU · PUSAT PEMBELAJARAN PERNIAGAAN</span><span class="mi-live"><i></i> Belajar secara praktikal</span></div>
+   <h1>Bina kefahaman perniagaan. <em>Uji sebelum bertindak.</em></h1>
+   <p class="lead">Daripada idea pertama hingga pengurusan jualan, MyIlmu membantu anda memahami angka, merancang langkah dan membuat keputusan dengan lebih teratur — melalui nota, alat interaktif, simulasi dan latihan.</p>
+   <div class="mi-hero-proof"><span><b>01</b> Fahami konsep</span><span><b>02</b> Cuba alat</span><span><b>03</b> Nilai keputusan</span></div>
+
   </div>
  </section>
 
- <section class="section" id="mula">
-  <h2>Pilih tempat untuk bermula</h2>
-  <p class="section-intro">Gunakan alat dan bahan yang tersedia mengikut keperluan pembelajaran anda.</p>
-  <div class="mi-grid">
-   <article class="mi-res">
-    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15l4-4 3 3 5-6"/></svg></span>
-    <span class="pill">Alat praktikal</span>
-    <h3>MyPlan</h3>
-    <p>Kuasai lapan topik asas perniagaan. Cuba kalkulator kos seunit, harga jual, margin, sasaran keuntungan dan perancangan jangka panjang.</p>
-    <a class="mi-btn" href="#myplan">Buka MyPlan</a>
-   </article>
-   <article class="mi-res">
-    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5z"/><path d="M20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/></svg></span>
-    <span class="pill">Bahan pembelajaran</span>
-    <h3>Pusat Ebook Interaktif</h3>
-    <p>Belajar melalui simulasi harga dan untung, simulasi iklan, penjana kapsyen serta latihan komunikasi pelanggan.</p>
-    <a class="mi-btn" href="#ebook">Teroka bahan</a>
-   </article>
-   <article class="mi-res">
-    <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8"/></svg></span>
-    <span class="pill">Baharu</span>
-    <h3>Makmal Simulasi</h3>
-    <p>Sepuluh simulasi (tiga baharu: titik pulang modal, gaji sendiri, krisis yuran): risiko jualan, aliran tunai, diskaun, harga terbaik, pelanggan setia, stok harian dan corong jualan.</p>
-    <a class="mi-btn" href="#simulasi">Masuk makmal</a>
-   </article>
+ <section class="mi-dash wrap" id="dashboard-ringkas" aria-labelledby="dashTitle">
+  <div class="mi-dash-head"><div><span class="eyebrow">Ruang kerja anda</span><h2 id="dashTitle">Ruang ilmu dan pengurusan</h2><p class="section-intro">Lima ruang khusus untuk belajar, mengira, mengurus kewangan, merancang dan menyelesaikan masalah perniagaan.</p></div><span class="mi-live"><i></i> 5 ruang khusus</span></div>
+  <div class="mi-dash-grid mi-learning-grid">
+   <a class="mi-dash-card" href="#pelaburan"><span class="mi-dash-icon">↗</span><span class="mi-dash-kicker">AKADEMI 01</span><strong>Asas Pelaburan</strong><span>Fahami saham, risiko, dividen, kepelbagaian dan pelaburan patuh Syariah melalui pembelajaran serta portfolio maya.</span><b>Masuk akademi →</b></a>
+   <a class="mi-dash-card" href="#pengiraan"><span class="mi-dash-icon">∑</span><span class="mi-dash-kicker">AKADEMI 02</span><strong>Matematik Perniagaan</strong><span>Belajar mengira kos, peratus, margin, untung dan titik pulang modal dengan latihan langkah demi langkah.</span><b>Belajar mengira →</b></a>
+   <a class="mi-dash-card" href="#wang"><span class="mi-dash-icon">▤</span><span class="mi-dash-kicker">PENGURUSAN KEWANGAN</span><strong>Money Management</strong><span>Asingkan pendapatan kepada tabung, tetapkan kadar peruntukan dan bina sasaran simpanan.</span><b>Urus pendapatan →</b></a>
+   <a class="mi-dash-card" href="#roadmap"><span class="mi-dash-icon">⌖</span><span class="mi-dash-kicker">PERANCANGAN</span><strong>Business Roadmap</strong><span>Bina hala tuju, jadual tindakan, tarikh sasaran dan rekod perkembangan perniagaan.</span><b>Bina hala tuju →</b></a>
+   <a class="mi-dash-card" href="#solusi"><span class="mi-dash-icon">✧</span><span class="mi-dash-kicker">PENYELESAIAN</span><strong>Pusat Solusi Perniagaan</strong><span>Kenal pasti masalah, cari punca dan susun langkah penyelesaian yang boleh diuji.</span><b>Cari penyelesaian →</b></a>
   </div>
-  <div class="mi-note"><strong>Nota:</strong> Semua bahan yang dipaparkan di sini disediakan untuk tujuan pembelajaran. Angka dalam simulasi ialah contoh dan bukan jaminan hasil perniagaan sebenar.</div>
+  <div class="mi-dash-foot"><div><strong>Cadangan laluan pembelajaran</strong><p>Fahami konsep → buat pengiraan → urus wang → bina hala tuju → uji penyelesaian.</p></div></div>
+ </section>
+
+ <section class="mi-principles wrap" aria-label="Prinsip pembelajaran MyIlmu">
+  <div><span class="eyebrow">Cara menggunakan MyIlmu</span><h2>Belajar dengan faham, bukan sekadar menekan butang.</h2><p>Gunakan setiap nota, kiraan dan simulasi sebagai alat berfikir. Semak andaian, bandingkan pilihan dan catat keputusan sebelum mengambil tindakan sebenar.</p></div>
+  <div class="mi-principle-list"><article><b>01</b><div><strong>Fahami konsep</strong><span>Kenal pasti istilah, tujuan dan batas sesuatu kaedah.</span></div></article><article><b>02</b><div><strong>Masukkan data yang munasabah</strong><span>Bezakan kos tetap, kos berubah, jualan dan tunai.</span></div></article><article><b>03</b><div><strong>Uji beberapa senario</strong><span>Jangan bergantung pada satu anggaran atau andaian.</span></div></article><article><b>04</b><div><strong>Semak sebelum bertindak</strong><span>Bandingkan hasil simulasi dengan keadaan sebenar.</span></div></article></div>
+ </section>
+
+ <section class="section mi-check-section">
+  <span class="eyebrow">PANDUAN ASAS</span>
+  <h2>Lima semakan sebelum memulakan jualan</h2>
+  <p class="section-intro">Gunakan senarai ini sebagai titik mula. Ia bukan jaminan kejayaan, tetapi membantu mengurangkan keputusan yang dibuat secara terburu-buru.</p>
+  <div class="mi-check-list">
+   <article><b>01</b><div><strong>Kenal pasti pelanggan</strong><p>Siapakah yang mungkin membeli, masalah apa yang produk selesaikan dan mengapa mereka memilih tawaran anda?</p></div></article>
+   <article><b>02</b><div><strong>Kira kos sebenar</strong><p>Masukkan bahan, pembungkusan, upah, penghantaran, komisen, pembaziran dan kos operasi yang berkaitan.</p></div></article>
+   <article><b>03</b><div><strong>Uji harga dan margin</strong><p>Bezakan hasil jualan, untung kasar dan untung bersih. Jualan tinggi tidak semestinya bermaksud untung tinggi.</p></div></article>
+   <article><b>04</b><div><strong>Sediakan aliran tunai</strong><p>Rancang masa duit diterima dan masa bayaran perlu dibuat. Perniagaan boleh untung di atas kertas tetapi kekurangan tunai.</p></div></article>
+   <article><b>05</b><div><strong>Mulakan secara terkawal</strong><p>Uji permintaan dalam skala yang mampu ditanggung, rekod maklum balas dan baiki tawaran sebelum menambah komitmen.</p></div></article>
+  </div>
  </section>
 
  <section class="section">
@@ -837,75 +883,52 @@ canvas{width:100%;height:160px;display:block;margin:8px 0 12px}
 <div id="panels"></div>
 <div class="notice"><strong>Nota:</strong> Simulasi ini untuk belajar. Model sebenar lebih rumit, jadi ujilah dalam skala kecil dahulu. Pilihan slider disimpan pada peranti ini sahaja.</div>
 </main></template>
-<script id="gatejs">
-/* ===== Gate akses (satu-satunya kod gate) ===== */
-(()=>{
-const G=i=>document.getElementById(i),gate=G('gate'),ack=G('gateAck'),btn=G('btnBeliAksesGate'),msg=G('gateMsg');
-const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-const C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:''},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat);
-window.MI_PRICE={on:ON,price:'RM'+(ON?C.hargaPromo:C.harga),full:'RM'+C.harga,tajuk:C.tajuk||'',tamat:C.tamat||''};
 
-/* Kod rujukan ejen */
-const ref=new URLSearchParams(location.search).get('ref');
-try{if(ref)sessionStorage.setItem('myilmu-ref',ref)}catch(e){}
-const payUrl=()=>{let r=ref;try{r=r||sessionStorage.getItem('myilmu-ref')}catch(e){}return 'bayar.html'+(r?'?ref='+encodeURIComponent(r):'')};
 
-/* Pelanggan lama (kod manual yang sudah disimpan di peranti) kekal boleh masuk */
-const lama=()=>{const x=LS.get('myilmu-akses');if(!x)return false;const p=x.split('|'),s=p[0]+'|MyIlmu-Rahsia-2026';let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return p[1]==='MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)};
-const creds=()=>{const email=LS.get('myilmu_access_email'),payment_ref=LS.get('myilmu_access_ref');return email&&payment_ref?{email,payment_ref}:null};
-const tanda=c=>c.email+'|'+c.payment_ref;
-let ok=false;
-window.paid=()=>ok;
+<template id="t-pelaburan"><style>
+*{box-sizing:border-box}.w{max-width:850px;margin:auto;padding:28px 18px 55px}h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.05em;line-height:1.1;margin:7px 0 10px}h2{font-size:1.2rem;margin:0 0 8px}.eyebrow{color:var(--brand);font-weight:850;font-size:.76rem;letter-spacing:.1em}.lead,.muted{color:var(--muted)}.panel{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.tile{padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}.tile b{display:block;margin-bottom:4px}.tag{font-size:.74rem;color:var(--brand);font-weight:800}.note{padding:12px 14px;background:var(--surface-2);border-left:3px solid var(--gold);border-radius:9px;color:var(--muted);font-size:.88rem}.r{display:flex;gap:10px;flex-wrap:wrap}.r>*{flex:1;min-width:150px}label{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}input,select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.btn{border:0;border-radius:11px;background:var(--fill);color:#fff;padding:11px 15px;font-weight:800;cursor:pointer;margin-top:10px}.result{font-size:1.35rem;font-weight:850;color:var(--brand)}details{border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0}summary{font-weight:750;cursor:pointer}
+</style><main class="w"><span class="eyebrow">AKADEMI 01 · ILMU KEWANGAN</span><h1>Asas Pelaburan</h1><p class="lead">Kenali cara pelaburan berfungsi, bagaimana risiko dan pulangan berkait, serta cara menilai sesuatu pilihan dengan lebih berhati-hati.</p>
+<div class="panel"><h2>Empat konsep asas</h2><div class="grid"><article class="tile"><span class="tag">01 · ASET</span><b>Saham</b><span class="muted">Pemilikan sebahagian kecil dalam sesebuah syarikat.</span></article><article class="tile"><span class="tag">02 · PULANGAN</span><b>Dividen</b><span class="muted">Agihan keuntungan yang mungkin dibuat syarikat; tidak dijamin.</span></article><article class="tile"><span class="tag">03 · RISIKO</span><b>Turun naik</b><span class="muted">Nilai pelaburan boleh meningkat atau menurun.</span></article><article class="tile"><span class="tag">04 · STRATEGI</span><b>Kepelbagaian</b><span class="muted">Mengelakkan pergantungan kepada satu aset atau sektor sahaja.</span></article></div></div>
+<div class="panel"><h2>Simulasi portfolio maya</h2><p class="muted">Uji perubahan nilai menggunakan angka rekaan. Ini latihan matematik, bukan ramalan pasaran atau cadangan membeli aset.</p><label for="iv">Nilai permulaan (RM)</label><input id="iv" type="number" min="1" value="1000"><div class="r"><div><label for="ir">Perubahan nilai (%)</label><input id="ir" type="number" min="-100" step="0.1" value="5"></div><div><label for="iper">Tempoh (tahun)</label><input id="iper" type="number" min="1" max="30" value="3"></div></div><button class="btn" id="icalc">Jalankan simulasi</button><div class="result" id="ires" aria-live="polite">RM1,157.63</div><p class="muted" id="itxt">Anggaran matematik berdasarkan kadar tetap contoh.</p></div>
+<div class="panel"><h2>Perkara yang perlu dikaji</h2><details><summary>Adakah pulangan dijamin?</summary><p class="muted">Tidak. Prestasi lalu dan simulasi tidak menjamin hasil masa hadapan. Harga aset boleh turun dan modal boleh terjejas.</p></details><details><summary>Apakah maksud patuh Syariah?</summary><p class="muted">Penilaian patuh Syariah melihat aktiviti perniagaan dan kriteria kewangan tertentu. Semak senarai rasmi pihak berkuasa yang berkaitan dan status terkini sebelum membuat sebarang keputusan.</p></details><details><summary>Bagaimana mengkaji sesuatu syarikat?</summary><p class="muted">Fahami model perniagaan, sumber pendapatan, hutang, aliran tunai, tadbir urus, persaingan dan risiko industri.</p></details></div>
+<div class="note">Modul ini untuk pendidikan umum. Ia tidak memberi arahan beli/jual, tidak mempromosikan pulangan tertentu dan tidak menggantikan kajian sendiri.</div></main></template>
 
-const INERT='#app,.site-header,.site-footer,#bnav,#mnav,#fab,.utility-dock,#upd,#floatBayar';
-function paint(){
-  gate.hidden=ok;document.body.classList.toggle('gated',!ok);
-  document.querySelectorAll(INERT).forEach(e=>{e.inert=!ok});
-  document.querySelectorAll('#ctaBayar,#floatBayar,#bnav a[href^="bayar.html"],.site-header a[href^="bayar.html"]').forEach(e=>{e.style.display=ok?'none':(e.id==='ctaBayar'?'block':'')});
-  const b=G('bnav');if(b&&b.querySelector('a[href^="bayar.html"]'))b.style.gridTemplateColumns='repeat('+(ok?5:6)+',1fr)';
-}
-function setOk(v){const t=ok!==v;ok=v;paint();if(t&&typeof window.route==='function')try{window.route()}catch(e){}}
-window.lockGate=()=>{if(ok)return false;paint();return true};
+<template id="t-pengiraan"><style>
+*{box-sizing:border-box}.w{max-width:850px;margin:auto;padding:28px 18px 55px}h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.05em;line-height:1.1;margin:7px 0 10px}h2{font-size:1.2rem;margin:0 0 8px}.eyebrow{color:var(--brand);font-weight:850;font-size:.76rem;letter-spacing:.1em}.lead,.muted{color:var(--muted)}.panel{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:14px 0}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button,.btn{border:1px solid var(--line);border-radius:10px;padding:10px 13px;background:var(--surface-2);color:var(--text);font-weight:750;cursor:pointer}.tabs button.on,.btn{background:var(--fill);border-color:var(--fill);color:white}.pane[hidden]{display:none}label{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.r{display:flex;gap:10px}.r>*{flex:1;min-width:0}.result{margin-top:12px;padding:13px;border-radius:12px;background:var(--surface-2)}.result b{display:block;color:var(--brand);font-size:1.35rem}.note{color:var(--muted);font-size:.86rem}
+</style><main class="w"><span class="eyebrow">AKADEMI 02 · MATEMATIK PERNIAGAAN</span><h1>Belajar Mengira</h1><p class="lead">Belajar formula penting dan cuba sendiri. Setiap alat menunjukkan langkah pengiraan supaya pengguna faham dari mana datangnya jawapan.</p>
+<div class="panel"><h2>Pilih topik pengiraan</h2><div class="tabs"><button class="on" data-tab="kos">Kos seunit</button><button data-tab="margin">Margin untung</button><button data-tab="bep">Titik pulang modal</button></div>
+<div class="pane" id="kos"><div class="r"><div><label for="kjumlah">Jumlah kos (RM)</label><input id="kjumlah" type="number" min="0" value="240"></div><div><label for="kunit">Jumlah unit</label><input id="kunit" type="number" min="1" value="30"></div></div><div class="result">Kos seunit <b id="khasil">RM8.00</b><span class="note" id="klangkah">RM240 ÷ 30 unit = RM8.00</span></div></div>
+<div class="pane" id="margin" hidden><div class="r"><div><label for="mharga">Harga jual (RM)</label><input id="mharga" type="number" min="0" value="15"></div><div><label for="mkos">Kos seunit (RM)</label><input id="mkos" type="number" min="0" value="9"></div></div><div class="result">Margin untung kasar <b id="mhasil">40.00%</b><span class="note" id="mlangkah">(RM15 − RM9) ÷ RM15 × 100</span></div></div>
+<div class="pane" id="bep" hidden><div class="r"><div><label for="btetap">Kos tetap sebulan (RM)</label><input id="btetap" type="number" min="0" value="600"></div><div><label for="bharga">Harga jual seunit (RM)</label><input id="bharga" type="number" min="0" value="20"></div><div><label for="bubah">Kos berubah seunit (RM)</label><input id="bubah" type="number" min="0" value="8"></div></div><div class="result">Unit pulang modal <b id="bhasil">50 unit</b><span class="note" id="blangkah">RM600 ÷ (RM20 − RM8) = 50 unit</span></div></div></div>
+<div class="panel"><h2>Kaedah belajar</h2><ol class="muted"><li>Kenal pasti nombor yang diberi.</li><li>Pilih formula yang sesuai.</li><li>Masukkan nombor dan semak unit ukuran.</li><li>Terangkan maksud jawapan dalam situasi perniagaan.</li></ol><p class="note">Angka contoh untuk latihan. Pengiraan sebenar mungkin perlu mengambil kira cukai, yuran, pembaziran dan kos lain.</p></div></main></template>
 
-/* URL & kunci anon dibaca daripada bayar.html (laman sama), jadi tetapan Supabase tidak diubah */
-async function config(){
-  const t=await (await fetch('bayar.html',{cache:'no-cache'})).text();
-  const url=(t.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i)||[])[0];
-  const key=(t.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]+/g)||[]).find(k=>{if(k.startsWith('sb_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}});
-  if(!url||!key)throw new Error('Tetapan Supabase tidak ditemui dalam bayar.html');
-  return{url,key};
-}
-const say=t=>{msg.textContent=t;msg.hidden=!t};
-let busy=false;
-async function semak(){
-  if(lama()){setOk(true);return}
-  const c=creds();
-  if(!c){setOk(false);return}
-  if(LS.get('myilmu-sah')===tanda(c))setOk(true); /* buka segera, termasuk luar talian */
-  else say('Menyemak akses…');
-  if(busy)return;busy=true;
-  try{
-    const{url,key}=await config();
-    const r=await fetch(url+'/functions/v1/check-access',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(c)});
-    const d=await r.json();
-    if(r.ok&&d.success===true&&d.generated_code){LS.set('myilmu-sah',tanda(c));say('');setOk(true)}
-    else if([200,400,403,404].includes(r.status)&&d.success===false){LS.del('myilmu-sah');say('Akses belum disahkan. Tekan butang di atas untuk semak.');setOk(false)}
-    else say('Semakan akses gagal. Cuba semula sebentar lagi.');
-  }catch(e){console.warn('check-access:',e);say('Tidak dapat menyemak akses. Periksa internet, kemudian muat semula.')}
-  finally{busy=false}
-}
+<template id="t-wang"><style>
+*{box-sizing:border-box}.w{max-width:850px;margin:auto;padding:28px 18px 55px}h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.05em;line-height:1.1;margin:7px 0 10px}h2{font-size:1.2rem;margin:0 0 8px}.eyebrow{color:var(--brand);font-weight:850;font-size:.76rem;letter-spacing:.1em}.lead,.muted{color:var(--muted)}.panel{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:14px 0}.r{display:flex;gap:10px;flex-wrap:wrap}.r>*{flex:1;min-width:140px}label{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}input{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}.rows{display:grid;gap:10px}.bucket{padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}.bucket-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.bucket input{max-width:100px}.bar{height:9px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--brand);border-radius:99px}.result{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:9px}.stat{padding:12px;border-radius:12px;background:var(--surface-2)}.stat small{display:block;color:var(--muted)}.stat b{font-size:1.15rem}.btn{border:0;border-radius:10px;background:var(--fill);color:white;padding:11px 14px;font-weight:800;cursor:pointer;margin:9px 7px 0 0}.btn.alt{background:transparent;color:var(--brand);border:1px solid var(--line)}.note{font-size:.85rem;color:var(--muted)}.warn{color:var(--danger);font-weight:750}
+</style><main class="w"><span class="eyebrow">RUANG KEWANGAN · MONEY MANAGEMENT</span><h1>Urus Pendapatan & Tabung</h1><p class="lead">Asingkan pendapatan mengikut tujuan supaya wang operasi, simpanan dan keperluan peribadi tidak bercampur.</p>
+<div class="panel"><h2>1. Masukkan pendapatan yang boleh diagihkan</h2><label for="income">Pendapatan bersih / lebihan selepas komitmen wajib (RM)</label><input id="income" type="number" min="0" value="1000"><p class="note">Gunakan jumlah yang benar-benar tersedia untuk diagihkan, bukan jumlah jualan kasar.</p></div>
+<div class="panel"><h2>2. Tetapkan kadar setiap tabung</h2><p class="note">Contoh permulaan: jumlah kadar perlu tepat 100%. Ubah kadar mengikut keperluan, komitmen dan keadaan sebenar.</p><div class="rows" id="buckets">
+<div class="bucket" data-name="Kecemasan"><div class="bucket-top"><b>Tabung kecemasan</b><label>Kadar % <input class="rate" type="number" min="0" max="100" value="30"></label></div><div class="bar"><i></i></div><b class="amount">RM300.00</b></div>
+<div class="bucket" data-name="Modal pusingan"><div class="bucket-top"><b>Modal pusingan</b><label>Kadar % <input class="rate" type="number" min="0" max="100" value="30"></label></div><div class="bar"><i></i></div><b class="amount">RM300.00</b></div>
+<div class="bucket" data-name="Pemasaran"><div class="bucket-top"><b>Tabung pemasaran</b><label>Kadar % <input class="rate" type="number" min="0" max="100" value="15"></label></div><div class="bar"><i></i></div><b class="amount">RM150.00</b></div>
+<div class="bucket" data-name="Pemilik"><div class="bucket-top"><b>Bayaran pemilik</b><label>Kadar % <input class="rate" type="number" min="0" max="100" value="15"></label></div><div class="bar"><i></i></div><b class="amount">RM150.00</b></div>
+<div class="bucket" data-name="Komitmen"><div class="bucket-top"><b>Komitmen / operasi</b><label>Kadar % <input class="rate" type="number" min="0" max="100" value="10"></label></div><div class="bar"><i></i></div><b class="amount">RM100.00</b></div></div>
+<div class="result" style="margin-top:14px"><div class="stat"><small>Jumlah kadar</small><b id="totalRate">100%</b></div><div class="stat"><small>Jumlah diagihkan</small><b id="totalMoney">RM1,000.00</b></div><div class="stat"><small>Baki belum diagih</small><b id="leftMoney">RM0.00</b></div></div><p id="rateMsg" class="note" aria-live="polite">Kadar seimbang. Anda boleh simpan simulasi ini.</p><button class="btn" id="saveBudget">Simpan pada peranti</button><button class="btn alt" id="exportBudget">Eksport CSV</button></div>
+<div class="panel"><h2>3. Tetapkan sasaran tabung</h2><div class="r"><div><label for="goalName">Nama tabung sasaran</label><input id="goalName" value="Dana kecemasan"></div><div><label for="goalValue">Sasaran (RM)</label><input id="goalValue" type="number" min="1" value="3000"></div></div><div class="result" style="margin-top:12px"><div class="stat"><small>Peruntukan tabung kecemasan / bulan</small><b id="goalMonthly">RM300.00</b></div><div class="stat"><small>Anggaran tempoh</small><b id="goalMonths">10 bulan</b></div></div><p class="note">Anggaran mengandaikan tiada pengeluaran dan kadar peruntukan kekal. Ia bukan jaminan.</p></div>
+<div class="panel"><h2>Prinsip pengurusan wang</h2><ol class="muted"><li>Asingkan wang perniagaan dan wang peribadi.</li><li>Bayar komitmen wajib sebelum membuat peruntukan pilihan.</li><li>Simpan rekod transaksi dan semak baki secara berkala.</li><li>Jangan gunakan tabung kecemasan untuk perbelanjaan rutin.</li></ol></div></main></template>
 
-ack.checked=false;btn.disabled=true;
-ack.addEventListener('change',()=>{btn.disabled=!ack.checked});
-btn.addEventListener('click',()=>{if(ack.checked)location.href=payUrl()});
-/* Semua pautan bayar.html membawa ?ref= */
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="bayar.html"]');if(a)a.href=payUrl()},true);
-addEventListener('pageshow',e=>{ack.checked=false;btn.disabled=true;if(e.persisted)semak()});
-addEventListener('storage',e=>{if(/^myilmu[_-]/.test(e.key||''))semak()});
-addEventListener('load',()=>{paint();setTimeout(paint,600)});
-paint();semak();
-})();
-</script>
+<template id="t-roadmap"><style>
+*{box-sizing:border-box}.w{max-width:850px;margin:auto;padding:28px 18px 55px}h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.05em;line-height:1.1;margin:7px 0 10px}h2{font-size:1.2rem;margin:0 0 8px}.eyebrow{color:var(--brand);font-weight:850;font-size:.76rem;letter-spacing:.1em}.lead,.muted{color:var(--muted)}.panel{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:14px 0}.r{display:flex;gap:10px;flex-wrap:wrap}.r>*{flex:1;min-width:150px}label{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}textarea{min-height:75px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--fill);color:white;padding:11px 14px;font-weight:800;cursor:pointer;margin:9px 7px 0 0}.btn.alt{background:transparent;color:var(--brand);border:1px solid var(--line)}.task{display:grid;grid-template-columns:1fr 130px;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.progress{height:10px;border-radius:99px;background:var(--line);overflow:hidden}.progress i{display:block;height:100%;background:var(--brand)}.note{font-size:.85rem;color:var(--muted)}
+</style><main class="w"><span class="eyebrow">RUANG PERANCANGAN</span><h1>Business Roadmap</h1><p class="lead">Bina hala tuju perniagaan dengan sasaran, tarikh, tugasan dan semakan kemajuan. Maklumat disimpan pada peranti ini.</p>
+<div class="panel"><h2>Profil dan sasaran</h2><label for="businessName">Nama projek / perniagaan</label><input id="businessName" placeholder="Contoh: Roti Ban Mini"><div class="r"><div><label for="businessGoal">Sasaran utama</label><input id="businessGoal" placeholder="Contoh: 100 pelanggan pertama"></div><div><label for="targetDate">Tarikh sasaran</label><input id="targetDate" type="date"></div></div><label for="roadNotes">Catatan hala tuju</label><textarea id="roadNotes" placeholder="Apakah hasil yang mahu dicapai dan mengapa?"></textarea></div>
+<div class="panel"><h2>Jadual tindakan</h2><div class="r"><div><label for="taskName">Tugasan baharu</label><input id="taskName" placeholder="Contoh: Uji 3 variasi produk"></div><div><label for="taskDate">Tarikh akhir</label><input id="taskDate" type="date"></div></div><button class="btn" id="addTask">Tambah tugasan</button><div id="taskList" style="margin-top:12px"></div><div style="margin-top:14px"><div class="r" style="justify-content:space-between"><b>Kemajuan</b><b id="progressText">0%</b></div><div class="progress"><i id="progressBar" style="width:0%"></i></div></div><button class="btn alt" id="saveRoadmap">Simpan perubahan</button><button class="btn alt" id="exportRoadmap">Eksport pelan CSV</button></div>
+<div class="panel"><h2>Ritma semakan</h2><div class="r"><div><b>Setiap minggu</b><p class="muted">Semak tugasan selesai, jualan, kos dan halangan.</p></div><div><b>Setiap bulan</b><p class="muted">Nilai sasaran, ubah keutamaan dan tetapkan tindakan baharu.</p></div></div><p class="note">Data roadmap disimpan secara setempat dalam pelayar. Eksport salinan sebagai sandaran jika bertukar peranti atau pelayar.</p></div></main></template>
+
+<template id="t-solusi"><style>
+*{box-sizing:border-box}.w{max-width:850px;margin:auto;padding:28px 18px 55px}h1{font-size:clamp(2rem,6vw,2.8rem);letter-spacing:-.05em;line-height:1.1;margin:7px 0 10px}h2{font-size:1.2rem;margin:0 0 8px}.eyebrow{color:var(--brand);font-weight:850;font-size:.76rem;letter-spacing:.1em}.lead,.muted{color:var(--muted)}.panel{padding:18px;border:1px solid var(--line);border-radius:18px;background:var(--surface);margin:14px 0}.r{display:flex;gap:10px;flex-wrap:wrap}.r>*{flex:1;min-width:150px}label{display:block;font-size:.84rem;color:var(--muted);margin:10px 0 4px}select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit}textarea{min-height:110px;resize:vertical}.btn{border:0;border-radius:10px;background:var(--fill);color:white;padding:11px 14px;font-weight:800;cursor:pointer;margin-top:10px}.output{padding:14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);margin-top:12px}.output h3{margin:0 0 6px}.output li{margin:5px 0}.note{font-size:.85rem;color:var(--muted)}
+</style><main class="w"><span class="eyebrow">PUSAT PENYELESAIAN MASALAH</span><h1>Cari Solusi Perniagaan</h1><p class="lead">Terangkan cabaran yang dihadapi. Gunakan rangka diagnosis untuk membezakan simptom, punca dan tindakan yang boleh diuji.</p>
+<div class="panel"><h2>Kenal pasti bidang masalah</h2><label for="problemType">Masalah utama</label><select id="problemType"><option value="sales">Jualan rendah</option><option value="cash">Aliran tunai ketat</option><option value="cost">Kos terlalu tinggi</option><option value="customer">Pelanggan tidak berulang</option><option value="stock">Stok berlebihan / kehabisan stok</option><option value="marketing">Pemasaran tidak berkesan</option><option value="team">Pengurusan masa atau pasukan</option><option value="capital">Modal tidak mencukupi</option><option value="compete">Persaingan harga</option><option value="other">Masalah lain</option></select><label for="problemDesc">Terangkan keadaan sebenar</label><textarea id="problemDesc" placeholder="Contoh: Jualan menurun sejak dua bulan, tetapi kos iklan meningkat..."></textarea><button class="btn" id="diagnose">Bina panduan penyelesaian</button><div class="output" id="solution" aria-live="polite"><h3>Rangka penyelesaian akan dipaparkan di sini</h3><p class="note">Pilih masalah dan tekan butang untuk melihat soalan diagnosis serta langkah awal.</p></div></div>
+<div class="panel"><h2>Kaedah 5 langkah</h2><ol class="muted"><li>Nyatakan masalah secara khusus dan boleh diperhatikan.</li><li>Kumpulkan bukti: rekod jualan, kos, masa atau maklum balas.</li><li>Kenal pasti punca yang boleh dikawal dan yang di luar kawalan.</li><li>Pilih satu tindakan kecil dengan kos dan risiko yang mampu ditanggung.</li><li>Tetapkan tempoh ujian dan ukuran untuk menilai hasil.</li></ol><p class="note">Cadangan dalam modul ini ialah panduan awal. Semak kesesuaian dengan data, peraturan dan keadaan sebenar perniagaan anda.</p></div></main></template>
+
 <script>
 const WA="60107747246";const H={};
 function mount(n,fn){
@@ -1485,7 +1508,56 @@ $('pd').onclick=()=>$('pc').toBlob(b=>{const a=document.createElement('a');a.hre
 $('pw').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent('Pelan perniagaan '+($('pn').value||'saya')+': '+PF.map(f=>f[0]+': '+($(f[1]).value||'-')).join('. ')),'_blank');
 
 });
-const T={akaun:'Akaun Saya | MyIlmu',cabaran:"Cabaran | MyIlmu",alat:"Alat Peniaga | MyIlmu",belajar:"Kuiz dan Pencapaian | MyIlmu",tentang:"Tentang | MyIlmu",utama:'MyIlmu | Belajar Perniagaan, Simulasi & Kalkulator Untung untuk Peniaga',myplan:'MyPlan | MyIlmu',ebook:'Pusat Pembelajaran | MyIlmu',simulasi:'Makmal Simulasi | MyIlmu'};
+
+mount("pelaburan",function(document){
+ const $=id=>document.getElementById(id),fmt=n=>'RM'+(Number(n)||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+ function calc(){const p=Math.max(0,Number($('iv').value)||0),r=(Number($('ir').value)||0)/100,y=Math.max(1,Math.min(30,Number($('iper').value)||1));const v=p*Math.pow(1+r,y);$('ires').textContent=fmt(v);$('itxt').textContent='Perubahan terkumpul contoh: '+fmt(v-p)+'. Kiraan kadar tetap ini tidak menggambarkan turun naik sebenar.'}
+ $('icalc').onclick=calc;['iv','ir','iper'].forEach(id=>$(id).addEventListener('input',calc));calc();
+});
+mount("pengiraan",function(document){
+ const $=id=>document.getElementById(id),rm=n=>'RM'+(Number(n)||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+ document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pane').forEach(p=>p.hidden=p.id!==b.dataset.tab)});
+ function calc(){let a=Number($('kjumlah').value)||0,u=Number($('kunit').value)||0;$('khasil').textContent=u>0?rm(a/u):'—';$('klangkah').textContent=u>0?rm(a)+' ÷ '+u+' unit = '+rm(a/u):'Masukkan unit melebihi sifar';
+ let h=Number($('mharga').value)||0,k=Number($('mkos').value)||0,m=h>0?(h-k)/h*100:null;$('mhasil').textContent=m===null?'—':m.toFixed(2)+'%';$('mlangkah').textContent=h>0?'('+rm(h)+' − '+rm(k)+') ÷ '+rm(h)+' × 100':'Harga jual perlu melebihi sifar';
+ let f=Number($('btetap').value)||0,p=Number($('bharga').value)||0,v=Number($('bubah').value)||0,c=p-v,n=c>0?Math.ceil(f/c):null;$('bhasil').textContent=n===null?'Tidak tercapai':n.toLocaleString('ms-MY')+' unit';$('blangkah').textContent=c>0?rm(f)+' ÷ ('+rm(p)+' − '+rm(v)+') = '+n+' unit':'Harga jual perlu melebihi kos berubah'}
+ ['kjumlah','kunit','mharga','mkos','btetap','bharga','bubah'].forEach(id=>$(id).addEventListener('input',calc));calc();
+});
+mount("wang",function(document){
+ const $=id=>document.getElementById(id),rm=n=>'RM'+(Number(n)||0).toLocaleString('ms-MY',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const rows=[...document.querySelectorAll('.bucket')];
+ function state(){const income=Math.max(0,Number($('income').value)||0),rates=rows.map(x=>Math.max(0,Number(x.querySelector('.rate').value)||0)),sum=rates.reduce((a,b)=>a+b,0);rows.forEach((x,i)=>{const amount=income*rates[i]/100;x.querySelector('.amount').textContent=rm(amount);x.querySelector('.bar i').style.width=Math.min(100,rates[i])+'%'});$('totalRate').textContent=sum.toFixed(1)+'%';$('totalMoney').textContent=rm(income*sum/100);$('leftMoney').textContent=rm(income*(100-sum)/100);$('rateMsg').className='note'+(sum!==100?' warn':'');$('rateMsg').textContent=Math.abs(sum-100)<.001?'Kadar seimbang. Anda boleh simpan simulasi ini.':sum<100?'Masih ada '+(100-sum).toFixed(1)+'% belum diagihkan.':'Kadar melebihi 100% sebanyak '+(sum-100).toFixed(1)+'%. Laraskan sebelum simpan.';const emergency=rows[0]&&income*rates[0]/100,goal=Math.max(1,Number($('goalValue').value)||1);$('goalMonthly').textContent=rm(emergency);$('goalMonths').textContent=emergency>0?Math.ceil(goal/emergency)+' bulan':'Belum ditetapkan'}
+ const get=()=>({income:$('income').value,rates:rows.map(x=>x.querySelector('.rate').value),goalName:$('goalName').value,goalValue:$('goalValue').value});
+ function save(){try{localStorage.setItem('myilmu-budget-v1',JSON.stringify(get()));$('rateMsg').textContent='Simulasi berjaya disimpan pada peranti ini.'}catch(e){$('rateMsg').textContent='Pelayar tidak membenarkan simpanan. Eksport CSV sebagai sandaran.'}}
+ try{const d=JSON.parse(localStorage.getItem('myilmu-budget-v1')||'null');if(d){$('income').value=d.income||1000;rows.forEach((x,i)=>{if(d.rates&&d.rates[i]!=null)x.querySelector('.rate').value=d.rates[i]});$('goalName').value=d.goalName||'Dana kecemasan';$('goalValue').value=d.goalValue||3000}}catch(e){}
+ ['income','goalName','goalValue'].forEach(id=>$(id).addEventListener('input',state));rows.forEach(x=>x.querySelector('.rate').addEventListener('input',state));$('saveBudget').onclick=()=>{state();if(rows.reduce((a,x)=>a+(Number(x.querySelector('.rate').value)||0),0)===100)save();else $('rateMsg').textContent='Betulkan jumlah kadar kepada 100% sebelum menyimpan.'};
+ $('exportBudget').onclick=()=>{const d=get(),sum=d.rates.reduce((a,b)=>a+(Number(b)||0),0),lines=[['Tabung','Kadar (%)','Jumlah (RM)'],...rows.map((x,i)=>[x.dataset.name,d.rates[i],(Number(d.income)||0)*(Number(d.rates[i])||0)/100]),['Jumlah',sum,(Number(d.income)||0)*sum/100]];const csv=lines.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='simulasi-tabung-myilmu.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};state();
+});
+mount("roadmap",function(document){
+ const $=id=>document.getElementById(id),KEY='myilmu-roadmap-v1';let tasks=[];
+ function read(){return{businessName:$('businessName').value,businessGoal:$('businessGoal').value,targetDate:$('targetDate').value,roadNotes:$('roadNotes').value,tasks}}
+ function render(){const box=$('taskList');box.innerHTML='';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task';const info=document.createElement('div');const b=document.createElement('b');b.textContent=t.name;const small=document.createElement('div');small.className='note';small.textContent='Tarikh akhir: '+(t.date||'Belum ditetapkan');info.append(b,small);const controls=document.createElement('div');const sel=document.createElement('select');['Belum mula','Sedang dibuat','Selesai'].forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;sel.append(o)});sel.value=t.status;sel.onchange=()=>{t.status=sel.value;render()};const del=document.createElement('button');del.type='button';del.className='btn alt';del.textContent='Buang';del.onclick=()=>{tasks.splice(i,1);render()};controls.append(sel,del);row.append(info,controls);box.append(row)});const done=tasks.filter(t=>t.status==='Selesai').length,p=tasks.length?Math.round(done/tasks.length*100):0;$('progressText').textContent=p+'%';$('progressBar').style.width=p+'%'}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(read()));$('saveRoadmap').textContent='Disimpan ✓';setTimeout(()=>$('saveRoadmap').textContent='Simpan perubahan',1500)}catch(e){alert('Tidak dapat menyimpan pada peranti ini. Eksport CSV sebagai sandaran.')}}
+ try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){['businessName','businessGoal','targetDate','roadNotes'].forEach(k=>$(k).value=d[k]||'');tasks=Array.isArray(d.tasks)?d.tasks:[]}}catch(e){}
+ $('addTask').onclick=()=>{const name=$('taskName').value.trim();if(!name){$('taskName').focus();return}tasks.push({name,date:$('taskDate').value,status:'Belum mula'});$('taskName').value='';render()};$('saveRoadmap').onclick=save;
+ $('exportRoadmap').onclick=()=>{const d=read(),rows=[['Bahagian','Butiran'],['Perniagaan',d.businessName],['Sasaran',d.businessGoal],['Tarikh sasaran',d.targetDate],['Catatan',d.roadNotes],...tasks.map(t=>['Tugasan: '+t.name,(t.date||'')+' | '+t.status])];const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));a.download='business-roadmap-myilmu.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)};
+ ['businessName','businessGoal','targetDate','roadNotes'].forEach(k=>$(k).addEventListener('change',save));render();
+});
+mount("solusi",function(document){
+ const $=id=>document.getElementById(id),data={
+ sales:['Jualan rendah',['Semak jumlah pertanyaan, kadar pertukaran kepada pembelian dan produk paling laris.','Temu bual beberapa pelanggan sasaran untuk faham keperluan dan halangan membeli.','Uji satu perubahan tawaran, harga atau saluran pada satu masa.'],'Adakah pelanggan sasaran jelas? Adakah tawaran menyelesaikan masalah yang mereka sanggup bayar?'],
+ cash:['Aliran tunai ketat',['Senaraikan tarikh wang masuk dan semua tarikh bayaran keluar.','Asingkan perbelanjaan wajib, boleh ditangguh dan tidak penting.','Semak tempoh kutipan pelanggan, stok perlahan dan jadual bayaran pembekal.'],'Adakah perniagaan untung tetapi wang diterima lewat? Adakah stok atau hutang pelanggan mengikat tunai?'],
+ cost:['Kos terlalu tinggi',['Pecahkan kos kepada bahan, upah, pembungkusan, penghantaran dan yuran.','Bandingkan pembekal berdasarkan kos keseluruhan dan kualiti.','Uji pengurangan pembaziran atau perubahan proses sebelum menurunkan kualiti.'],'Kos mana meningkat paling banyak? Adakah kos tetap atau kos berubah?'],
+ customer:['Pelanggan tidak berulang',['Semak maklum balas selepas pembelian dan sebab pelanggan tidak kembali.','Nilai kualiti, konsistensi, layanan dan pengalaman selepas jualan.','Bina peringatan susulan yang sopan dan tawaran yang relevan.'],'Adakah produk memenuhi jangkaan? Adakah pelanggan tahu cara membuat pesanan semula?'],
+ stock:['Masalah stok',['Rekod jualan mengikut produk dan tempoh.','Kenal pasti stok perlahan, stok kritikal dan tempoh pembekalan.','Tetapkan paras pesanan semula berdasarkan penggunaan dan masa menunggu.'],'Adakah ramalan berdasarkan rekod sebenar atau tekaan? Berapa lama pembekal mengambil masa?'],
+ marketing:['Pemasaran tidak berkesan',['Pastikan mesej menerangkan pelanggan sasaran, manfaat dan tindakan seterusnya.','Jejak capaian, klik, pertanyaan dan pembelian secara berasingan.','Hentikan ujian yang tidak memberi maklumat berguna; cuba satu perubahan terukur.'],'Adakah kandungan sampai kepada pelanggan yang betul? Apakah ukuran kejayaan kempen?'],
+ team:['Pengurusan masa atau pasukan',['Senaraikan tugas berulang dan masa yang digunakan.','Jelaskan pemilik tugas, hasil yang diharapkan dan tarikh siap.','Mulakan dengan senarai semak operasi dan semakan ringkas berkala.'],'Adakah tanggungjawab jelas? Tugas mana paling kerap tertangguh dan mengapa?'],
+ capital:['Modal tidak mencukupi',['Senaraikan kos permulaan wajib.','Kira jurang antara modal ada dan diperlukan.','Kecilkan skop sebelum mencari pembiayaan.'],'Berapa modal minimum untuk menguji permintaan?'],
+ compete:['Persaingan harga',['Kira harga lantai daripada kos sendiri.','Bandingkan nilai yang ditawarkan pesaing.','Elakkan menurunkan harga di bawah margin selamat.'],'Kenapa pelanggan patut memilih anda?'],
+ other:['Masalah lain',['Terangkan keadaan menggunakan fakta dan tarikh.','Pisahkan perkara yang diketahui daripada andaian.','Pilih satu tindakan kecil yang boleh diuji tanpa mengambil risiko besar.'],'Apakah yang berlaku, bila ia bermula dan bukti apa yang menyokongnya?']};
+ $('diagnose').onclick=()=>{const d=data[$('problemType').value],desc=$('problemDesc').value.trim(),out=$('solution');out.innerHTML='';const h=document.createElement('h3');h.textContent=d[0]+' · Rangka tindakan';const p=document.createElement('p');p.className='note';p.textContent=desc?'Situasi yang direkodkan: '+desc:'Belum ada penerangan khusus. Tambah butiran supaya analisis lebih tepat.';const q=document.createElement('p');q.textContent='Soalan diagnosis: '+d[2];const ol=document.createElement('ol');d[1].forEach(t=>{const li=document.createElement('li');li.textContent=t;ol.append(li)});const end=document.createElement('p');end.className='note';end.textContent='Pilih satu langkah, tetapkan ukuran dan tempoh semakan. Jika isu melibatkan undang-undang, cukai, hutang atau keselamatan, dapatkan bantuan profesional yang sesuai.';out.append(h,p,q,ol,end)};
+});
+
+const T={pelaburan:'Akademi Pelaburan | MyIlmu',pengiraan:'Akademi Pengiraan | MyIlmu',wang:'Money Management | MyIlmu',roadmap:'Business Roadmap | MyIlmu',solusi:'Pusat Solusi Perniagaan | MyIlmu',akaun:'Akaun Saya | MyIlmu',cabaran:"Cabaran | MyIlmu",alat:"Alat Peniaga | MyIlmu",belajar:"Kuiz dan Pencapaian | MyIlmu",tentang:"Tentang | MyIlmu",utama:'MyIlmu | Belajar Perniagaan, Simulasi & Kalkulator Untung untuk Peniaga',myplan:'MyPlan | MyIlmu',ebook:'Pusat Pembelajaran | MyIlmu',simulasi:'Makmal Simulasi | MyIlmu'};
 
 /* MyIlmu Learning Boost: ilmu ringkas tambahan pada setiap ruang navigasi. */
 (()=>{
@@ -1494,7 +1566,7 @@ const T={akaun:'Akaun Saya | MyIlmu',cabaran:"Cabaran | MyIlmu",alat:"Alat Penia
    ['Kenal pelanggan','Siapa yang benar-benar memerlukan produk anda? Nyatakan satu kumpulan pelanggan yang jelas.'],
    ['Kira kos dahulu','Masukkan bahan, pembungkusan, upah, yuran dan kos penghantaran yang ditanggung.'],
    ['Uji secara kecil','Uji permintaan dalam kuantiti kecil sebelum menambah modal atau stok.'] ],
-   links:[['Bina pelan','#myplan'],['Belajar topik','#akaun']]},
+   links:[]},
   myplan:{tag:'Ilmu perancangan',title:'Jangan keliru antara jualan dan untung',items:[
    ['Jualan','Jumlah nilai produk yang terjual. Ia belum menolak semua kos.'],
    ['Untung','Baki selepas kos yang berkaitan ditolak. Kira kos tetap dan kos berubah.'],
@@ -1545,7 +1617,7 @@ const T={akaun:'Akaun Saya | MyIlmu',cabaran:"Cabaran | MyIlmu",alat:"Alat Penia
   const section=document.createElement('section');section.className='mi-learn-extra';section.id='mi-learn-extra';
   section.innerHTML='<span class="mi-learn-tag">'+data.tag+'</span><h2>💡 '+data.title+'</h2>'+
    data.items.map((x,i)=>'<details><summary>'+String(i+1)+'. '+x[0]+'</summary><p>'+x[1]+'</p></details>').join('')+
-   '<div class="mi-learn-actions">'+data.links.map((x,i)=>'<a class="'+(i?'alt':'')+'" href="'+x[1]+'">'+x[0]+' →</a>').join('')+'</div>';
+   (data.links&&data.links.length?'<div class="mi-learn-actions">'+data.links.map((x,i)=>'<a class="'+(i?'alt':'')+'" href="'+x[1]+'">'+x[0]+' →</a>').join('')+'</div>':'');
   main.append(section);
  });
 })();
@@ -1560,7 +1632,7 @@ function route(){
 }
 const TP=['Kira kos seunit dahulu, baru tetapkan harga.','Rekod jualan walaupun kecil: data hari ini jadi keputusan esok.','Pelanggan lama ialah pasaran termurah. Hubungi mereka semula.','Satu kandungan, satu mesej, satu ajakan bertindak.','Jangan beri diskaun besar tanpa kira berapa jualan tambahan yang diperlukan.','Asingkan wang perniagaan dan wang peribadi.','Balas pertanyaan pelanggan dalam sejam jika boleh.','Uji satu perubahan kecil pada satu masa supaya tahu apa yang berkesan.','Untung atas kertas belum tentu ada tunai. Semak aliran tunai setiap minggu.','Tanya 5 pelanggan: apa yang mereka suka dan apa yang menyusahkan?','Jual sebelum buat banyak: terima tempahan awal untuk menguji minat.','Tetapkan satu sasaran mingguan yang boleh diukur.'];
 const MI_ICO={layers:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>',trophy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M9 20h6M10 17h4"/></svg>',calc:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>',medal:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/></svg>',info:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>'};
-function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.getElementById('dash');if(!c){c=document.createElement('section');c.id='dash';c.className='section';m.insertBefore(c,r.getElementById('mula'));c.addEventListener('click',e=>{const b=e.target.closest('[data-act="gate"]');if(b&&window.lockGate)window.lockGate()})}
+function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.getElementById('dash');if(!c){c=document.createElement('section');c.id='dash';c.className='section';m.insertBefore(c,r.getElementById('dashboard-ringkas')||r.getElementById('mula'));c.addEventListener('click',e=>{const b=e.target.closest('[data-act="gate"]');if(b&&window.lockGate)window.lockGate()})}
  const E=x=>String(x).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
  const t=new Date().toLocaleDateString('en-CA'),y=new Date(Date.now()-864e5).toLocaleDateString('en-CA');let s={};try{s=JSON.parse(localStorage.getItem('myilmu-streak')||'{}')}catch(e){}
  if(s.d!==t){s={d:t,n:s.d===y?(s.n||0)+1:1};try{localStorage.setItem('myilmu-streak',JSON.stringify(s))}catch(e){}}
@@ -1568,11 +1640,11 @@ function dash(){const r=H.utama.shadowRoot,m=r.querySelector('main');let c=r.get
  try{pg=JSON.parse(localStorage.getItem('myilmu-learn')||'{}')||{}}catch(e){}
  const tp=Object.values(pg).filter(p=>p&&p.l&&p.p&&(p.q||0)>=.6).length,bn=[b.calc,sm>=10,(b.quiz||0)>=6,b.game,b.diag].filter(Boolean).length,pc=(v,mx)=>Math.max(0,Math.min(100,Math.round(v/mx*100)));
  const tile=(k,v,p,sub)=>'<div class="mi-tile"><span class="k">'+k+'</span><b>'+v+'</b>'+(p!=null?'<i class="bar"><u style="width:'+p+'%"></u></i>':'')+(sub?'<small>'+sub+'</small>':'')+'</div>';
- const lk=[['#akaun','Modul','layers'],['#cabaran','Cabaran','trophy'],['#alat','Alat','calc'],['#belajar','Kuiz','medal'],['#tentang','Tentang','info']].map(x=>'<a href="'+x[0]+'"><span class="ic">'+MI_ICO[x[2]]+'</span><span>'+x[1]+'</span></a>').join('');
+ const lk='';
  let h='<div class="mi-dash"><div class="mi-dash-top"><h2>Perjalanan anda</h2><span class="mi-streak">🔥 '+s.n+' hari berturut-turut</span></div>'
   +'<div class="mi-tiles">'+tile('Simulasi dicuba',sm+'/10',pc(sm,10))+tile('Kuiz',b.quiz?b.quiz+'/8':'belum',b.quiz?pc(b.quiz,8):0)+tile('Lencana',bn+'/5',pc(bn,5),'Diagnosis: '+(b.diag?'siap':'belum'))+tile('Topik MyAccount selesai',String(tp))+'</div>'
   +'<div class="mi-tip"><b>Tip hari ini:</b> '+TP[Math.floor(Date.now()/864e5)%TP.length]+'</div>'
-  +'<nav class="mi-short" aria-label="Pintasan lain">'+lk+'</nav></div>';
+  +'</div>'; 
  const P=window.MI_PRICE;
  if(P&&!(typeof paid==='function'&&paid())){const tm=P.tamat?P.tamat.split('-').reverse().join('/'):'',sub=(P.on&&P.tajuk?E(P.tajuk):'')+(P.on&&tm?(P.tajuk?' · ':'')+'Tamat '+E(tm):'');
   h+='<div class="mi-promo"><div class="mi-promo-in"><div>'+(P.on?'<span class="mi-tag">Promosi Istimewa</span>':'<span class="mi-tag">Akses penuh</span>')+'<p class="mi-promo-t">Akses kekal, tanpa langganan.</p><div class="mi-price">'+(P.on?'<s>'+E(P.full)+'</s>':'')+'<b>'+E(P.price)+'</b></div>'+(sub?'<small>'+sub+'</small>':'')+'</div><button type="button" class="mi-btn premium" data-act="gate">Buka akses penuh</button></div></div>'}
@@ -1581,7 +1653,7 @@ window.addEventListener('hashchange',()=>{window.__pg=null;route()});route();
 document.addEventListener('click',e=>{const a=(e.composedPath?e.composedPath():[]).find(x=>x&&x.tagName==='A'&&(x.getAttribute('href')||'').charAt(0)==='#'&&(x.getAttribute('href')||'').length>1);if(!a||a.getAttribute('href')==='#helper')return;e.preventDefault();const n=a.getAttribute('href').slice(1);if(!H[n])return;window.__pg=n;try{location.hash=n}catch(x){}route()});
 
 /* Bahasa utama keluaran ini ialah Bahasa Melayu Malaysia. Butang pertukaran bahasa separa digantung supaya tiada paparan bercampur; sokongan English perlu diterjemah menyeluruh sebelum diaktifkan semula. */
-const SR=[['Utama','#utama'],['MyPlan: kira kos seunit','#myplan'],['MyPlan: plan jangka panjang','#myplan'],['Ebook: simulasi untung','#ebook'],['Ebook: simulasi iklan','#ebook'],['Ebook: penjana kapsyen','#ebook'],['Ebook: komunikasi pelanggan','#ebook'],['Simulasi: risiko jualan','#simulasi'],['Simulasi: aliran tunai','#simulasi'],['Simulasi: diskaun','#simulasi'],['Simulasi: harga terbaik','#simulasi'],['Simulasi: pelanggan setia','#simulasi'],['Simulasi: stok harian','#simulasi'],['Simulasi: corong jualan','#simulasi'],['Alat: kalkulator platform','#alat'],['Alat: kad ringkasan','#alat'],['Alat: templat percuma','#alat'],['Cabaran: hari perniagaan','#cabaran'],['Cabaran: diagnosis perniagaan','#cabaran'],['Cabaran: pelan perniagaan 1 halaman','#cabaran'],['Kuiz dan lencana','#belajar'],['Sijil','#belajar'],['Tentang, soalan lazim, hubungi','#tentang']];
+const SR=[['Utama','#utama'],['Akademi Pelaburan','#pelaburan'],['Belajar Mengira','#pengiraan'],['Money Management / Tabung Pendapatan','#wang'],['Business Roadmap','#roadmap'],['Pusat Solusi Perniagaan','#solusi'],['MyPlan: kira kos seunit','#myplan'],['MyPlan: plan jangka panjang','#myplan'],['Ebook: simulasi untung','#ebook'],['Ebook: simulasi iklan','#ebook'],['Ebook: penjana kapsyen','#ebook'],['Ebook: komunikasi pelanggan','#ebook'],['Simulasi: risiko jualan','#simulasi'],['Simulasi: aliran tunai','#simulasi'],['Simulasi: diskaun','#simulasi'],['Simulasi: harga terbaik','#simulasi'],['Simulasi: pelanggan setia','#simulasi'],['Simulasi: stok harian','#simulasi'],['Simulasi: corong jualan','#simulasi'],['Alat: kalkulator platform','#alat'],['Alat: kad ringkasan','#alat'],['Alat: templat percuma','#alat'],['Cabaran: hari perniagaan','#cabaran'],['Cabaran: diagnosis perniagaan','#cabaran'],['Cabaran: pelan perniagaan 1 halaman','#cabaran'],['Kuiz dan lencana','#belajar'],['Sijil','#belajar'],['Tentang, soalan lazim, hubungi','#tentang']];
 const sr=document.getElementById('sr'),si=document.getElementById('si'),sl=document.getElementById('sl');
 function sRender(){const q=si.value.toLowerCase();sl.innerHTML=SR.filter(x=>x[0].toLowerCase().includes(q)).slice(0,8).map(x=>'<a href="'+x[1]+'">'+x[0]+'</a>').join('')||'<p>Tiada padanan.</p>'}
 function sOpen(){sr.hidden=false;si.value='';sRender();si.focus()}
@@ -1716,7 +1788,7 @@ Object.values(H).forEach(h=>{if(h&&h.shadowRoot){const s=document.createElement(
 let y=0;addEventListener('scroll',()=>{const n=scrollY,end=innerHeight+n>=document.documentElement.scrollHeight-100;document.body.classList.toggle('sorok',n>y&&n>120&&!end);y=n},{passive:true})})();
 
 /* ===== Sistem kemas kini (v2): versi halaman disemak terus pada index.html ===== */
-(()=>{const APP_VER='2.7.0';window.APP_VER=APP_VER;
+(()=>{const APP_VER='2.5.0';window.APP_VER=APP_VER;
 const ft=document.querySelector('.site-footer');if(ft){const v=document.createElement('div');v.style.cssText='opacity:.6;font-size:.75rem;margin-top:6px';v.textContent='Versi '+APP_VER;ft.append(v)}
 const st=document.createElement('style');st.textContent='#upd{position:fixed;left:12px;right:12px;bottom:calc(var(--bnav-h,0px) + 82px);max-width:440px;margin:auto;z-index:80;background:var(--text);color:var(--bg);border-radius:14px;padding:12px 14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:dk .3s both}#upd span{flex:1 1 100%;font-weight:600}#upd button{background:var(--fill);color:#fff;border:0;border-radius:9px;padding:7px 12px;font-weight:700}#upd button.gh{background:transparent;color:inherit}';document.head.append(st);
 let tt,reg=null;
@@ -1801,87 +1873,64 @@ body.focus-mode #bnav{display:none}
 @media print{#bnav{display:none!important}}
 </style>
 <script id="gatejs">
-/* ===== Gate akses + Cuba dahulu (4x) ===== */
+/* MyIlmu v2.6.0 — akses berbayar disahkan server; percubaan 4 kali disediakan sebagai preview peranti. */
 (()=>{
 const G=i=>document.getElementById(i),gate=G('gate'),ack=G('gateAck'),btn=G('btnBeliAksesGate'),msg=G('gateMsg');
-const simpan=s=>({get:k=>{try{return window[s].getItem(k)}catch(e){return null}},set:(k,v)=>{try{window[s].setItem(k,v)}catch(e){}},del:k=>{try{window[s].removeItem(k)}catch(e){}}});
-const LS=simpan('localStorage'),SS=simpan('sessionStorage');
+const store=n=>({get:k=>{try{return window[n].getItem(k)}catch(e){return null}},set:(k,v)=>{try{window[n].setItem(k,v)}catch(e){}},del:k=>{try{window[n].removeItem(k)}catch(e){}}});
+const LS=store('localStorage'),SS=store('sessionStorage');
 const C=Object.assign({harga:29,promo:false,hargaPromo:19,tamat:'',tajuk:''},window.MYILMU||{}),ON=!!C.promo&&(!C.tamat||new Date().toLocaleDateString('en-CA')<=C.tamat);
 window.MI_PRICE={on:ON,price:'RM'+(ON?C.hargaPromo:C.harga),full:'RM'+C.harga,tajuk:C.tajuk||'',tamat:C.tamat||''};
-
-const ref=new URLSearchParams(location.search).get('ref');
-if(ref)SS.set('myilmu-ref',ref);
+const ref=new URLSearchParams(location.search).get('ref');if(ref)SS.set('myilmu-ref',ref);
 const payUrl=()=>{const r=ref||SS.get('myilmu-ref');return 'bayar.html'+(r?'?ref='+encodeURIComponent(r):'')};
-
-const lama=()=>{const x=LS.get('myilmu-akses');if(!x)return false;const p=x.split('|'),s=p[0]+'|MyIlmu-Rahsia-2026';let h=2166136261,g=5381;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}for(let i=s.length-1;i>=0;i--)g=(Math.imul(g,33)^s.charCodeAt(i))>>>0;return p[1]==='MI-'+(h.toString(36)+g.toString(36)).toUpperCase().slice(0,8)};
 const creds=()=>{const email=LS.get('myilmu_access_email'),payment_ref=LS.get('myilmu_access_ref');return email&&payment_ref?{email,payment_ref}:null};
 const tanda=c=>c.email+'|'+c.payment_ref;
-
-/* Cuba dahulu */
-const MAKS=4;
-const getCuba=()=>Math.min(MAKS,Math.max(0,parseInt(LS.get('myilmu-cuba'),10)||0));
-const isPreview=()=>SS.get('myilmu-preview')==='1'&&getCuba()>0;
-const cuba=document.createElement('button');cuba.type='button';cuba.id='btnCubaGate';cuba.className='g2';
-const had=document.createElement('p');had.className='gsm';had.textContent='Sila beli akses untuk teruskan.';
-btn.before(cuba,had);
-function lukisCuba(){
-  const ada=!!(creds()||lama()),n=getCuba(),habis=n>=MAKS;
-  cuba.hidden=ada;had.hidden=ada||!habis;cuba.disabled=habis;
-  cuba.textContent=habis?'⏳ Had percubaan tamat (4/4)':'👁️ Cuba dahulu ('+(MAKS-n)+'/4 percuma)';
-}
-
-let ok=false,penuh=false;
-window.paid=()=>ok;
+const MAKS=4,getCuba=()=>Math.min(MAKS,Math.max(0,parseInt(LS.get('myilmu-cuba'),10)||0));
+let ok=false,fullAccess=false,busy=false;
+const isTrial=()=>SS.get('myilmu-preview')==='1'&&getCuba()>0&&!fullAccess;
+window.paid=()=>ok;window.hasFullAccess=()=>fullAccess;window.isTrialAccess=isTrial;
 const INERT='#app,.site-header,.site-footer,#bnav,#mnav,#fab,.utility-dock,#upd,#floatBayar';
+const say=t=>{if(msg){msg.textContent=t;msg.hidden=!t}};
 function paint(){
-  gate.hidden=ok;document.body.classList.toggle('gated',!ok);
-  document.querySelectorAll(INERT).forEach(e=>{e.inert=!ok});
-  /* butang Beli hanya disorok untuk pelanggan sebenar, bukan semasa percubaan */
-  document.querySelectorAll('#ctaBayar,#floatBayar,#bnav a[href^="bayar.html"],.site-header a[href^="bayar.html"]').forEach(e=>{e.style.display=penuh?'none':(e.id==='ctaBayar'?'block':'')});
-  const b=G('bnav');if(b&&b.querySelector('a[href^="bayar.html"]'))b.style.gridTemplateColumns='repeat('+(penuh?5:6)+',1fr)';
-  lukisCuba();
+ gate.hidden=ok;document.body.classList.toggle('gated',!ok);
+ document.querySelectorAll(INERT).forEach(e=>{e.inert=!ok});
+ document.querySelectorAll('#ctaBayar,#floatBayar,#bnav a[href^="bayar.html"],.site-header a[href^="bayar.html"]').forEach(e=>{e.style.display=fullAccess?'none':(e.id==='ctaBayar'?'block':'')});
+ const b=G('bnav');if(b&&b.querySelector('a[href^="bayar.html"]'))b.style.gridTemplateColumns='repeat('+(fullAccess?5:6)+',1fr)';
+ let trial=G('btnCubaGate');if(!trial&&btn){trial=document.createElement('button');trial.type='button';trial.id='btnCubaGate';trial.className='g2';btn.before(trial)}
+ const n=getCuba(),used=n>=MAKS;if(trial){trial.hidden=!!creds()||fullAccess;trial.disabled=used;trial.textContent=used?'Had percubaan percuma telah digunakan (4/4)':'Cuba dahulu — '+(MAKS-n)+' percubaan percuma lagi';}
+ let note=G('trialPolicyNote');if(!note&&trial){note=document.createElement('p');note.id='trialPolicyNote';note.className='gsm';trial.after(note)}
+ if(note)note.textContent='Percubaan terhad kepada 4 pengaktifan pada pelayar/peranti ini. Kaunter setempat boleh dipadam atau diubah; ia bukan kawalan anti-penipuan. Had yang benar-benar kukuh memerlukan rekod percubaan di Supabase.';
 }
-function setOk(v,sebenar){const t=ok!==v||penuh!==!!sebenar;ok=v;penuh=!!sebenar;paint();if(t&&typeof window.route==='function')try{window.route()}catch(e){}return v}
+function setOk(v,isFull=false){const changed=ok!==v||fullAccess!==!!isFull;ok=v;fullAccess=!!isFull;paint();if(changed&&typeof window.route==='function')try{window.route()}catch(e){}return v}
 window.lockGate=()=>{if(ok)return false;paint();return true};
-
 async function config(){
-  const t=await (await fetch('bayar.html',{cache:'no-cache'})).text();
-  const url=(t.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i)||[])[0];
-  const key=(t.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]+/g)||[]).find(k=>{if(k.startsWith('sb_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}});
-  if(!url||!key)throw new Error('Tetapan Supabase tidak ditemui dalam bayar.html');
-  return{url,key};
+ const r=await fetch('bayar.html',{cache:'no-store'});if(!r.ok)throw new Error('Halaman konfigurasi pembayaran tidak dapat dibaca.');
+ const t=await r.text();const url=(t.match(/https:\/\/[a-z0-9-]+\.supabase\.co/i)||[])[0];
+ const key=(t.match(/eyJ[\w-]+\.[\w-]+\.[\w-]+|sb_publishable_[\w-]+/g)||[]).find(k=>{if(k.startsWith('sb_'))return true;try{return JSON.parse(atob(k.split('.')[1].replace(/-/g,'+').replace(/_/g,'/'))).role==='anon'}catch(e){return false}});
+ if(!url||!key)throw new Error('Tetapan Supabase tidak ditemui dalam bayar.html');return{url,key};
 }
-const say=t=>{msg.textContent=t;msg.hidden=!t};
-let busy=false;
 async function semak(){
-  if(lama())return setOk(true,true);
-  const c=creds();
-  if(!c)return setOk(isPreview());
-  if(LS.get('myilmu-sah')===tanda(c))setOk(true,true);
-  else{if(isPreview())setOk(true);say('Menyemak akses…')}
-  if(busy)return ok;busy=true;
-  try{
-    const{url,key}=await config();
-    const r=await fetch(url+'/functions/v1/check-access',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(c)});
-    const d=await r.json();
-    if(r.ok&&d.success===true&&d.generated_code){LS.set('myilmu-sah',tanda(c));say('');setOk(true,true)}
-    else if([200,400,403,404].includes(r.status)&&d.success===false){LS.del('myilmu-sah');say('Akses belum disahkan. Tekan butang di atas untuk semak.');setOk(isPreview())}
-    else say('Semakan akses gagal. Cuba semula sebentar lagi.');
-  }catch(e){console.warn('check-access:',e);say('Tidak dapat menyemak akses. Periksa internet, kemudian muat semula.')}
-  finally{busy=false}
-  return ok;
+ const c=creds();
+ if(!c){if(isTrial())setOk(true,false);else setOk(false,false);return false;}
+ setOk(false,false);say('Menyemak akses dengan server…');if(busy)return false;busy=true;
+ try{
+  const{url,key}=await config();const r=await fetch(url+'/functions/v1/check-access',{method:'POST',headers:{'Content-Type':'application/json',apikey:key,Authorization:'Bearer '+key},body:JSON.stringify(c)});
+  const d=await r.json();
+  if(r.ok&&d.success===true&&d.generated_code){LS.set('myilmu-sah',tanda(c));say('');setOk(true,true);return true;}
+  if([200,400,403,404].includes(r.status)&&d.success===false){LS.del('myilmu-sah');say('Akses belum disahkan. Semak e-mel dan rujukan pembayaran.');setOk(isTrial(),false);return false;}
+  say('Semakan belum selesai. Cuba semula sebentar lagi.');setOk(isTrial(),false);return false;
+ }catch(e){console.warn('MyIlmu access check:',e);say('Tidak dapat menghubungi server. Akses berbayar kekal dikunci sehingga semakan berjaya.');setOk(isTrial(),false);return false;}
+ finally{busy=false;}
 }
-
-cuba.addEventListener('click',()=>{const n=getCuba();if(n>=MAKS||creds()||lama())return;LS.set('myilmu-cuba',String(n+1));SS.set('myilmu-preview','1');setOk(true);location.hash='#utama'});
-ack.checked=false;btn.disabled=true;
-ack.addEventListener('change',()=>{btn.disabled=!ack.checked});
-btn.addEventListener('click',()=>{if(ack.checked)location.href=payUrl()});
-document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href^="bayar.html"]');if(a)a.href=payUrl()},true);
+const trialBtn=()=>G('btnCubaGate');
+function startTrial(){const n=getCuba();if(n>=MAKS||fullAccess||creds())return;LS.set('myilmu-cuba',String(n+1));SS.set('myilmu-preview','1');say('Mod percubaan diaktifkan. Ini bukan akses berbayar.');setOk(true,false);location.hash='#utama';}
+// Polisi penggunaan mesti dibaca sebelum pengguna meneruskan ke pembayaran.
+ack.checked=false;btn.disabled=true;ack.addEventListener('change',()=>{btn.disabled=!ack.checked});btn.addEventListener('click',()=>{if(ack.checked)location.href=payUrl()});
+document.addEventListener('click',e=>{if(e.target&&e.target.closest&&e.target.closest('#btnCubaGate'))startTrial();const a=e.target.closest&&e.target.closest('a[href^="bayar.html"]');if(a)a.href=payUrl();},true);
 addEventListener('pageshow',e=>{ack.checked=false;btn.disabled=true;if(e.persisted)semak()});
 addEventListener('storage',e=>{if(/^myilmu[_-]/.test(e.key||''))semak()});
-addEventListener('load',()=>{paint();setTimeout(paint,600)});
-paint();semak();
-})();                                                                                                                                                                     </script>
+addEventListener('load',()=>{paint();setTimeout(paint,500)});paint();semak();
+})();
+</script>
 <style>
 #miEmas{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;margin-left:10px;vertical-align:middle;border-radius:50%;background:linear-gradient(135deg,#f6dc8b,#c9a227);font-size:17px;line-height:1;text-decoration:none;box-shadow:0 3px 10px #c9a22766;transform-origin:50% 0;animation:miAyun 3.5s ease-in-out infinite}
 #miEmas.apung{position:fixed;right:12px;top:12px;z-index:99}
@@ -1909,5 +1958,62 @@ paint();semak();
   addEventListener('pageshow',tutup);
 })();
 </script>
- </body>
+ <script id="v260">
+/* MyIlmu v2.6.0: tambahan pada lima pusat ilmu sedia ada */
+(()=>{
+const rm=n=>'RM'+(+n||0).toFixed(2),
+get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},
+put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){alert('Data tidak dapat disimpan (storan penuh atau disekat).');return false}};
+const CSS='.v{margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}.v input,.v select,.v button{font:inherit;padding:10px;margin:4px 0;width:100%;box-sizing:border-box;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--text)}.v button{font-weight:700;border-bottom:3px solid #c9a227}.v i{display:block;height:10px;background:#12875a;border-radius:5px}.v td,.v th{border-bottom:1px solid var(--line);padding:6px;text-align:left;vertical-align:top}';
+function box(page,html){const r=H[page]&&H[page].shadowRoot;if(!r)return;const s=document.createElement('section');s.className='v wrap';s.innerHTML='<style>'+CSS+'</style>'+html;(r.querySelector('main')||r).append(s);return q=>s.querySelector(q)}
+const opts=a=>a.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('');
+
+/* Pengiraan: [tajuk, penerangan, formula, label A, label B, A, B, fungsi, unit] */
+const L=[
+['Matematik asas: jumlah jualan','Jumlah wang daripada jualan.','harga × unit','Harga','Unit',5,40,(a,b)=>a*b,'RM'],
+['Peratusan','Bahagian daripada setiap 100.','bahagian ÷ jumlah × 100','Bahagian','Jumlah',30,120,(a,b)=>a/b*100,'%'],
+['Nisbah','Berapa kali A berbanding B.','A ÷ B','Jualan','Kos',900,600,(a,b)=>a/b,': 1'],
+['Kos seunit','Kos bagi satu produk.','jumlah kos ÷ unit','Jumlah kos','Unit',150,50,(a,b)=>a/b,'RM'],
+['Harga jualan (markup)','Tambahan atas kos.','kos × (1 + markup%)','Kos','Markup %',4,50,(a,b)=>a*(1+b/100),'RM'],
+['Margin keuntungan','Untung sebagai peratus harga jual.','(harga − kos) ÷ harga × 100','Harga','Kos',10,6,(a,b)=>(a-b)/a*100,'%'],
+['Untung kasar','Jualan tolak kos barang.','jualan − kos barang','Jualan','Kos barang',2000,1200,(a,b)=>a-b,'RM'],
+['Untung bersih','Untung kasar tolak belanja operasi.','untung kasar − belanja','Untung kasar','Belanja',800,300,(a,b)=>a-b,'RM'],
+['Titik pulang modal','Unit untuk menampung kos tetap.','kos tetap ÷ untung seunit (bundar naik)','Kos tetap','Untung seunit',500,4,(a,b)=>Math.ceil(a/b),'unit'],
+['Pulangan modal (ROI)','Untung berbanding modal.','untung ÷ modal × 100','Untung','Modal',250,1000,(a,b)=>a/b*100,'%'],
+['Diskaun','Harga selepas potongan.','harga × (1 − diskaun%)','Harga','Diskaun %',80,15,(a,b)=>a*(1-b/100),'RM']];
+{const $=box('pengiraan','<h2>Latihan berperingkat</h2><select id="t">'+opts(L.map(x=>x[0]))+'</select><div id="d"></div><p id="q"></p><input id="j" type="number" step="any" placeholder="Jawapan anda"><button id="c">Semak jawapan</button><button id="n">Soalan lain</button><p id="o" role="status"></p><small id="s"></small>');
+if($){let l,a,b;const score=()=>{const s=get('myilmu-latihan',{b:0,j:0});$('#s').textContent='Rekod: '+s.b+' betul daripada '+s.j+' cubaan'};
+const ask=again=>{l=L[$('#t').value];const k=again===true?1+Math.floor(Math.random()*4):1;a=l[5]*k;b=l[6];$('#d').innerHTML='<p>'+l[1]+'</p><p><b>Formula:</b> '+l[2]+'</p><p><b>Contoh:</b> '+l[3]+' '+l[5]+', '+l[4]+' '+l[6]+' → '+(+l[7](l[5],l[6]).toFixed(2))+' '+l[8]+'</p>';$('#q').textContent='Latihan: '+l[3]+' = '+a+', '+l[4]+' = '+b+'. Cari jawapan ('+l[8]+').';$('#j').value=$('#o').textContent=''};
+$('#t').onchange=ask;$('#n').onclick=()=>ask(true);$('#c').onclick=()=>{if($('#j').value==='')return;const x=l[7](a,b),ok=Math.abs(+$('#j').value-x)<.01,s=get('myilmu-latihan',{b:0,j:0});s.j++;if(ok)s.b++;put('myilmu-latihan',s);$('#o').textContent=ok?'Betul.':'Belum tepat. Jawapan: '+(+x.toFixed(2))+' '+l[8];score()};ask();score()}
+}
+/* Money Management: dana kecemasan dan aliran tunai */
+{const $=box('wang','<h2>Dana kecemasan</h2><input id="e" type="number" min="0" placeholder="Belanja wajib sebulan (RM)"><input id="m" type="number" min="1" placeholder="Bilangan bulan sasaran"><p id="f"></p><h2>Rekod aliran tunai</h2><input id="k" placeholder="Butiran"><input id="a" type="number" min="0" step="any" placeholder="Jumlah (RM)"><select id="y"><option value="1">Wang masuk</option><option value="-1">Wang keluar</option></select><select id="w"><option>Perniagaan</option><option>Peribadi</option></select><button id="add">Tambah rekod</button><p id="sum"></p><div id="list"></div>');
+if($){const K='myilmu-tunai-v1';const draw=()=>{const d=get(K,[]),el=$('#list');el.textContent='';const t={Perniagaan:0,Peribadi:0};d.forEach((x,i)=>{t[x.w]+=x.a;const p=document.createElement('p'),btn=document.createElement('button');p.textContent=x.t+' · '+x.w+' · '+x.k+': '+rm(x.a);btn.textContent='Padam';btn.onclick=()=>{if(confirm('Padam rekod ini?')){d.splice(i,1);put(K,d);draw()}};p.append(btn);el.append(p)});$('#sum').textContent='Baki perniagaan '+rm(t.Perniagaan)+' · Baki peribadi '+rm(t.Peribadi)};
+$('#add').onclick=()=>{const v=+$('#a').value,k=$('#k').value.trim();if(!k||!(v>0))return alert('Isi butiran dan jumlah.');const d=get(K,[]);d.push({t:new Date().toLocaleDateString('en-CA'),k,w:$('#w').value,a:v*$('#y').value});if(put(K,d)){$('#k').value=$('#a').value='';draw()}};
+const fund=()=>{const e=+$('#e').value,m=+$('#m').value;$('#f').textContent=e>0&&m>0?'Sasaran dana: '+rm(e*m):'Pilih bulan mengikut keadaan anda.';put('myilmu-dana-v1',[e,m])};const s=get('myilmu-dana-v1',[]);$('#e').value=s[0]||'';$('#m').value=s[1]||'';$('#e').oninput=$('#m').oninput=fund;fund();draw()}
+}
+/* Roadmap: tempoh, kemajuan, sandaran. Guna borang tugasan sedia ada. */
+const rr=H.roadmap&&H.roadmap.shadowRoot,task=(name,days)=>{const g=i=>rr.getElementById(i),d=new Date(Date.now()+days*864e5);g('taskName').value=name;g('taskDate').value=d.toLocaleDateString('en-CA');g('addTask').click();g('saveRoadmap').click()};
+const KEYS=['myilmu-roadmap-v1','myilmu-budget-v1','myilmu-tunai-v1','myilmu-dana-v1','myilmu-latihan'];
+{const $=box('roadmap','<h2>Tambah mengikut tempoh</h2><select id="p"><option value="30">30 hari</option><option value="90">90 hari</option><option value="182">6 bulan</option><option value="365">1 tahun</option></select><input id="t" placeholder="Tugasan"><button id="add">Tambah ke jadual</button><h2>Sandaran</h2><button id="b">Muat turun sandaran</button><label>Pulihkan daripada fail<input id="r" type="file" accept=".json"></label>');
+if($){$('#add').onclick=()=>{const v=$('#t').value.trim(),p=$('#p');if(v){task('['+p.selectedOptions[0].text+'] '+v,+p.value);$('#t').value=''}};
+$('#b').onclick=()=>{const o={};KEYS.forEach(k=>o[k]=localStorage.getItem(k));const x=document.createElement('a');x.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));x.download='myilmu-sandaran.json';x.click()};
+$('#r').onchange=async e=>{try{const o=JSON.parse(await e.target.files[0].text()),k=KEYS.filter(k=>typeof o[k]==='string');if(!k.length)throw 0;k.forEach(k=>JSON.parse(o[k]));if(!confirm('Ganti data semasa dengan sandaran ini?'))return;k.forEach(k=>localStorage.setItem(k,o[k]));location.reload()}catch(x){alert('Fail sandaran tidak sah.')}}}
+}
+/* Solusi: banding pilihan dan bina pelan */
+const O={sales:['Tawaran semula kepada pelanggan lama','Uji pakej produk','Buka satu saluran jualan baharu'],cash:['Kutip hutang pelanggan','Runding tempoh bayaran pembekal','Jual stok perlahan'],cost:['Bandingkan pembekal','Kurangkan pembaziran','Batalkan langganan tidak digunakan'],customer:['Kumpul maklum balas','Susulan selepas jualan','Ganjaran pembelian berulang'],stock:['Gabungkan sebagai set','Diskaun selepas kira margin','Kecilkan pesanan seterusnya'],marketing:['Tulis semula mesej','Uji dua gambar iklan','Minta testimoni sebenar'],team:['Buat senarai semak kerja','Latihan singkat','Agih semula tugas'],capital:['Terima pra-tempahan','Mulakan skala lebih kecil','Kaji pembiayaan berlesen'],compete:['Tonjolkan kelebihan','Tambah nilai servis','Fokus segmen khusus'],other:['Kumpul fakta','Tanya mentor','Uji perubahan kecil']};
+const C=[['Cepat diuji','Rendah','Kesan mungkin kecil'],['Membaiki punca','Sederhana (masa)','Lambat nampak hasil'],['Potensi perubahan lebih besar','Lebih tinggi','Wang atau masa boleh hangus']];
+{const $=box('solusi','<h2>Bandingkan dan pilih tindakan</h2><p>Pilih jenis masalah di atas. Perbandingan ini panduan umum, bukan nilai sebenar.</p><button id="s">Tunjuk pilihan</button><div id="o"></div>');
+if($){const sel=H.solusi.shadowRoot.getElementById('problemType');sel.addEventListener('change',()=>$('#o').textContent='');$('#s').onclick=()=>{const a=O[sel.value]||O.other;$('#o').innerHTML='<table><tr><th>Pilihan</th><th>Kelebihan</th><th>Kos</th><th>Risiko</th></tr>'+a.map((x,i)=>'<tr><td>'+x+'</td><td>'+C[i].join('</td><td>')+'</td></tr>').join('')+'</table><select id="c">'+opts(a)+'</select><button id="g">Bina pelan 3 langkah</button><p id="m" role="status"></p>';$('#g').onclick=()=>{const x=a[$('#c').value];task('Rekod keadaan sekarang: '+x,3);task('Laksanakan: '+x,14);task('Semak hasil: '+x,30);$('#g').disabled=true;$('#m').textContent='Pelan ditambah ke Business Roadmap.'}}}
+}
+/* Pelaburan: portfolio maya */
+const A=['Saham','Sukuk / bon','Tunai','Emas'];
+{const $=box('pelaburan','<h2>Saham, forex dan aset lain</h2><p>Saham ialah pemilikan dalam syarikat. Forex ialah dagangan pasangan mata wang, sering berleveraj dan berisiko tinggi. Untuk status patuh Syariah, semak senarai rasmi Suruhanjaya Sekuriti Malaysia.</p><h2>Portfolio maya</h2><p>Isi peruntukan (%) dan andaian perubahan anda sendiri. Bukan data pasaran.</p>'+A.map((n,i)=>'<label>'+n+' %<input class="w" type="number" min="0" max="100" value="25"></label><label>Andaian perubahan '+n+' %<input class="c" type="number" value="'+[-20,2,0,5][i]+'"></label><i></i>').join('')+'<p id="o"></p><p>Analisis: naikkan bahagian saham. Apa jadi kepada kerugian apabila andaiannya negatif?</p>');
+if($){const r=H.pelaburan.shadowRoot,f=()=>{const w=[...r.querySelectorAll('.v .w')],c=r.querySelectorAll('.v .c'),b=r.querySelectorAll('.v i');let s=0,g=0;w.forEach((x,i)=>{const v=Math.max(0,+x.value);s+=v;g+=v*c[i].value/100;b[i].style.width=Math.min(100,v)+'%'});$('#o').textContent=Math.abs(s-100)>.01?'Jumlah peruntukan '+s+'%. Jadikan 100%.':'Kesan andaian ke atas RM1,000: '+rm(g*10)};r.querySelectorAll('.v input').forEach(x=>x.addEventListener('input',f));f()}
+}
+/* Menu Lagi: akses ke lima pusat */
+const mn=document.getElementById('mnav');if(mn)new MutationObserver(()=>{if(!mn.classList.contains('open')||mn.querySelector('[href="#solusi"]'))return;[['pelaburan','Pelaburan'],['pengiraan','Pengiraan'],['wang','Money Management'],['roadmap','Roadmap'],['solusi','Solusi']].forEach(([h,t])=>{const a=document.createElement('a');a.href='#'+h;a.textContent=t;mn.append(a)})}).observe(mn,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+</body>
 </html>
