@@ -34,6 +34,46 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .codebox{background:var(--panel2);border:1px solid var(--green);border-radius:12px;padding:14px;margin-top:12px;display:none}
 .codeval{font:800 22px ui-monospace,monospace;color:var(--green);letter-spacing:.06em;word-break:break-all}
 .hidden{display:none!important}
+
+/* MyIlmu checkout refinement */
+*{box-sizing:border-box}
+body{padding:clamp(14px,3vw,28px);background:radial-gradient(ellipse at 15% 0%,#123c2a 0,transparent 38%),var(--bg)}
+.wrap{max-width:760px}
+.top{padding:5px 0 14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--text);letter-spacing:.08em}
+.brand:before{content:"MI";display:grid;place-items:center;width:38px;height:38px;border:1px solid #b8954c;border-radius:12px;background:linear-gradient(145deg,#174c35,#0a2117);color:var(--gold);font-weight:950;letter-spacing:-.04em}
+.hero{padding:18px 0 4px}
+.eyebrow{font-size:11px;font-weight:850;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+h1{font-size:clamp(25px,5vw,34px);letter-spacing:-.04em;line-height:1.12;margin:8px 0}
+.hero p{max-width:620px;line-height:1.7;margin:8px 0 0}
+.card{position:relative;padding:clamp(16px,3vw,24px);border-radius:19px;box-shadow:0 12px 32px #0002}
+.card h2{display:flex;align-items:center;gap:10px;font-size:17px}
+.stepno{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border-radius:10px;background:var(--green2);color:var(--gold);font-size:12px;font-weight:900}
+label{font-weight:700;margin-top:14px}
+input{min-height:46px;font-size:14px}
+input::placeholder{color:#789284}
+button,a.back{transition:filter .15s ease,transform .15s ease}
+button:hover{filter:brightness(1.08)}
+button:active{transform:translateY(1px)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #e9b85c;outline-offset:2px}
+.btnrow{align-items:center}
+.btnrow button{min-height:43px}
+.notice{line-height:1.65;border-radius:14px}
+.refnotice{padding:12px 14px;border:1px solid #2d7651;background:#0c2a1d;border-radius:12px;color:#c9f2d9;font-size:13px;margin:12px 0}
+.paybox{border-style:solid;border-color:#b8954c}
+.payrow{align-items:flex-start}
+.qr{max-width:190px}
+.kv{line-height:1.65}
+.kv b{color:var(--gold)}
+.msg{line-height:1.55}
+.codebox{border-color:var(--gold);box-shadow:inset 0 0 0 1px #e9b85c22}
+.codeval{font-size:clamp(19px,4vw,24px);letter-spacing:.04em}
+.helper{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0 0}
+.statusline{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:12px;margin-top:10px}
+.statusdot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #27c7801c}
+footer{color:var(--muted);font-size:11px;text-align:center;padding:12px 0 24px;line-height:1.6}
+@media(max-width:520px){.payrow{display:block}.qr{display:block;margin:0 auto 14px}.btnrow>*{flex:1 1 100%}.btnrow a{display:block}.btnrow a button{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important}}
 </style>
 </head>
 <body>
@@ -43,21 +83,26 @@ button:disabled{opacity:.45;cursor:not-allowed}
     <a class="back" href="index.html">← Laman Utama</a>
   </div>
 
-  <h1>Beli Akses MyIlmu</h1>
-  <p class="muted">Bayaran sekali, akses kekal. Tiada pembayaran sah dalam sistem, tiada kod akses.</p>
+  <div class="hero">
+    <div class="eyebrow">Akses pembelajaran rasmi</div>
+    <h1>Beli Akses MyIlmu</h1>
+    <p class="muted">Bayaran sekali untuk akses kekal. Ikuti tiga langkah mudah di bawah. Kod akses hanya dikeluarkan selepas pembayaran disahkan.</p>
+  </div>
 
   <div class="notice">
     Semua pembayaran wajib melalui saluran rasmi di bawah. Masukkan <b>Rujukan Pembayaran</b> dalam catatan bank/TNG anda.
   </div>
 
   <section class="card" id="stepCreate">
-    <h2>1. Maklumat Pembeli</h2>
+    <h2><span class="stepno">01</span> Maklumat Pembeli</h2>
     <label>Nama penuh</label>
     <input id="full_name" placeholder="Nama anda">
     <label>E-mel</label>
     <input id="email" type="email" placeholder="nama@email.com">
     <label>Kod Ejen Rujukan (jika ada)</label>
-    <input id="ref_code" placeholder="Kod / e-mel ejen (auto jika guna pautan ejen)">
+    <input id="ref_code" autocomplete="off" placeholder="Auto diisi melalui pautan ejen">
+    <p class="helper">Jika anda menerima pautan daripada ejen MyIlmu, rujukan akan diisi secara automatik. Jangan ubah kecuali anda memang diberikan kod rujukan rasmi.</p>
+    <div id="refNotice" class="refnotice hidden">Pautan rujukan dikesan. Rujukan akan dihantar untuk pengesahan sistem.</div>
     <div class="btnrow">
       <button id="btnCreate">Teruskan ke Pembayaran</button>
     </div>
@@ -83,8 +128,9 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </section>
 
   <section class="card" id="stepReceipt">
-    <h2>2. Muat Naik Resit Pembayaran</h2>
-    <p class="muted" style="font-size:13px">Gambar/PDF resit bank atau TNG anda (maks 3MB).</p>
+    <h2><span class="stepno">02</span> Muat Naik Resit Pembayaran</h2>
+    <p class="muted" style="font-size:13px">Muat naik resit bank atau TNG dalam format imej atau PDF. Saiz maksimum 3MB.</p>
+    <p class="helper">Pastikan nama penerima, jumlah dan rujukan transaksi jelas kelihatan. Jangan muat naik dokumen selain bukti pembayaran.</p>
     <label>E-mel</label>
     <input id="uploadEmail" type="email" placeholder="nama@email.com">
     <label>Rujukan Pembayaran</label>
@@ -98,7 +144,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
   </section>
 
   <section class="card" id="stepCheck">
-    <h2>3. Semak Kod Akses</h2>
+    <h2><span class="stepno">03</span> Semak Kod Akses</h2>
     <p class="muted" style="font-size:13px">Kod hanya keluar selepas pembayaran anda disahkan oleh Owner/Staff.</p>
     <label>E-mel</label>
     <input id="checkEmail" type="email" placeholder="nama@email.com">
@@ -128,7 +174,10 @@ function setMsg(id, text, type='error'){ const el=$(id); if(!el) return; el.text
 
 const urlParams = new URLSearchParams(window.location.search);
 const refFromUrl = urlParams.get('ref') || '';
-if (refFromUrl) $('ref_code').value = refFromUrl;
+if (refFromUrl) {
+  $('ref_code').value = refFromUrl;
+  $('refNotice').classList.remove('hidden');
+}
 
 function syncEmailRef(email, ref){
   if(email){
@@ -176,6 +225,10 @@ $('btnCreate').onclick = async () => {
     if (data.qr_url) {
       $('qrImg').src = data.qr_url;
       $('qrDownload').href = data.qr_url;
+      $('qrDownload').classList.remove('hidden');
+    } else {
+      $('qrImg').removeAttribute('src');
+      $('qrDownload').classList.add('hidden');
     }
     $('payBox').style.display = 'block';
     setMsg('msgCreate', data.reused_pending
@@ -205,6 +258,10 @@ $('btnUpload').onclick = async () => {
   const fileInput = $('receiptFile');
   if (!email || !payment_ref) { setMsg('msgUpload','Sila isi e-mel dan rujukan pembayaran.'); return; }
   if (!fileInput.files.length) { setMsg('msgUpload','Sila pilih fail resit.'); return; }
+  const receipt = fileInput.files[0];
+  const allowed = ['image/jpeg','image/png','image/webp','application/pdf'];
+  if (!allowed.includes(receipt.type)) { setMsg('msgUpload','Format tidak disokong. Gunakan JPG, PNG, WEBP atau PDF.'); return; }
+  if (receipt.size > 3 * 1024 * 1024) { setMsg('msgUpload','Saiz fail melebihi had 3MB. Sila pilih fail yang lebih kecil.'); return; }
 
   const btn = $('btnUpload');
   btn.disabled = true;
