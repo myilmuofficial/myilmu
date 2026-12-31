@@ -251,20 +251,23 @@ $('btnCopyWallet').onclick = async () => {
   catch { setMsg('msgCreate','Gagal menyalin secara automatik.'); }
 };
 
+let uploading = false;
 $('btnUpload').onclick = async () => {
+  if (uploading) { setMsg('msgUpload','Sila tunggu muat naik resit selesai.'); return; }
   setMsg('msgUpload','');
   const email = $('uploadEmail').value.trim().toLowerCase();
   const payment_ref = $('uploadRef').value.trim();
   const fileInput = $('receiptFile');
   if (!email || !payment_ref) { setMsg('msgUpload','Sila isi e-mel dan rujukan pembayaran.'); return; }
-  if (!fileInput.files.length) { setMsg('msgUpload','Sila pilih fail resit.'); return; }
+  if (!fileInput.files.length) { setMsg('msgUpload','Receipt pembayaran wajib diletakkan.'); fileInput.focus(); return; }
   const receipt = fileInput.files[0];
   const allowed = ['image/jpeg','image/png','image/webp','application/pdf'];
   if (!allowed.includes(receipt.type)) { setMsg('msgUpload','Format tidak disokong. Gunakan JPG, PNG, WEBP atau PDF.'); return; }
   if (receipt.size > 3 * 1024 * 1024) { setMsg('msgUpload','Saiz fail melebihi had 3MB. Sila pilih fail yang lebih kecil.'); return; }
 
   const btn = $('btnUpload');
-  btn.disabled = true;
+  uploading = true;
+  btn.setAttribute('aria-busy','true');
   btn.textContent = 'Memuat naik...';
 
   try {
@@ -285,7 +288,8 @@ $('btnUpload').onclick = async () => {
   } catch (e) {
     setMsg('msgUpload', e.message || 'Gagal memuat naik resit.');
   } finally {
-    btn.disabled = false;
+    uploading = false;
+    btn.removeAttribute('aria-busy');
     btn.textContent = 'Muat Naik Resit';
   }
 };
