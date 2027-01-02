@@ -154,6 +154,17 @@ body.focus-mode .utility-dock:hover{opacity:1}
 .nota{max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);padding:4px 14px}.nota h3{font-size:.92rem;margin:12px 0 2px}.gb .nota p{font-size:.86rem;margin:2px 0 8px}.gb button:focus-visible{outline:3px solid var(--gold)}
 .pg{display:block}.pg[hidden]{display:none}
 </style>
+<script>
+window.miBimbing=function(after,o){
+ let d=after.parentNode.querySelector('details[data-bimbing]');
+ if(!d){d=document.createElement('details');d.dataset.bimbing='1';d.style.cssText='margin-top:12px;border:1px solid #b99a45;border-radius:12px;padding:10px 12px';
+  d.innerHTML='<summary style="cursor:pointer;font-weight:800;min-height:32px">Belajar cara kira (langkah demi langkah)</summary><p></p><div data-steps></div><p><b>Cuba sendiri:</b> </p><input type="number" inputmode="decimal" step="any" aria-label="Jawapan latihan (RM)" placeholder="Jawapan (RM)"><button type="button">Semak jawapan</button><p role="status"></p>';
+  const p=d.querySelectorAll('p'),i=d.querySelector('input'),b=d.querySelector('button');p[0].textContent=o.guna;p[1].append(o.soalan);b.style.cssText='min-height:40px;margin-left:6px';
+  b.onclick=()=>{const v=i.value===''?NaN:+i.value;p[2].textContent=isNaN(v)?'Masukkan jawapan dahulu.':Math.abs(v-o.jawapan)<.005?'Betul! '+o.betul:(v===o.silap?o.sebabSilap:'Belum tepat.')+' Cara betul: '+o.betul};
+  after.after(d)}
+ d.querySelector('[data-steps]').innerHTML=o.sah?'<ol>'+o.langkah.map(x=>'<li style="margin:6px 0"><b>'+x[0]+'</b><br>'+x[1]+'</li>').join('')+'</ol><p>'+o.maksud+'</p>':'<p>Isi semua kotak dengan nombor 0 atau lebih untuk melihat langkah kiraan.</p>';
+};
+</script>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtt"><div class="gb"><div class="eyebrow">Akses MyIlmu</div><h2 id="gtt">Selamat datang ke MyIlmu</h2><div id="gv0"><p>Sila baca sebelum membuat bayaran.</p><div class="nota" tabindex="0"><h3>1. Pengenalan</h3><p>MyIlmu ialah platform pembelajaran perniagaan dalam bentuk ringkasan, simulasi dan latihan supaya lebih menarik dan mudah difahami.</p><h3>2. Tujuan MyIlmu</h3><p>Memudahkan peniaga baru bermula dan mengenali dunia perniagaan: cara ia berjalan, risiko, tanggungjawab, disiplin dan ilmu yang perlu ada sebelum perniagaan berkembang.</p><h3>3. Penerbit</h3><p>MyIlmu dihasilkan oleh seorang individu, bukan syarikat.</p><h3>4. Tanggungjawab pengguna</h3><p>MyIlmu tidak menjamin keuntungan atau kejayaan, dan tidak membantu keusahawanan anda 100%. Simulasi dan kiraan hanyalah panduan. Keputusan perniagaan ialah tanggungjawab anda.</p><h3>5. Bukan pengganti</h3><p>MyIlmu bukan pengganti buku teks, kelas atau ilmu di media sosial.</p><h3>6. Dalam perkembangan</h3><p>MyIlmu masih dibangunkan dan mungkin ada kekurangan. Kami sentiasa berusaha memberikan yang terbaik.</p><h3>7. Larangan jual semula</h3><p>Akses dan kandungan untuk pembelajaran peribadi anda sahaja. Dilarang menjual semula, berkongsi kod akses, menyalin atau mengedarkan kandungan tanpa kebenaran bertulis.</p><h3>8. Akaun dan kod akses</h3><p>Pengguna bertanggungjawab menjaga e-mel, kod akses dan maklumat pembayaran sendiri. Jangan berkongsi kod akses. MyIlmu boleh menyemak, mengehadkan atau menggantung akses jika terdapat bukti penyalahgunaan, perkongsian tidak dibenarkan atau penipuan.</p><h3>9. Pembayaran dan pengesahan</h3><p>Akses berbayar hanya diberikan selepas pembayaran disahkan melalui sistem rasmi MyIlmu. Resit atau bukti pindahan sahaja tidak bermaksud akses telah diluluskan. Jangan membuat bayaran ke akaun peribadi ejen atau petugas di luar saluran rasmi.</p><h3>10. Percubaan percuma</h3><p>MyIlmu menyediakan sehingga empat pengaktifan percubaan pada pelayar atau peranti yang sama. Percubaan ialah akses pratonton, bukan lesen berbayar. Had pada peranti boleh dipadam melalui tetapan pelayar dan tidak menjamin pencegahan penyalahgunaan merentas peranti.</p><h3>11. Privasi dan data</h3><p>Maklumat yang diperlukan untuk pembayaran, pengesahan akses dan sokongan hendaklah digunakan bagi tujuan operasi MyIlmu. Jangan masukkan kata laluan, nombor kad bank atau maklumat peribadi sensitif ke dalam ruangan latihan atau simulasi.</p><h3>12. Perubahan dan ketersediaan</h3><p>Kandungan, ciri dan harga promosi boleh dikemas kini dari semasa ke semasa. Kami akan berusaha mengekalkan ketersediaan platform, namun gangguan penyelenggaraan, rangkaian atau penyedia perkhidmatan mungkin berlaku.</p><p><b>Terima kasih</b> kerana mempercayai dan menggunakan MyIlmu.</p></div><label><input type="checkbox" id="gateAck" autocomplete="off"><span>Saya sudah baca dan faham</span></label><button type="button" id="btnBeliAksesGate" class="g2" disabled>🔑 Beli Akses / Semak Kod Akses</button><p class="gsm" id="gateMsg" role="status" hidden></p></div>
@@ -1161,6 +1172,11 @@ function sim1(){
  $('v_kos').textContent=rm(kos);$('v_hj').textContent=rm(hj);$('v_qty').textContent=q;$('v_tet').textContent=rm(t);
  const u=hj-kos,jual=hj*q,untung=u*q-t,mar=hj?u/hj*100:0,bep=u>0?Math.ceil(t/u):null;
  Object.assign(S,{u,nama:$('pn').value.trim()||'produk anda',hj});
+ const r=n=>'RM'+n.toFixed(2);
+ miBimbing($('r1'),{sah:true,guna:'Contoh kedai kek atau pakaian: lihat beza untung kasar dan untung selepas kos tetap.',
+  langkah:[['Hasil jualan = harga × unit (ini bukan untung)',r(hj)+' × '+q+' = '+r(jual)],['Untung kasar = hasil − (kos seunit × unit)',r(jual)+' − '+r(kos*q)+' = '+r(u*q)],['Untung operasi = untung kasar − kos tetap',r(u*q)+' − '+r(t)+' = '+r(untung)],['Pulang modal (unit) = kos tetap ÷ untung seunit, bundarkan ke atas',bep===null?'Tidak boleh: setiap unit tidak memberi untung':r(t)+' ÷ '+r(u)+' → '+bep+' unit']],
+  maksud:untung>=0?'Selepas kos yang dimasukkan, baki anda '+r(untung)+'.':'Anda rugi '+r(-untung)+'. Naikkan jualan atau harga, atau kurangkan kos.',
+  soalan:'Anda jual 50 unit, untung RM6 seunit, kos tetap RM100. Berapa untung operasi (RM)?',jawapan:200,silap:300,sebabSilap:'RM300 ialah untung kasar; kos tetap belum ditolak.',betul:'50 × 6 − 100 = RM200.'});
  $('r1').innerHTML=kv('Untung seunit',rm(u),u>0?'good':'bad')+kv('Margin',mar.toFixed(0)+'%',mar>=30?'good':'bad')+
   kv('Jualan sebulan',rm(jual))+kv('Untung bersih',rm(untung),untung>0?'good':'bad')+
   kv('Titik pulang modal',bep?bep+' unit':'tak boleh');
@@ -1432,9 +1448,44 @@ function calc(user){
  const pot=h*(cm+fe)/100,net=h-c-pot-ps-pk-vc,mg=h?net/h*100:0,d=1-(cm+fe+tm)/100,min=d>0?(c+ps+pk+vc)/d:NaN;
  st={h,net,mg};
  $('o').innerHTML=[['Potongan platform',rm(pot)],['Untung bersih seunit',rm(net),net>0?'good':'bad'],['Margin bersih',mg.toFixed(1)+'%',mg>=tm?'good':'bad'],['Harga minimum (sasaran '+tm+'%)',isNaN(min)?'Tidak boleh':rm(min)]].map(k=>'<div class="k"><small>'+k[0]+'</small><b class="'+(k[2]||'')+'">'+k[1]+'</b></div>').join('');
- card();if(user)flag('calc');
+ const r=n=>'RM'+n.toFixed(2);
+  miBimbing($('o'),{sah:['h','c','cm','fe','ps','pk','vc'].every(k=>$(k).value!==''&&+$(k).value>=0),
+  guna:'Contoh jualan lipmatte: ketahui baki setiap unit selepas kos dan caj platform.',
+  langkah:[['Caj platform = harga × (komisen + yuran)%',r(h)+' × '+(cm+fe)+'% = '+r(pot)],['Jumlah kos seunit = kos + caj + pos + pembungkusan + voucher',r(c)+' + '+r(pot)+' + '+r(ps)+' + '+r(pk)+' + '+r(vc)+' = '+r(h-net)],['Untung seunit = harga − jumlah kos',r(h)+' − '+r(h-net)+' = '+r(net)],['Margin = untung ÷ harga × 100',h?r(net)+' ÷ '+r(h)+' × 100 = '+mg.toFixed(1)+'%':'Harga 0, margin tidak boleh dikira']],
+  maksud:(net>0?'Setiap unit meninggalkan '+r(net)+'.':'Anda tidak untung pada harga ini. Semak harga atau kos.')+' Kos tetap dan iklan belum ditolak, jadi ini bukan untung bersih seluruh perniagaan.',
+  soalan:'Harga RM20, kos RM8, komisen 10%, tiada caj lain. Berapa untung seunit (RM)?',jawapan:10,silap:12,sebabSilap:'Anda terlupa tolak komisen.',betul:'20 − 8 − (20 × 10%) = RM10.'});
+  card();if(user)flag('calc');
 }
 document.querySelectorAll('input').forEach(i=>i.oninput=()=>calc(true));
+{
+const w=document.createElement('div');w.className='card';w.id='tsk';
+w.style.cssText='border:2px solid #d7b65d';$('pm').closest('.card').before(w);
+const Q=[['modal','Berapa duit awak keluarkan untuk beli stok?','Contoh: 50 (maksudnya RM50)','Cari resit atau mesej bayaran kepada pembekal. Jumlahkan semua bayaran untuk stok itu.'],
+['unit','Dengan duit itu, awak dapat berapa unit?','Contoh: 10 (10 batang lipmatte)','Kira barang dalam satu kiriman. 1 batang = 1 unit.'],
+['harga','Awak jual satu unit dengan harga berapa?','Contoh: 10 (RM10 sebatang)','Tulis harga yang pembeli bayar untuk satu unit. Kalau belum tetap, cuba satu harga dahulu.'],
+['lain','Ada belanja lain untuk SEMUA stok tadi? (plastik, bungkus, pos)','Contoh: 5. Kalau tiada, tekan Seterusnya.'],
+['jual','Nak kira untung untuk berapa unit terjual? (tidak wajib)','Contoh: 8. Boleh dikosongkan.']];
+let i=-1,a={};
+const rm=n=>(n<0?'-':'')+'RM'+Math.abs(n).toFixed(2);
+const btn=(t,k,g)=>'<button type="button" class="btn'+(g?' g':'')+'" data-w="'+k+'" style="min-height:48px">'+t+'</button> ';
+const num=s=>{s=String(s||'').trim().replace(/^rm\s*/i,'').replace(',','.');return /^\d+(\.\d+)?$|^\.\d+$/.test(s)?+s:NaN};
+function show(msg){
+ if(i<0){w.innerHTML='<h2>Tolong Saya Kira</h2><p>Tak tahu nak kira modal, harga jualan atau keuntungan? Kami bantu satu per satu.</p>'+btn('Mula','next');return}
+ if(i<Q.length){const q=Q[i];w.innerHTML='<p class="note">Soalan '+(i+1)+' daripada '+Q.length+'</p><progress max="'+Q.length+'" value="'+(i+1)+'" style="width:100%;accent-color:#17a566"></progress><label for="tsk-in" style="font-size:1.2rem;display:block;margin:10px 0">'+q[1]+'</label><input id="tsk-in" type="text" inputmode="decimal" autocomplete="off" style="font-size:1.6rem;min-height:56px;width:100%"><p class="note">'+q[2]+'</p><p role="alert" style="color:#e06060;font-weight:700"></p>'+btn(i===Q.length-1?'Lihat jawapan':'Seterusnya','next')+btn('Kembali','back',1)+(q[3]?btn('Saya tak tahu','help',1):'');
+  const x=w.querySelector('input');x.value=a[q[0]]??'';x.onkeydown=e=>{if(e.key==='Enter')next()};if(msg!==false)x.focus({preventScroll:true});return}
+ const m=num(a.modal),u=num(a.unit),h=num(a.harga),l=a.lain?num(a.lain):0,n=a.jual?num(a.jual):null,s=m/u,t=l/u,k=s+t,p=h-k,P=Math.round(p*100)/100;
+ const head=P>0?'Setiap unit beri anggaran untung '+rm(p):P<0?'Amaran: awak RUGI '+rm(-p)+' setiap unit':'Pulang modal sahaja: tiada untung, tiada rugi';
+ w.innerHTML='<h2 style="color:'+(P<0?'#e06060':'inherit')+'">'+head+'</h2><p>Berdasarkan kos yang awak masukkan.</p><p>Harga jualan: <b>'+rm(h)+'</b><br>Kos setiap unit: <b>'+rm(k)+'</b><br>Untung setiap unit: <b>'+rm(p)+'</b>'+(n!==null?'<br>Jumlah untung '+n+' unit: <b>'+rm(p*n)+'</b>':'')+'</p><details><summary>Macam mana dapat jawapan ni?</summary><ol><li>Harga stok satu unit: '+rm(m)+' ÷ '+u+' = '+rm(s)+'</li><li>Belanja lain satu unit: '+rm(l)+' ÷ '+u+' = '+rm(t)+'</li><li>Kos satu unit: '+rm(s)+' + '+rm(t)+' = '+rm(k)+'</li><li>Untung satu unit: '+rm(h)+' − '+rm(k)+' = '+rm(p)+'</li></ol><p class="note">Angka dipaparkan dalam 2 titik perpuluhan.</p></details><p class="note">Ini anggaran. Untung sebenar boleh berbeza jika ada barang tak laku, diskaun, caj platform atau kos yang belum dimasukkan.'+(n>u?' Awak masukkan lebih unit daripada stok tadi; kiraan ini anggap kos stok tambahan sama.':'')+'</p>'+btn('Ubah jawapan','back',1)+btn('Kira baru','new',1)+btn('Masukkan dalam Kalkulator Platform','use')}
+function next(){const q=Q[i];if(q){const raw=w.querySelector('input').value.trim(),v=num(raw),opt=q[0]==='lain'||q[0]==='jual';
+  let err='';if(!raw&&!opt)err='Isi jawapan dahulu, atau tekan "Saya tak tahu".';else if(raw&&isNaN(v))err='Taip nombor sahaja, tanpa tanda tolak. Contoh: 4.50';else if(q[0]==='unit'&&(v<1||!Number.isInteger(v)))err='Unit mesti nombor bulat, sekurang-kurangnya 1.';else if(q[0]==='jual'&&raw&&!Number.isInteger(v))err='Unit terjual mesti nombor bulat.';
+  if(err){w.querySelector('[role=alert]').textContent=err;return}a[q[0]]=raw}i++;show()}
+w.addEventListener('click',e=>{const k=e.target.closest('[data-w]')?.dataset.w;if(!k)return;
+ if(k==='next')next();else if(k==='back'){if(Q[i])a[Q[i][0]]=w.querySelector('input').value;i--;show()}
+ else if(k==='help')w.querySelector('[role=alert]').textContent=Q[i][3];
+ else if(k==='new'){a={};i=0;show()}
+ else if(k==='use'){const u=num(a.unit);$('h').value=num(a.harga);$('c').value=((num(a.modal)+(a.lain?num(a.lain):0))/u).toFixed(2);['cm','fe','ps','pk','vc'].forEach(x=>$(x).value=0);calc(true);$('o').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'})}});
+show(false);
+}
 $('pm').onclick=()=>{$('cm').value=10;$('fe').value=3;calc(true)};
 $('pd').onclick=()=>{$('cm').value=0;$('fe').value=0;calc(true)};
 $('dp').onclick=()=>$('cv').toBlob(b=>dlb(b,'ringkasan-perniagaan.png'));
